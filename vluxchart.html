@@ -714,8 +714,8 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
           <span class="t-en">VluxChart Systems Research &amp; Engineering Specification.</span>
         </h2>
         <p class="research-sub">
-          <span class="t-vi">Nền tảng phân tích vi cấu trúc thị trường, sổ lệnh và dòng tiền khối lượng độ trễ thấp trên nền tảng Rust và Tauri 2. Tài liệu kỹ thuật cá nhân độc lập kèm kết quả kiểm nghiệm thực tế 41/41 Gates.</span>
-          <span class="t-en">A low-latency market microstructure and order flow analytics platform on Rust and Tauri 2. Independent engineering specification verified across 41/41 Gates.</span>
+          <span class="t-vi">Nền tảng phân tích vi cấu trúc thị trường, sổ lệnh và dòng tiền khối lượng độ trễ thấp trên nền tảng Rust và Tauri 2. Tài liệu kỹ thuật cá nhân độc lập kèm kết quả kiểm nghiệm thực tế 9/9 Cổng G0–G8 &amp; 68/68 Bất biến toán học.</span>
+          <span class="t-en">A low-latency market microstructure and order flow analytics platform on Rust and Tauri 2. Independent engineering specification verified across 9/9 Gates G0–G8 &amp; 68/68 Mathematical Invariants.</span>
         </p>
       </div>
       <a class="btn" href="assets/projects/VLUXCHART_RESEARCH_REPORT.md" target="_blank" download="VLUXCHART_RESEARCH_REPORT.md">
@@ -737,11 +737,11 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
       </div>
       <div class="meta-strip-item">
         <span class="ms-label"><span class="t-vi">Thời gian hoàn thiện</span><span class="t-en">Timeline</span></span>
-        <span class="ms-val"><span class="t-vi">Tháng 11/2026</span><span class="t-en">November 2026</span></span>
+        <span class="ms-val"><span class="t-vi">Tháng 11/2026 (Cập nhật G8)</span><span class="t-en">November 2026 (G8 Release)</span></span>
       </div>
       <div class="meta-strip-item">
         <span class="ms-label"><span class="t-vi">Trạng thái nghiệm thu</span><span class="t-en">Verification Status</span></span>
-        <span class="ms-val" style="color:#4ADE80"><span class="t-vi">41/41 Cổng G0–G7 (Đạt 100%)</span><span class="t-en">41/41 Gates G0–G7 (100% Passed)</span></span>
+        <span class="ms-val" style="color:#4ADE80"><span class="t-vi">G0–G8 &amp; 68/68 Bất biến (Đạt 100%)</span><span class="t-en">G0–G8 &amp; 68/68 Invariants (100% Passed)</span></span>
       </div>
       <div class="meta-strip-item">
         <span class="ms-label"><span class="t-vi">Nguyên lý thiết kế</span><span class="t-en">Design Principle</span></span>
@@ -889,7 +889,7 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
       <!-- Vietnamese Content -->
       <div class="t-vi">
         <div class="rpt-block">
-          <h4><span style="color:var(--blue)">§ 2</span> 5 ĐÓNG GÓP KỸ THUẬT &amp; THUẬT TOÁN ĐỘC QUYỀN</h4>
+          <h4><span style="color:var(--blue)">§ 2</span> 7 ĐÓNG GÓP KỸ THUẬT &amp; THUẬT TOÁN ĐỘC QUYỀN</h4>
           
           <h5>Đóng góp 1: Hệ thống Số học Tài chính Bất biến Không Trôi Số Float</h5>
           <p>Dự án kiên quyết loại bỏ hoàn toàn việc sử dụng số thực dấu phẩy động (float, double, IEEE-754) trong tính toán khối lượng và giá thành. Xây dựng crate độc lập định nghĩa kiểu số nguyên tỉ lệ cố định <code>PriceTicks</code> (tỉ lệ 10<sup>-5</sup>) và <code>ScaledQuantity</code> (tỉ lệ 10<sup>-8</sup>).</p>
@@ -902,20 +902,26 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
           — <strong>Thuật toán phát hiện Lệnh Cá Mập Ẩn (MBO Iceberg Detection):</strong> Phân tích sự bất thường giữa khối lượng lệnh khớp thực tế và biến động độ sâu sổ lệnh Level 2, phát hiện chính xác các vị trí cá mập chèn lệnh ẩn để gom hàng hoặc phân phối.</p>
 
           <h5>Đóng góp 3: Mô Hình Tích Hợp Quyền Chọn Gamma Exposure (GEX)</h5>
-          <p>Đưa mô hình định giá quyền chọn phân tích vi cấu trúc Black-Scholes và đường cong biến động (IV Smile) vào ứng dụng phân tích dòng lệnh máy tính để bàn. Định vị chính xác các bức tường Gamma (Call Wall, Put Wall) và điểm Max Pain, giải thích hành vi phòng hộ (Hedging) của các nhà tạo lập thị trường.</p>
+          <p>Đưa mô hình định giá quyền chọn phân tích vi cấu trúc Black-Scholes và đường cong biến động (IV Smile) vào ứng dụng phân tích dòng lệnh máy tính để bàn. Hỗ trợ cả Crypto Options và OPRA/CBOE Gold Options. Định vị chính xác các bức tường Gamma (Call Wall, Put Wall) và điểm Max Pain, giải thích hành vi phòng hộ (Hedging) của các nhà tạo lập thị trường.</p>
 
           <h5>Đóng góp 4: Kiến Trúc Hiệu Năng Cao Phân Tầng</h5>
           <p>Thiết kế mô hình kết hợp Tokio Actor + Ring Buffer không khóa + Tauri 2 IPC + GPU Viewport Culling. Giải quyết triệt để hiện tượng ngốn RAM của các ứng dụng Electron: VluxChart chỉ chiếm <strong>18.4 MB RAM</strong> khi ngâm tải 100.000 lệnh và giữ vững <strong>60 FPS</strong> trên màn hình.</p>
 
           <h5>Đóng góp 5: Cầu Nối Chuẩn Hóa MetaTrader 5 C-API</h5>
           <p>Xây dựng thành công cầu nối cục bộ thời gian thực từ Python sang MT5 Terminal C-API trên Windows. Tự động nhận diện mã ký hiệu vàng giữa các sàn giao dịch (Exness <code>XAUUSDm</code>, IC Markets <code>XAUUSD</code>, Pepperstone <code>XAUUSD.a</code>).</p>
+
+          <h5>Đóng góp 6: Bộ Kết Nối CME Globex L3 MBO 2 Tầng &amp; Bắt Xung Lệnh Gốc</h5>
+          <p>Tích hợp trực tiếp dữ liệu CME Globex Level-3 Market-by-Order với kiến trúc 2 tầng: cung cấp luồng OHLCV trực tiếp miễn phí cho các chỉ số tương lai ES/NQ/CL/GC và cơ chế BYOK kết nối Databento GLBX.MDP3 (xác thực CRAM-SHA256) / dxFeed / Rithmic. Mô phỏng hàng đợi khớp lệnh FIFO và nhận diện các đợt quét Stop-Sweep đa tick.</p>
+
+          <h5>Đóng góp 7: Nến Phi Thời Gian, Spread Đa Chân AST &amp; Phân Quyền 3 Cấp Argon2id</h5>
+          <p>Phát triển bộ nến bước giá Range bars (10R, 15R), nến khối lượng Volume bars (500V) và nến số lệnh Tick bars bảo toàn nghiêm ngặt volume/delta; hỗ trợ thiết lập công thức Spread tổng hợp an toàn qua cây cú pháp AST (<code>SYNTH:*</code>); cùng hệ thống xác thực mã hóa Argon2id phân quyền 3 cấp (PILOT / PRO / QUANT) độc lập không phụ thuộc cloud.</p>
         </div>
       </div>
 
       <!-- English Content -->
       <div class="t-en">
         <div class="rpt-block">
-          <h4><span style="color:var(--blue)">§ 2</span> FIVE CORE TECHNICAL &amp; ALGORITHMIC CONTRIBUTIONS</h4>
+          <h4><span style="color:var(--blue)">§ 2</span> SEVEN CORE TECHNICAL &amp; ALGORITHMIC CONTRIBUTIONS</h4>
           
           <h5>Contribution 1: Zero-Float-Drift Invariant Financial Arithmetic</h5>
           <p>The platform completely rejects standard floating-point numbers (<code>float</code>, <code>double</code>, IEEE-754) for volume accumulation and price levels. We engineered an isolated crate defining scaled integer types <code>PriceTicks</code> (10<sup>-5</sup> scale) and <code>ScaledQuantity</code> (10<sup>-8</sup> scale).</p>
@@ -928,13 +934,19 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
           — <strong>MBO Iceberg Liquidity Detector:</strong> Anomaly detection contrasting actual printed trade volume against Level 2 order book liquidity revisions to pinpoint concealed institutional orders.</p>
 
           <h5>Contribution 3: Integrated Options Gamma Exposure (GEX) Modeling</h5>
-          <p>Integrates Black-Scholes options pricing and implied volatility (IV Smile) dynamics directly into desktop order flow charts. Pinpoints dealer Call Walls, Put Walls, and Max Pain levels to demystify dealer hedging flows.</p>
+          <p>Integrates Black-Scholes options pricing and implied volatility (IV Smile) dynamics directly into desktop order flow charts for both Crypto and OPRA/CBOE Gold Options. Pinpoints dealer Call Walls, Put Walls, and Max Pain levels to demystify dealer hedging flows.</p>
 
           <h5>Contribution 4: Multi-Tier High-Performance Architecture</h5>
           <p>Engineered a pipeline marrying Rust Tokio actors, lock-free ring buffers, native Tauri 2 IPC, and GPU viewport culling. Eliminates typical Electron memory bloat: VluxChart consumes a flat <strong>18.4 MB RAM</strong> under a 100,000 trade soak test while locking <strong>60 FPS</strong>.</p>
 
           <h5>Contribution 5: Real-Time MetaTrader 5 C-API Bridge</h5>
           <p>Implemented a zero-latency local IPC bridge linking the analytical core with the Windows MetaTrader 5 terminal process. Features automated symbol resolution handling broker-specific naming variations (Exness <code>XAUUSDm</code>, IC Markets <code>XAUUSD</code>, Pepperstone <code>XAUUSD.a</code>).</p>
+
+          <h5>Contribution 6: 2-Tier CME Globex L3 MBO Connector &amp; Native Order Tracking</h5>
+          <p>Engineered direct CME Globex Level-3 Market-by-Order ingestion with a dual-tier approach: free live OHLCV for benchmark futures (ES, NQ, CL, GC) plus BYOK direct connectivity to Databento GLBX.MDP3 (CRAM-SHA256 authenticated), dxFeed, and Rithmic for microsecond FIFO queue tracking and Stop-Sweep detection.</p>
+
+          <h5>Contribution 7: Non-Time Bars, Safe AST Synthetic Spreads &amp; Argon2id Auth</h5>
+          <p>Implemented Range, Volume, and Tick discrete non-time bars with strict volume/delta conservation; multi-leg synthetic spreads via safe AST parser (<code>SYNTH:*</code>); and zero-cloud Argon2id local encrypted authentication with 3-tier entitlement privileges (PILOT / PRO / QUANT).</p>
         </div>
       </div>
     </div>
@@ -1216,8 +1228,8 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
         </div>
 
         <div class="rpt-block" style="margin-top:1.8rem">
-          <h4><span style="color:var(--blue)">§ 5.2</span> KẾT QUẢ NGHIỆM THU 41 BÀI KIỂM TRA GATE G0 – G7</h4>
-          <p>Hệ thống tuân thủ quy trình kiểm thử 8 cổng kiểm soát chất lượng đạt 100% ĐẠT trong 65.47 giây:</p>
+          <h4><span style="color:var(--blue)">§ 5.2</span> KẾT QUẢ NGHIỆM THU GATE G0 – G8 &amp; 68 BẤT BIẾN TOÁN HỌC</h4>
+          <p>Hệ thống tuân thủ quy trình kiểm thử 9 cổng kiểm soát chất lượng đạt 100% ĐẠT cùng 68/68 bất biến toán học vi cấu trúc:</p>
           <div class="tbl-wrap">
             <table class="rpt-table">
               <thead>
@@ -1277,10 +1289,22 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
                   <td>Thử nghiệm phiên giao dịch trực tiếp Pilot 0 sự cố, kiểm tra trôi số float.</td>
                   <td><span class="tag-pass">ĐẠT 100%</span></td>
                 </tr>
+                <tr>
+                  <td><strong>Gate G8</strong></td>
+                  <td><span class="mono">Toàn diện</span></td>
+                  <td>Tích hợp kết nối CME Globex L3 MBO, nến phi thời gian Range/Volume/Tick, AST Synthetic Spreads và phân quyền 3 cấp Argon2id.</td>
+                  <td><span class="tag-pass">ĐẠT 100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>MATH</strong></td>
+                  <td><span class="mono">68 / 68</span></td>
+                  <td>Kiểm định 68 bất biến toán học: bảo toàn khối lượng/Delta, Steidlmayer 70% VA, nPOC, Absorption, CVD Divergence, Options GEX, Top 7 Vùng, L3 FIFO Iceberg &amp; Stop-Sweep.</td>
+                  <td><span class="tag-pass">ĐẠT 100%</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:.8rem;font-size:.88rem;color:#4ADE80">👉 <strong>Tổng kết nghiệm thu: 41/41 bài test tự động đều ĐẠT (100% PASSED) trong 65.47 giây.</strong></p>
+          <p style="margin-top:.8rem;font-size:.88rem;color:#4ADE80">👉 <strong>Tổng kết nghiệm thu: Vượt qua toàn bộ 9 Cổng G0–G8 và 68/68 bài kiểm toán bất biến vi cấu trúc (100% PASSED).</strong></p>
         </div>
       </div>
 
@@ -1356,8 +1380,8 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
         </div>
 
         <div class="rpt-block" style="margin-top:1.8rem">
-          <h4><span style="color:var(--blue)">§ 5.2</span> QUALITY ASSURANCE VERIFICATION: 41 GATES (G0–G7)</h4>
-          <p>The platform adheres to a gated quality control methodology achieving a 100% pass rate in 65.47 seconds:</p>
+          <h4><span style="color:var(--blue)">§ 5.2</span> QUALITY ASSURANCE VERIFICATION: 9 GATES (G0–G8) &amp; 68 INVARIANTS</h4>
+          <p>The platform adheres to a gated quality control methodology achieving a 100% pass rate across 9 deployment gates plus 68/68 Order Flow mathematical invariants:</p>
           <div class="tbl-wrap">
             <table class="rpt-table">
               <thead>
@@ -1417,10 +1441,22 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
                   <td>Live pilot execution session with zero crashes and zero float drift.</td>
                   <td><span class="tag-pass">PASSED 100%</span></td>
                 </tr>
+                <tr>
+                  <td><strong>Gate G8</strong></td>
+                  <td><span class="mono">Full Suite</span></td>
+                  <td>CME Globex L3 MBO connector, Range/Volume/Tick non-time bars, safe AST Synthetic Spreads (`SYNTH:*`), Argon2id 3-tier auth &amp; entitlements.</td>
+                  <td><span class="tag-pass">PASSED 100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>MATH</strong></td>
+                  <td><span class="mono">68 / 68</span></td>
+                  <td>68 mathematical invariants verified: volume/delta conservation, Steidlmayer 70% VA, nPOC, Absorption, CVD Divergence, Options GEX, Top 7 Zones, L3 FIFO Iceberg &amp; Stop-Sweep.</td>
+                  <td><span class="tag-pass">PASSED 100%</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
-          <p style="margin-top:.8rem;font-size:.88rem;color:#4ADE80">👉 <strong>Comprehensive QA Outcome: All 41 automated tests PASSED (100%) in 65.47 seconds.</strong></p>
+          <p style="margin-top:.8rem;font-size:.88rem;color:#4ADE80">👉 <strong>Comprehensive QA Outcome: Full suite passed across all 9 Gates G0–G8 and 68/68 mathematical invariants verified (100% PASSED).</strong></p>
         </div>
       </div>
     </div>
@@ -1432,8 +1468,8 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
         <div class="rpt-block">
           <h4><span style="color:var(--blue)">§ 6</span> HẠN CHẾ KỸ THUẬT &amp; HƯỚNG PHÁT TRIỂN TIẾP THEO</h4>
           <p>Với tinh thần kỹ thuật nghiêm túc và thực tế, dự án nhìn nhận thẳng thắn những mặt hạn chế hiện tại:</p>
-          <p>1. <strong>Dữ liệu MBO của sàn truyền thống (CME):</strong><br>
-          Hiện tại dữ liệu MBO của VluxChart được phát hiện thông qua thuật toán phân tích biến động thanh khoản Level 2 và dòng tick khớp thực tế. Để có dữ liệu MBO gốc trực tiếp (Direct ITCH Protocol) từ sàn CME, người dùng cần có tài khoản thuê bao dữ liệu đắt đỏ từ các nhà cung cấp như Rithmic hoặc CQG.</p>
+          <p>1. <strong>Dữ liệu MBO của sàn CME (Đã giải quyết ở Gate G8):</strong><br>
+          Trước đây dữ liệu MBO phụ thuộc vào các đường truyền định chế đắt đỏ. Ở bản cập nhật G8, VluxChart đã triển khai thành công <strong>Kiến trúc kết nối 2 tầng (2-Tier CME Globex Connector)</strong>: cấp sẵn luồng OHLCV trực tiếp miễn phí cho các chỉ số ES/NQ/CL/GC và cơ chế BYOK (Bring-Your-Own-Key) trực tiếp đến Databento GLBX.MDP3, dxFeed hoặc Rithmic để đọc dữ liệu L3 FIFO queue và Iceberg tracking.</p>
           <p>2. <strong>Hỗ trợ Hệ điều hành:</strong><br>
           Bản phát hành hiện tại được tối ưu chuyên biệt cho hệ điều hành <strong>Windows 64-bit</strong> (do phụ thuộc vào MetaTrader 5 C-API chạy trên Windows). Việc chuyển đổi sang macOS/Linux đang cần giải pháp giả lập Wine cho MT5.</p>
           
@@ -1465,8 +1501,8 @@ footer{margin-top:4rem;display:flex;justify-content:space-between;flex-wrap:wrap
         <div class="rpt-block">
           <h4><span style="color:var(--blue)">§ 6</span> TECHNICAL LIMITATIONS &amp; FUTURE ROADMAP</h4>
           <p>In the spirit of transparent engineering rigor, we acknowledge several current architectural constraints:</p>
-          <p>1. <strong>Traditional Venue (CME) MBO Market Feeds:</strong><br>
-          VluxChart currently infers Market-by-Order (MBO) structures via Level 2 algorithmic order book delta tracking and printed trades. Native CME ITCH protocol ingestion requires institutional commercial subscriptions through vendors such as Rithmic or CQG.</p>
+          <p>1. <strong>Traditional Venue (CME) MBO Market Feeds (Resolved in Gate G8):</strong><br>
+          Previously, institutional MBO feeds required high-cost enterprise vendor terminals. As of Gate G8, VluxChart implements a <strong>2-Tier CME Globex Connector</strong>: free live OHLCV streaming for benchmark futures (ES, NQ, CL, GC) alongside direct BYOK (Bring-Your-Own-Key) connectivity to Databento GLBX.MDP3, dxFeed, or Rithmic for native L3 FIFO order queues and Iceberg tracking.</p>
           <p>2. <strong>Operating System Constraints:</strong><br>
           The initial release is optimized specifically for <strong>Windows 64-bit</strong> due to direct memory dependency on the MetaTrader 5 Windows C-API. Cross-platform support for macOS/Linux requires containerized Wine bridging for MT5.</p>
           
