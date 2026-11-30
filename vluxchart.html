@@ -7,449 +7,454 @@
 <meta name="description" content="VluxChart Terminal — High-performance order flow, 3D quantitative manifolds & causal microstructure desktop terminal by Nguyễn Phát Tài (VLUX).">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --obs:#07080C;--graph:#0D1017;--silver:#C9D0DD;--ice:#F3F5FA;--blue:#829BCB;--mute:#9DA6B8;--line:rgba(201,208,221,.16);
-  --emerald:#34D399;--amber:#E5A93C;--rose:#FB7185;--ease-expo:cubic-bezier(.16,1,.3,1);
-  --card:rgba(18,22,31,.78);--card-border:rgba(201,208,221,.14);
+  --obs:#08090D;--graph:#11141C;--char:#171A22;
+  --silver:#C9D0DD;--ice:#F3F5FA;--blue:#829BCB;--mute:#a6aebd;
+  --line:rgba(201,208,221,.18);
+  --card:rgba(23,26,34,.75);--card-border:rgba(201,208,221,.14);
+  --ease-expo:cubic-bezier(.2,.7,.2,1);
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
   box-sizing:border-box;color-scheme:dark
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html,body{max-width:100%;overflow-x:clip}
 body{
-  max-width:100%;overflow-x:clip;
   margin:0;min-height:100svh;
-  background:radial-gradient(68vw 58vh at 78% 0,#171e30,transparent 72%),var(--obs);
-  color:var(--silver);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(70vw 60vh at 80% 0,#1b2234,transparent 70%),var(--obs);
+  color:var(--silver);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;
   font-variant-numeric:tabular-nums
 }
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
 a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
-.wrap{width:min(1260px,100% - 3rem);margin-inline:auto}
-@media(max-width:480px){.wrap{width:min(1260px,100% - 1.5rem)}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:2px}
+.wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+@media(max-width:480px){.wrap{width:min(1240px,100% - 1.5rem)}}
 
 /* Bilingual toggle */
 html[lang="vi"] .t-en{display:none!important}
 html[lang="en"] .t-vi{display:none!important}
 
-/* Composite 1px Spotlight Border */
-.gx-spot{--mx:50%;--my:-20%;--spot:0;position:relative}
+/* Subtle VLUX Spotlight Surface & 1px Masked Border */
+.gx-spot{--mx:50%;--my:50%;--spot:0;position:relative}
+.gx-spot::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(130,155,203,.15),transparent 62%);
+  opacity:var(--spot);transition:opacity .35s ease;z-index:1
+}
 .gx-spot::after{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:radial-gradient(420px circle at var(--mx) var(--my),rgba(243,245,250,.75),rgba(130,155,203,.42) 32%,rgba(229,169,60,.24) 52%,transparent 68%);
+  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(243,245,250,.68),rgba(130,155,203,.38) 38%,transparent 68%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   mask-composite:exclude;
-  opacity:var(--spot);transition:opacity .38s var(--ease-expo);z-index:2
+  opacity:var(--spot);transition:opacity .35s ease;z-index:2
 }
 
-/* Header Navigation */
+/* Header & Navigation — Exact Original VLUX Portfolio Style */
 header{
-  position:fixed;inset:0 0 auto 0;z-index:40;padding-top:env(safe-area-inset-top,0px);
-  background:linear-gradient(180deg,rgba(7,8,12,.88) 0%,rgba(7,8,12,.48) 72%,rgba(7,8,12,0) 100%);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)
+  position:fixed;inset:0 0 auto 0;z-index:35;padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(8,9,13,.88) 0%,rgba(8,9,13,.52) 72%,rgba(8,9,13,0) 100%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
 }
 nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:.8rem}
-.logo{font-size:1.15rem;font-weight:600;color:var(--ice);letter-spacing:.05em}
+.logo{font-size:1.15rem;font-weight:500;color:var(--ice);letter-spacing:.05em}
 .logo sup{font-size:.5em;color:var(--mute)}
 .nav-links{
-  display:flex;align-items:center;gap:.22rem;padding:.22rem;border-radius:99px;
-  border:1px solid rgba(201,208,221,.13);background:rgba(13,16,23,.76)
+  display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center
 }
-.nav-pill{
-  font-size:.75rem;font-weight:500;color:var(--mute);padding:.3rem .76rem;border-radius:99px;
-  transition:color .25s,background .25s,box-shadow .25s;white-space:nowrap
+.nav-links a{
+  font-size:.82rem;color:var(--mute);padding:.35rem 0;
+  border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap
 }
-.nav-pill:hover{color:var(--ice)}
-.nav-pill.on{
-  color:var(--ice);background:rgba(130,155,203,.2);
-  box-shadow:inset 0 0 0 1px rgba(130,155,203,.45)
-}
-@media(max-width:1020px){.nav-links{display:none}}
-.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-links a:hover,.nav-links a.on{color:var(--ice);border-color:var(--silver)}
+@media(max-width:920px){.nav-links{display:none}}
+
+.nav-right{display:flex;align-items:center;gap:1.1rem}
 .lang-switch{
   display:inline-flex;align-items:center;gap:.25rem;padding:.2rem .48rem;
-  border-radius:99px;border:1px solid var(--line);background:rgba(18,22,31,.7);
-  font-size:.75rem;font-weight:600;letter-spacing:.05em
+  border-radius:99px;border:1px solid var(--line);background:rgba(20,24,34,.65);
+  font-size:.76rem;font-weight:600;letter-spacing:.05em
 }
-.lang-btn{all:unset;cursor:pointer;color:var(--mute);padding:.18rem .45rem;border-radius:99px;transition:all .2s ease}
+.lang-btn{
+  all:unset;cursor:pointer;color:var(--mute);padding:.18rem .45rem;border-radius:99px;
+  transition:all .2s ease
+}
 .lang-btn:hover{color:var(--ice)}
-.lang-btn[aria-pressed="true"]{color:var(--obs);background:var(--ice);font-weight:700}
+.lang-btn[aria-pressed="true"]{color:var(--obs);background:var(--silver);font-weight:600}
 .lang-sep{color:var(--line);font-size:.7rem;user-select:none}
-nav a.back{font-size:.84rem;color:var(--mute);padding:.4rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+nav a.back{font-size:.85rem;color:var(--mute);padding:.4rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 nav a.back:hover{color:var(--ice);border-color:var(--silver)}
 
 main{min-height:100svh;padding:0 0 5rem}
 
-.meta-tag{display:inline-flex;align-items:center;gap:.55rem;font:600 .74rem/1.2 var(--mono);color:var(--blue);margin-bottom:.75rem;letter-spacing:.06em;text-transform:uppercase}
-.meta-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);flex-shrink:0}
-.sec-title{font-size:clamp(1.75rem,3.3vw,2.45rem);font-weight:600;color:var(--ice);letter-spacing:-.025em;line-height:1.12;margin:0 0 .45rem}
-.sec-sub{font-size:.92rem;color:var(--mute);margin:0;max-width:60ch;line-height:1.55}
+/* Shared VLUX Typography Tokens */
+.meta-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.82rem;font-weight:400;color:var(--blue);margin-bottom:.85rem;letter-spacing:.02em
+}
+.meta-tag .dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80;flex-shrink:0}
+.sec-title{
+  font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:500;color:var(--ice);
+  letter-spacing:-.02em;line-height:1.15;margin:0 0 .5rem
+}
+.sec-sub{font-size:.94rem;color:var(--mute);margin:0;max-width:58ch;line-height:1.65}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.5rem;
+  border:1px solid var(--silver);border-radius:99px;color:var(--ice);font-size:.85rem;font-weight:400;
+  background:rgba(20,24,34,.55);transition:background .3s,color .3s,border-color .3s,transform .3s;cursor:pointer
+}
+.btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-2px)}
+.link{border-bottom:1px solid var(--line);padding-bottom:2px;font-size:.88rem;color:var(--silver);transition:color .3s,border-color .3s}
+.link:hover{color:var(--ice);border-color:var(--silver)}
 
 /* ==========================================================================
-   SCENE 1: PINNED 3D STAGE + VOLUMETRIC SILK-RIBBON WAVE + DRAGGABLE 3D DECK
+   SCENE 1: PINNED 3D STAGE WITH SYMMETRIC LEFT & RIGHT SILK WAVE STREAMS
    ========================================================================== */
 .hero-pin-track{position:relative;width:100%}
 @media(min-width:1024px){
-  html:not(.reduced-motion) .hero-pin-track{height:195svh}
+  html:not(.reduced-motion) .hero-pin-track{height:188svh}
   html:not(.reduced-motion) .hero-sticky{
     position:sticky;top:0;height:100svh;overflow:clip;
     display:flex;flex-direction:column;justify-content:center
   }
 }
 @media(max-width:1023px){
-  .hero-sticky{padding:clamp(5.6rem,10vw,7.2rem) 0 2.2rem;position:relative;overflow:clip}
+  .hero-sticky{padding:clamp(5.6rem,10vw,7rem) 0 2.5rem;position:relative;overflow:clip}
 }
+
 #fiberCv{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0
 }
 .hero-vignette{
   position:absolute;inset:0;pointer-events:none;z-index:1;
   background:
-    radial-gradient(46% 58% at 20% 50%,rgba(7,8,12,.76),rgba(7,8,12,.18) 68%,transparent),
-    linear-gradient(180deg,rgba(7,8,12,.35) 0%,transparent 18%,transparent 84%,rgba(7,8,12,.85) 100%)
+    radial-gradient(38% 34% at 50% 24%,rgba(8,9,13,.62),transparent 76%),
+    linear-gradient(180deg,rgba(8,9,13,.45) 0%,transparent 16%,transparent 86%,rgba(8,9,13,.9) 100%)
 }
-.hero-grid{
-  position:relative;z-index:2;display:grid;
-  grid-template-columns:minmax(0,.94fr) minmax(0,1.16fr);
-  gap:clamp(1.8rem,3.6vw,3.2rem);align-items:center;
-  padding-top:2.8rem;padding-bottom:2.6rem
+
+.hero-stage-inner{
+  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
+  gap:1.25rem;padding-top:2.6rem;padding-bottom:1rem
 }
-@media(max-width:1023px){
-  .hero-grid{grid-template-columns:1fr;padding-top:1rem;padding-bottom:1.4rem}
+@media(max-width:1023px){.hero-stage-inner{padding-top:.8rem}}
+
+.hero-copy{
+  text-align:center;max-width:740px;margin-inline:auto;
+  display:flex;flex-direction:column;align-items:center;
+  will-change:transform,opacity
 }
-.hero-copy{will-change:transform,opacity}
 .stage{perspective:1100px}
 h1{
-  margin:0 0 .45rem -.03em;font-weight:600;color:var(--ice);letter-spacing:-.04em;line-height:.96;
-  font-size:clamp(2.45rem,5.1vw,4.35rem);
-  background:linear-gradient(105deg,#9aa5bc 0%,#F3F5FA var(--gx,45%),#9aa5bc 100%);
+  margin:0 0 .7rem -.03em;font-weight:600;color:var(--ice);letter-spacing:-.04em;line-height:.95;
+  font-size:clamp(2.5rem,5.5vw,4.45rem);
+  background:linear-gradient(105deg,#8f9ab0 0%,#F3F5FA var(--gx,45%),#8f9ab0 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:left center;transition:transform .3s ease-out;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:center center;transition:transform .3s ease-out;
   will-change:transform,translate
 }
-.hero-subline{
-  display:block;font-size:clamp(1.3rem,2.45vw,2.05rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;
-  margin:0 0 1rem;
-  background:linear-gradient(180deg,#FBE5B6 5%,var(--amber) 60%,#D08728 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent
+.lead{
+  font-size:clamp(.96rem,1.35vw,1.12rem);line-height:1.62;color:var(--silver);
+  max-width:56ch;margin:0 0 1.15rem
 }
-.lead{font-size:clamp(.95rem,1.25vw,1.06rem);line-height:1.6;color:var(--silver);max-width:44ch;margin:0 0 1.45rem}
-.actions{display:flex;gap:.85rem;align-items:center;flex-wrap:wrap;margin-bottom:1.55rem}
-.btn{
-  display:inline-flex;align-items:center;gap:.5rem;padding:.74rem 1.35rem;
-  border:1px solid var(--silver);border-radius:99px;color:var(--ice);font-size:.83rem;font-weight:500;
-  background:rgba(18,22,31,.68);transition:background .3s var(--ease-expo),color .3s,border-color .3s,transform .3s var(--ease-expo),box-shadow .3s;cursor:pointer
-}
-.btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(243,245,250,.35)}
-.btn-primary{
-  background:linear-gradient(180deg,rgba(130,155,203,.34),rgba(130,155,203,.14));
-  border-color:rgba(130,155,203,.68);
-  box-shadow:0 0 0 1px rgba(130,155,203,.25),0 10px 30px -8px rgba(130,155,203,.35)
-}
-.btn-primary:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
-.link{border-bottom:1px solid var(--line);padding-bottom:2px;font-size:.85rem;color:var(--silver);transition:color .3s,border-color .3s}
-.link:hover{color:var(--ice);border-color:var(--silver)}
+.actions{display:flex;gap:1.25rem;align-items:center;justify-content:center;flex-wrap:wrap}
 
-.hero-metrics{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;
-  padding-top:1.05rem;border-top:1px solid rgba(201,208,221,.14);max-width:500px
-}
-@media(max-width:560px){.hero-metrics{grid-template-columns:repeat(2,1fr)}}
-.hm-item{display:grid;gap:.08rem}
-.hm-val{font-size:1.05rem;font-weight:600;color:var(--ice);font-family:var(--mono);letter-spacing:-.02em}
-.hm-lbl{font-size:.7rem;color:var(--mute);line-height:1.3}
-
-/* 3D Draggable Cascading Screen Deck */
+/* Centered 3D Draggable Screen Deck (Flanked on Left & Right by Silk Waves) */
 .deck-stage{
-  position:relative;width:100%;max-width:680px;margin-inline:auto;
+  position:relative;width:min(748px,100%);margin-inline:auto;
   will-change:transform,opacity;user-select:none
 }
 .deck-toolbar{
-  display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;
-  margin-bottom:.8rem;position:relative;z-index:6
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;
+  margin-bottom:.55rem;position:relative;z-index:6
 }
 .deck-tabs{
-  display:inline-flex;align-items:center;gap:.22rem;padding:.22rem;border-radius:99px;
-  background:rgba(13,16,23,.84);border:1px solid rgba(201,208,221,.16);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-width:100%
+  display:inline-flex;align-items:center;gap:.2rem;padding:.22rem;border-radius:99px;
+  background:rgba(17,20,28,.82);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:100%;flex-wrap:wrap
 }
 .deck-tab{
-  all:unset;cursor:pointer;padding:.28rem .68rem;border-radius:99px;white-space:nowrap;
-  font:600 .72rem/1 var(--mono);color:var(--mute);transition:all .25s var(--ease-expo)
+  all:unset;cursor:pointer;padding:.26rem .64rem;border-radius:99px;white-space:nowrap;
+  font-size:.74rem;font-weight:500;color:var(--mute);transition:all .25s var(--ease-expo)
 }
 .deck-tab:hover{color:var(--ice)}
-.deck-tab[aria-selected="true"]{color:var(--obs);background:var(--ice);box-shadow:0 2px 12px rgba(243,245,250,.28)}
+.deck-tab[aria-selected="true"]{color:var(--obs);background:var(--silver);font-weight:600}
 @media(max-width:560px){
-  .deck-tabs{flex-wrap:wrap;border-radius:14px}
-  .deck-tab{padding:.25rem .48rem;font-size:.62rem}
+  .deck-tabs{border-radius:14px}
+  .deck-tab{padding:.24rem .48rem;font-size:.68rem}
 }
-.deck-actions-bar{display:inline-flex;align-items:center;gap:.42rem}
+.deck-actions-bar{display:inline-flex;align-items:center;gap:.4rem}
 .deck-hint{
-  font-size:.7rem;color:var(--amber);font-family:var(--mono);letter-spacing:.02em;
-  padding:.25rem .62rem;border-radius:99px;background:rgba(229,169,60,.1);
-  border:1px solid rgba(229,169,60,.28);display:inline-flex;align-items:center;gap:.32rem
+  font-size:.73rem;color:var(--blue);padding:.24rem .6rem;border-radius:99px;
+  background:rgba(130,155,203,.1);border:1px solid rgba(130,155,203,.28)
 }
 .deck-zoom-btn{
-  all:unset;cursor:pointer;padding:.26rem .66rem;border-radius:99px;
-  font:500 .73rem/1 var(--sans);color:var(--silver);background:rgba(18,22,31,.82);
-  border:1px solid var(--line);transition:all .2s ease
+  all:unset;cursor:pointer;padding:.25rem .64rem;border-radius:99px;
+  font-size:.74rem;font-weight:500;color:var(--silver);background:rgba(20,24,34,.78);
+  border:1px solid var(--line);transition:all .22s ease
 }
-.deck-zoom-btn:hover{color:var(--ice);border-color:var(--silver);background:rgba(130,155,203,.18)}
+.deck-zoom-btn:hover{color:var(--obs);background:var(--ice);border-color:var(--ice)}
 
-.deck-viewport{position:relative;width:100%;aspect-ratio:1.26/1;perspective:1450px}
-@media(max-width:640px){.deck-viewport{aspect-ratio:1.14/1}}
+.deck-viewport{position:relative;width:100%;aspect-ratio:16/9.6;perspective:1450px}
+@media(max-width:640px){.deck-viewport{aspect-ratio:16/10.5}}
 .deck-3d{
   position:absolute;inset:0;transform-style:preserve-3d;
-  transform:rotateY(var(--deck-ry,-13.5deg)) rotateX(var(--deck-rx,4.5deg));
+  transform:rotateY(var(--deck-ry,-7.5deg)) rotateX(var(--deck-rx,5.5deg));
   transition:transform .1s linear
 }
 .deck-card{
-  position:absolute;width:77%;aspect-ratio:16/10;border-radius:15px;overflow:hidden;
+  position:absolute;width:82%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
   background:#090B10;border:1px solid rgba(201,208,221,.24);
-  box-shadow:0 28px 68px -16px rgba(0,0,0,.94),0 0 0 1px rgba(255,255,255,.04) inset;
+  box-shadow:0 26px 64px -16px rgba(0,0,0,.92),0 0 32px rgba(130,155,203,.12);
   cursor:grab;touch-action:pan-y;
   transition:left .55s var(--ease-expo),top .55s var(--ease-expo),transform .55s var(--ease-expo),opacity .45s var(--ease-expo),border-color .3s,box-shadow .3s;
   will-change:transform,left,top,opacity
 }
 .deck-card[data-pos="0"]{
-  left:0%;top:27%;z-index:4;opacity:1;
-  transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),68px) rotateZ(var(--drag-rot,0deg));
-  border-color:rgba(243,245,250,.48);
-  box-shadow:0 32px 74px -14px rgba(0,0,0,.96),0 0 42px rgba(130,155,203,.24);
+  left:9%;top:14%;z-index:4;opacity:1;
+  transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),56px) rotateZ(var(--drag-rot,0deg));
+  border-color:rgba(243,245,250,.42);
+  box-shadow:0 32px 72px -14px rgba(0,0,0,.95),0 0 42px rgba(130,155,203,.22);
   touch-action:none
 }
-.deck-card[data-pos="1"]{left:9.5%;top:18%;z-index:3;opacity:.88;transform:translate3d(0,0,16px) scale(.965);cursor:pointer}
-.deck-card[data-pos="2"]{left:18.5%;top:9%;z-index:2;opacity:.72;transform:translate3d(0,0,-36px) scale(.93);cursor:pointer}
-.deck-card[data-pos="3"]{left:26.5%;top:0%;z-index:1;opacity:.52;transform:translate3d(0,0,-88px) scale(.895);cursor:pointer}
-.deck-card[data-pos="1"]:hover,.deck-card[data-pos="2"]:hover,.deck-card[data-pos="3"]:hover{opacity:.98;border-color:rgba(243,245,250,.45)}
+.deck-card[data-pos="1"]{left:13%;top:9%;z-index:3;opacity:.82;transform:translate3d(0,0,8px) scale(.955);cursor:pointer}
+.deck-card[data-pos="2"]{left:5%;top:9%;z-index:2;opacity:.68;transform:translate3d(0,0,-32px) scale(.925);cursor:pointer}
+.deck-card[data-pos="3"]{left:9%;top:3%;z-index:1;opacity:.48;transform:translate3d(0,0,-72px) scale(.89);cursor:pointer}
+.deck-card[data-pos="1"]:hover,.deck-card[data-pos="2"]:hover,.deck-card[data-pos="3"]:hover{opacity:.96;border-color:rgba(243,245,250,.42)}
 .deck-card.dragging{
-  transition:none!important;cursor:grabbing!important;border-color:var(--amber);
-  box-shadow:0 38px 84px -12px rgba(0,0,0,.96),0 0 44px rgba(229,169,60,.28)
+  transition:none!important;cursor:grabbing!important;border-color:var(--ice);
+  box-shadow:0 38px 84px -12px rgba(0,0,0,.96),0 0 46px rgba(130,155,203,.32)
 }
 .dc-bar{
   display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:.4rem .72rem;background:rgba(10,13,19,.95);border-bottom:1px solid rgba(201,208,221,.12);
-  font-family:var(--mono);font-size:.67rem;color:var(--silver)
+  padding:.42rem .78rem;background:rgba(11,14,20,.95);border-bottom:1px solid rgba(201,208,221,.12);
+  font-size:.74rem;font-weight:500;color:var(--silver)
 }
-.dc-live{display:inline-flex;align-items:center;gap:.38rem;font-weight:600;color:var(--ice)}
-.dc-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
-.dc-tag{color:var(--mute);font-size:.64rem}
-.deck-card img{width:100%;height:calc(100% - 26px);object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dc-live{display:inline-flex;align-items:center;gap:.42rem;color:var(--ice)}
+.dc-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80}
+.dc-tag{color:var(--mute);font-size:.72rem;font-weight:400}
+.deck-card img{width:100%;height:calc(100% - 28px);object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .dc-foot{
-  position:absolute;inset:auto 0 0 0;padding:.42rem .72rem;
-  background:linear-gradient(180deg,transparent,rgba(7,8,12,.94) 68%);
-  display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.65rem;color:var(--silver)
+  position:absolute;inset:auto 0 0 0;padding:.45rem .8rem;
+  background:linear-gradient(180deg,transparent,rgba(8,9,13,.94) 70%);
+  display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--silver)
 }
+.dc-pill{color:var(--ice);font-weight:500}
 
-/* Bottom Hero Live Telemetry Ticker */
-.hero-ticker-bar{
-  position:absolute;inset:auto 0 0 0;z-index:3;
-  border-top:1px solid rgba(201,208,221,.1);background:rgba(7,8,12,.76);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  display:flex;align-items:center;height:36px;overflow:hidden
+/* Compact Spec Strip below Hero (Original VLUX Spec Grid DNA) */
+.spec-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;
+  padding:1.8rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-top:.5rem
 }
-@media(max-width:1023px){.hero-ticker-bar{position:relative;margin-top:1.2rem;border-bottom:1px solid rgba(201,208,221,.1)}}
-.ticker-track{display:flex;align-items:center;gap:2.2rem;white-space:nowrap;animation:vluxTicker 42s linear infinite;padding-left:1rem}
-.hero-ticker-bar.paused .ticker-track,.hero-ticker-bar:hover .ticker-track{animation-play-state:paused}
-@keyframes vluxTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tk-item{display:inline-flex;align-items:center;gap:.48rem;font:600 .67rem/1 var(--mono);letter-spacing:.11em;color:var(--silver);text-transform:uppercase}
-.tk-item i{width:5px;height:5px;border-radius:50%;background:var(--emerald);box-shadow:0 0 6px var(--emerald);display:inline-block}
-.tk-item b{color:var(--amber);font-weight:600}
-.ticker-pause{
-  all:unset;cursor:pointer;margin-left:auto;padding:0 .85rem;height:100%;
-  background:rgba(13,16,23,.96);border-left:1px solid rgba(201,208,221,.12);
-  font:600 .68rem/1 var(--mono);color:var(--mute);z-index:2;flex-shrink:0;transition:color .2s
-}
-.ticker-pause:hover{color:var(--ice)}
+@media(max-width:760px){.spec-strip{grid-template-columns:repeat(2,1fr);gap:1.1rem}}
+.spec-item{display:grid;gap:.2rem}
+.spec-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);font-weight:500}
+.spec-val{font-size:1.22rem;font-weight:500;color:var(--ice)}
+.spec-note{font-size:.82rem;color:var(--mute)}
 
 /* ==========================================================================
-   SCENE 2: INTERACTIVE 2.5× PIXEL-LOUPE WORKBENCH (4 COMPACT PILLARS)
+   SCENE 2: HỆ SINH THÁI GIAO DIỆN VLUXCHART (#gallery)
+   3D Curved Perspective + Kinetic Velocity Tilt + Inner Parallax + Bento Morph
    ========================================================================== */
-.loupe-section{padding:4.2rem 0 4.6rem;border-top:1px solid var(--line)}
-.loupe-head{
+.atlas-section{padding:clamp(3.6rem,7vw,5.2rem) 0 4.2rem}
+.atlas-head{
   display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.6rem
 }
-.loupe-hotspots{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
-.hs-chip{
-  all:unset;cursor:pointer;padding:.34rem .72rem;border-radius:99px;
-  background:rgba(18,22,31,.82);border:1px solid rgba(201,208,221,.16);
-  font:600 .71rem/1.2 var(--mono);color:var(--silver);transition:all .22s var(--ease-expo)
+.atlas-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.flt-tabs,.view-tabs{
+  display:inline-flex;gap:.22rem;padding:.24rem;border-radius:99px;
+  background:rgba(20,24,34,.68);border:1px solid var(--line);flex-wrap:wrap
 }
-.hs-chip:hover{color:var(--ice);border-color:var(--amber);background:rgba(229,169,60,.12)}
-.hs-chip.on{color:var(--obs);background:var(--amber);border-color:var(--amber)}
+.flt-btn,.view-btn{
+  all:unset;cursor:pointer;padding:.34rem .82rem;border-radius:99px;
+  font-size:.78rem;font-weight:400;color:var(--mute);transition:all .25s var(--ease-expo);white-space:nowrap
+}
+.flt-btn:hover,.view-btn:hover{color:var(--ice)}
+.flt-btn.on,.view-btn.on{color:var(--obs);background:var(--silver);font-weight:600}
 
-.loupe-layout{
-  display:grid;grid-template-columns:minmax(270px,3.6fr) minmax(0,8.4fr);gap:1.4rem;align-items:stretch
-}
-@media(max-width:960px){.loupe-layout{grid-template-columns:1fr}}
-
-.loupe-rail{display:grid;gap:.65rem;align-content:start}
-.lp-btn{
-  all:unset;cursor:pointer;padding:1rem 1.15rem;border-radius:16px;
-  background:rgba(18,22,31,.65);border:1px solid rgba(201,208,221,.12);
-  display:grid;gap:.34rem;transition:all .28s var(--ease-expo);box-sizing:border-box
-}
-.lp-btn:hover{border-color:rgba(130,155,203,.4);background:rgba(22,27,38,.85);transform:translateY(-1px)}
-.lp-btn.on{
-  background:linear-gradient(135deg,rgba(130,155,203,.16),rgba(16,20,29,.92));
-  border-color:rgba(130,155,203,.58);
-  box-shadow:inset 3px 0 0 var(--amber),0 14px 34px -14px rgba(0,0,0,.8)
-}
-.lp-top{display:flex;justify-content:space-between;align-items:center;font:600 .68rem/1 var(--mono);color:var(--blue)}
-.lp-btn.on .lp-top{color:var(--amber)}
-.lp-title{font-size:.96rem;font-weight:600;color:var(--ice);line-height:1.3}
-.lp-desc{font-size:.78rem;color:var(--mute);line-height:1.45}
-.lp-pills{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.18rem}
-.lp-pills span{font:600 .63rem/1 var(--mono);padding:.2rem .46rem;border-radius:5px;background:rgba(201,208,221,.07);color:var(--silver)}
-
-.loupe-stage-wrap{
-  position:relative;border-radius:20px;overflow:hidden;
-  border:1px solid rgba(201,208,221,.22);background:#07090D;
-  box-shadow:0 26px 64px -18px rgba(0,0,0,.9),0 0 36px rgba(130,155,203,.12);
-  display:flex;flex-direction:column
-}
-.ls-topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
-  padding:.55rem .9rem;background:rgba(10,13,19,.95);border-bottom:1px solid rgba(201,208,221,.12);
-  font:600 .7rem/1.2 var(--mono);color:var(--silver)
-}
-.ls-coords{color:var(--amber)}
-.ls-canvas{
-  position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
-  cursor:crosshair;touch-action:none;user-select:none;background:#06070A
-}
-.ls-canvas img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
-.loupe-glass{
-  position:absolute;left:0;top:0;width:204px;height:204px;border-radius:50%;
-  border:1.5px solid rgba(243,245,250,.88);
-  box-shadow:0 18px 46px rgba(0,0,0,.92),0 0 0 1px rgba(130,155,203,.38),inset 0 0 22px rgba(7,8,12,.55);
-  background-repeat:no-repeat;background-color:#07080C;
-  transform:translate3d(calc(var(--lx,50px) - 102px),calc(var(--ly,50px) - 102px),0);
-  pointer-events:none;z-index:5;transition:opacity .2s ease
-}
-@media(max-width:640px){
-  .loupe-glass{width:146px;height:146px;transform:translate3d(calc(var(--lx,50px) - 73px),calc(var(--ly,50px) - 73px),0)}
-}
-.loupe-glass::before,.loupe-glass::after{
-  content:"";position:absolute;background:rgba(229,169,60,.45);pointer-events:none
-}
-.loupe-glass::before{left:50%;top:10px;bottom:10px;width:1px;transform:translateX(-.5px)}
-.loupe-glass::after{top:50%;left:10px;right:10px;height:1px;transform:translateY(-.5px)}
-.loupe-badge{
-  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
-  padding:.16rem .48rem;border-radius:99px;background:rgba(7,8,12,.88);
-  border:1px solid rgba(229,169,60,.55);font:700 .6rem/1 var(--mono);color:var(--amber);white-space:nowrap
-}
-
-/* ==========================================================================
-   SCENE 3: MOMENTUM INERTIA-DRAG 11-SCREEN VISUAL ATLAS (#gallery)
-   ========================================================================== */
-.atlas-section{padding:4.2rem 0 4.6rem;border-top:1px solid var(--line)}
-.atlas-head{
-  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.1rem;margin-bottom:1.4rem
-}
-.atlas-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.flt-tabs{
-  display:inline-flex;gap:.22rem;padding:.22rem;border-radius:99px;
-  background:rgba(13,16,23,.84);border:1px solid var(--line);flex-wrap:wrap
-}
-.flt-btn{
-  all:unset;cursor:pointer;padding:.32rem .74rem;border-radius:99px;
-  font:500 .74rem/1.2 var(--sans);color:var(--mute);transition:all .22s var(--ease-expo);white-space:nowrap
-}
-.flt-btn:hover{color:var(--ice)}
-.flt-btn.on{color:var(--obs);background:var(--ice);font-weight:600}
-.step-arrows{display:inline-flex;gap:.35rem}
+.step-arrows{display:inline-flex;gap:.38rem}
 .arr-btn{
-  all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;
-  display:grid;place-items:center;background:rgba(18,22,31,.82);border:1px solid var(--line);
-  color:var(--ice);font:600 .85rem/1 var(--mono);transition:all .2s
+  all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(20,24,34,.68);border:1px solid var(--line);
+  color:var(--ice);font-size:.9rem;transition:all .25s var(--ease-expo)
 }
-.arr-btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
+.arr-btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-1px)}
 
+/* 3D Curved Cinema Stream Mode */
 .atlas-viewport{
   position:relative;width:100%;overflow:hidden;cursor:grab;user-select:none;
-  padding:.3rem 0 .8rem;touch-action:pan-y
+  padding:1.1rem 0 1.5rem;touch-action:pan-y;
+  perspective:1500px
 }
 .atlas-viewport.dragging{cursor:grabbing}
 .atlas-track{
-  display:flex;gap:1.15rem;will-change:transform;
-  padding-inline:max(1.5rem,calc((100vw - 1260px)/2 + 1.5rem))
+  display:flex;gap:1.4rem;will-change:transform;transform-style:preserve-3d;
+  padding-inline:max(1.5rem,calc((100vw - 700px)/2))
 }
-.atlas-card{
-  flex:0 0 min(74vw,660px);border-radius:18px;overflow:hidden;
-  background:rgba(14,18,26,.92);border:1px solid rgba(201,208,221,.18);
-  box-shadow:0 22px 54px -18px rgba(0,0,0,.88);
-  display:flex;flex-direction:column;transition:border-color .3s,opacity .3s
+@media(max-width:760px){
+  .atlas-track{padding-inline:1.25rem;gap:1rem}
 }
-.atlas-card.hidden-cat{display:none}
-.atlas-card:hover{border-color:rgba(130,155,203,.55)}
-.ac-top{
-  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
-  padding:.52rem .85rem;background:rgba(9,11,16,.96);border-bottom:1px solid rgba(201,208,221,.11);
-  font:600 .69rem/1.2 var(--mono);color:var(--ice)
-}
-.ac-idx{color:var(--amber)}
-.ac-cat{
-  padding:.18rem .48rem;border-radius:99px;background:rgba(130,155,203,.14);
-  border:1px solid rgba(130,155,203,.3);color:var(--blue);font-size:.63rem
-}
-.ac-shot{position:relative;width:100%;aspect-ratio:16/9;background:#06070A;overflow:hidden}
-.ac-shot img{
-  width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;
-  transition:transform .55s var(--ease-expo)
-}
-.atlas-card:hover .ac-shot img{transform:scale(1.02)}
-.ac-foot{
-  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
-  padding:.58rem .85rem;background:rgba(11,14,20,.96);border-top:1px solid rgba(201,208,221,.1)
-}
-.ac-spec{font-size:.78rem;color:var(--silver);line-height:1.35}
-.ac-zoom{
-  all:unset;cursor:pointer;padding:.28rem .64rem;border-radius:99px;flex-shrink:0;
-  background:rgba(201,208,221,.08);border:1px solid rgba(201,208,221,.2);
-  font:600 .68rem/1 var(--mono);color:var(--ice);transition:all .2s
-}
-.ac-zoom:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
 
-.atlas-scrub-wrap{
-  display:flex;align-items:center;gap:.9rem;margin-top:.65rem
+.atlas-card{
+  --focus:1;--off:0;--vel-deg:0deg;--rx-card:0deg;--ry-card:0deg;
+  flex:0 0 min(78vw,700px);border-radius:20px;overflow:hidden;
+  padding:.65rem .65rem 1.05rem;
+  background:linear-gradient(145deg,rgba(23,26,34,.88),rgba(17,20,28,.74));
+  border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:0 24px 56px -18px rgba(0,0,0,.86);
+  display:flex;flex-direction:column;gap:.8rem;position:relative;
+  transform:
+    translate3d(0,calc((1 - var(--focus)) * 14px),calc(var(--focus) * 34px - 34px))
+    rotateY(calc(var(--off) * -13deg + var(--vel-deg)))
+    rotateX(var(--rx-card))
+    scale(calc(.91 + var(--focus) * .09));
+  opacity:calc(.54 + var(--focus) * .46);
+  transition:border-color .35s,box-shadow .4s;
+  will-change:transform,opacity
 }
+.atlas-card.hidden-cat{display:none!important}
+.atlas-card.is-center{
+  border-color:rgba(130,155,203,.52);
+  box-shadow:0 28px 64px -16px rgba(0,0,0,.92),0 0 34px rgba(130,155,203,.16)
+}
+.atlas-card:hover{
+  border-color:rgba(201,208,221,.48)
+}
+
+/* Bento Grid Overview Mode (Triggered by View Toggle) */
+.atlas-viewport.grid-mode{
+  cursor:default;perspective:1200px;overflow:visible;padding:.4rem 0 1rem
+}
+.atlas-viewport.grid-mode .atlas-track{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(350px,100%),1fr));
+  gap:1.4rem;
+  width:min(1240px,100% - 3rem);margin-inline:auto;padding-inline:0;
+  transform:none!important
+}
+@media(max-width:480px){
+  .atlas-viewport.grid-mode .atlas-track{width:min(1240px,100% - 1.5rem)}
+}
+.atlas-viewport.grid-mode .atlas-card{
+  flex:initial;opacity:1;
+  transform:perspective(950px) rotateX(var(--rx-card,0deg)) rotateY(var(--ry-card,0deg)) translateY(var(--lift-y,0px));
+  transition:transform .35s var(--ease-expo),border-color .3s,box-shadow .4s;
+  animation:rise .75s var(--ease-expo) both;
+  animation-delay:calc(var(--i,0) * 45ms)
+}
+.atlas-viewport.grid-mode .atlas-card:hover{
+  --lift-y:-4px;
+  border-color:rgba(130,155,203,.55);
+  box-shadow:0 20px 44px -14px rgba(0,0,0,.85),0 0 26px rgba(130,155,203,.14)
+}
+
+/* Shot Frame with Inner Parallax + Corner Reveal + Subtle Watermark */
+.ac-shot{
+  position:relative;width:100%;aspect-ratio:16/9.4;border-radius:13px;
+  background:linear-gradient(145deg,#0d1018,#161b28);
+  border:1px solid rgba(201,208,221,.14);overflow:hidden;z-index:2
+}
+.ac-shot img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  pointer-events:none;-webkit-user-drag:none;
+  transform:translate3d(calc(var(--off,0) * 22px),0,0) scale(1.065);
+  transition:transform .55s var(--ease-expo);
+  will-change:transform
+}
+.atlas-viewport.dragging .ac-shot img{transition:none}
+.atlas-viewport.grid-mode .ac-shot img{transform:scale(1.01);transition:transform .7s var(--ease-expo)}
+.atlas-card:hover .ac-shot img{transform:translate3d(calc(var(--off,0) * 14px),0,0) scale(1.095)}
+.atlas-viewport.grid-mode .atlas-card:hover .ac-shot img{transform:scale(1.06)}
+
+.ac-badge{
+  position:absolute;left:.75rem;top:.7rem;z-index:3;
+  padding:.22rem .62rem;border-radius:99px;
+  background:rgba(8,9,13,.78);border:1px solid rgba(201,208,221,.22);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-size:.72rem;font-weight:500;color:var(--silver);letter-spacing:.02em
+}
+.ac-zoom-corner{
+  all:unset;cursor:pointer;position:absolute;right:.75rem;top:.7rem;z-index:3;
+  padding:.26rem .68rem;border-radius:99px;
+  background:rgba(8,9,13,.82);border:1px solid rgba(201,208,221,.28);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  font-size:.74rem;font-weight:500;color:var(--ice);
+  opacity:.82;transform:translateY(2px);
+  transition:opacity .3s,transform .35s var(--ease-expo),background .25s,color .25s,border-color .25s
+}
+.atlas-card:hover .ac-zoom-corner{opacity:1;transform:translateY(0)}
+.ac-zoom-corner:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
+
+.ac-body{
+  padding:0 .45rem;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;z-index:2
+}
+.ac-txt{display:grid;gap:.24rem;min-width:0}
+.ac-txt h3{
+  margin:0;font-size:1.08rem;font-weight:500;color:var(--ice);
+  letter-spacing:-.01em;line-height:1.3
+}
+.ac-txt p{
+  margin:0;font-size:.85rem;color:var(--mute);line-height:1.5
+}
+.ac-num{
+  font-size:2.15rem;font-weight:300;line-height:.85;letter-spacing:-.04em;
+  color:rgba(201,208,221,.16);flex-shrink:0;transition:color .35s
+}
+.atlas-card.is-center .ac-num,.atlas-card:hover .ac-num{color:rgba(243,245,250,.44)}
+
+/* Interactive 01–11 Index Dock & Scrub Bar */
+.atlas-dock-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  margin-top:.55rem
+}
+.atlas-viewport.grid-mode + .wrap.atlas-dock-row{display:none}
+.atlas-dots{display:flex;align-items:center;gap:.32rem;flex-wrap:wrap}
+.ad-pill{
+  all:unset;cursor:pointer;padding:.24rem .54rem;border-radius:99px;
+  font-size:.74rem;font-weight:500;color:var(--mute);
+  border:1px solid transparent;background:rgba(20,24,34,.55);
+  transition:all .25s var(--ease-expo)
+}
+.ad-pill:hover{color:var(--ice);border-color:var(--line)}
+.ad-pill.on{color:var(--obs);background:var(--silver);font-weight:600}
+.ad-pill.hidden-cat{display:none}
+
+.atlas-scrub-box{display:flex;align-items:center;gap:.8rem;flex:1;min-width:200px;max-width:380px}
 .atlas-range{
-  flex:1;appearance:none;-webkit-appearance:none;height:5px;border-radius:99px;
-  background:rgba(201,208,221,.14);outline:none;cursor:pointer
+  flex:1;appearance:none;-webkit-appearance:none;height:4px;border-radius:99px;
+  background:rgba(201,208,221,.16);outline:none;cursor:pointer
 }
 .atlas-range::-webkit-slider-thumb{
-  -webkit-appearance:none;width:44px;height:12px;border-radius:99px;
-  background:var(--ice);border:1px solid var(--blue);box-shadow:0 0 12px rgba(243,245,250,.5);cursor:grab
+  -webkit-appearance:none;width:38px;height:10px;border-radius:99px;
+  background:var(--silver);border:1px solid var(--ice);cursor:grab
 }
-.atlas-count{font:600 .72rem/1 var(--mono);color:var(--mute);min-width:92px;text-align:right}
+.atlas-status{font-size:.78rem;color:var(--mute);min-width:74px;text-align:right}
 
 /* ==========================================================================
-   SCENE 4: 60 FPS LIVE VIDEO + 3-PAIR DRAG SPLIT CURTAIN (#demo)
+   SCENE 3: 60 FPS LIVE VIDEO & 3-PAIR DRAG SPLIT CURTAIN (#demo)
    ========================================================================== */
-.video-section{padding:4.2rem 0 4.6rem;border-top:1px solid var(--line)}
-.video-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.25rem;flex-wrap:wrap;gap:1rem}
+.video-section{padding:clamp(3.2rem,6vw,4.6rem) 0;border-top:1px solid var(--line)}
+.video-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.4rem;flex-wrap:wrap;gap:1rem}
 .demo-toolbar{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
 .demo-mode-tabs,.pair-tabs{
-  display:inline-flex;gap:.24rem;padding:.22rem;border-radius:99px;
-  background:rgba(13,16,23,.84);border:1px solid var(--line);flex-wrap:wrap
+  display:inline-flex;gap:.22rem;padding:.24rem;border-radius:99px;
+  background:rgba(20,24,34,.68);border:1px solid var(--line);flex-wrap:wrap
 }
 .pair-tabs{display:none}
 .pair-tabs.show{display:inline-flex}
 .demo-mode-btn,.pair-btn{
-  all:unset;cursor:pointer;padding:.34rem .82rem;border-radius:99px;
-  font:500 .75rem/1.2 var(--sans);color:var(--mute);transition:all .22s var(--ease-expo);white-space:nowrap
+  all:unset;cursor:pointer;padding:.34rem .84rem;border-radius:99px;
+  font-size:.78rem;font-weight:400;color:var(--mute);transition:all .25s var(--ease-expo);white-space:nowrap
 }
 .demo-mode-btn:hover,.pair-btn:hover{color:var(--ice)}
-.demo-mode-btn.on{color:var(--obs);background:var(--ice);font-weight:600}
-.pair-btn.on{color:var(--obs);background:var(--amber);font-weight:600}
+.demo-mode-btn.on{color:var(--obs);background:var(--silver);font-weight:600}
+.pair-btn.on{color:var(--ice);background:rgba(130,155,203,.24);box-shadow:inset 0 0 0 1px rgba(130,155,203,.48);font-weight:500}
 
 .video-frame{
   position:relative;border-radius:20px;overflow:hidden;
@@ -470,115 +475,112 @@ h1{
 .split-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .split-before{clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}
 .split-tag{
-  position:absolute;top:.9rem;z-index:3;padding:.32rem .72rem;border-radius:99px;
-  background:rgba(7,8,12,.86);border:1px solid rgba(201,208,221,.24);
-  font:600 .7rem/1 var(--mono);color:var(--ice);pointer-events:none;
+  position:absolute;top:.95rem;z-index:3;padding:.34rem .82rem;border-radius:99px;
+  background:rgba(8,9,13,.84);border:1px solid rgba(201,208,221,.24);
+  font-size:.76rem;font-weight:500;color:var(--ice);pointer-events:none;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
 }
-.split-tag.left{left:.9rem;color:var(--amber);border-color:rgba(229,169,60,.45)}
-.split-tag.right{right:.9rem;color:var(--emerald);border-color:rgba(52,211,153,.45)}
+.split-tag.left{left:.95rem}
+.split-tag.right{right:.95rem;border-color:rgba(130,155,203,.45)}
 .split-handle{
-  position:absolute;top:0;bottom:0;left:var(--split,50%);width:2px;
-  background:var(--ice);box-shadow:0 0 18px rgba(243,245,250,.85);z-index:4;pointer-events:none
+  position:absolute;top:0;bottom:0;left:var(--split,50%);width:1.5px;
+  background:var(--ice);box-shadow:0 0 18px rgba(243,245,250,.8);z-index:4;pointer-events:none
 }
 .split-knob{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   width:42px;height:42px;border-radius:50%;
-  background:rgba(10,13,19,.95);border:1.5px solid var(--ice);
-  box-shadow:0 8px 24px rgba(0,0,0,.85),0 0 20px rgba(130,155,203,.45);
-  display:grid;place-items:center;font:700 .85rem/1 var(--mono);color:var(--ice)
+  background:rgba(14,17,24,.94);border:1px solid var(--ice);
+  box-shadow:0 8px 24px rgba(0,0,0,.85),0 0 20px rgba(130,155,203,.4);
+  display:grid;place-items:center;font-size:.9rem;color:var(--ice)
 }
 
 /* ==========================================================================
-   SCENE 5: COMPACT TELEMETRY MATRIX (G0-G9) + EXPANDABLE DOSSIER DRAWER
+   SCENE 4: COMPACT VERIFICATION MATRIX (G0-G9) + EXPANDABLE DOSSIER
    ========================================================================== */
 .research-section{
-  margin-top:1rem;margin-bottom:4.5rem;padding:clamp(1.6rem,3.4vw,2.6rem);border-radius:24px;
-  background:linear-gradient(150deg,rgba(16,20,29,.86),rgba(10,12,18,.94));
+  margin-top:1rem;margin-bottom:4.5rem;padding:clamp(1.8rem,3.6vw,2.8rem);border-radius:24px;
+  background:linear-gradient(150deg,rgba(18,22,30,.85),rgba(11,13,18,.92));
   border:1px solid rgba(201,208,221,.18);
-  box-shadow:0 24px 60px -15px rgba(0,0,0,.78)
+  box-shadow:0 24px 60px -15px rgba(0,0,0,.75),0 0 35px rgba(130,155,203,.08)
 }
-.rs-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.5rem}
+.rs-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.6rem}
 .bench-bento{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.75rem;margin-bottom:1.25rem
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;margin-bottom:1.3rem
 }
 @media(max-width:1080px){.bench-bento{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.bench-bento{grid-template-columns:repeat(2,1fr)}}
 .bb-card{
-  padding:.95rem 1rem;border-radius:14px;background:rgba(201,208,221,.035);
-  border:1px solid rgba(201,208,221,.1);display:grid;gap:.2rem
+  padding:1rem 1.05rem;border-radius:14px;background:rgba(201,208,221,.04);
+  border:1px solid rgba(201,208,221,.1);display:grid;gap:.22rem;position:relative;z-index:2
 }
-.bb-k{font:600 .64rem/1.2 var(--mono);color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
-.bb-v{font:600 1.15rem/1.15 var(--mono);color:var(--ice)}
-.bb-v.ok{color:var(--emerald)}
-.bb-v.gold{color:var(--amber)}
-.bb-s{font-size:.73rem;color:var(--mute);line-height:1.3}
+.bb-k{font-size:.72rem;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.bb-v{font-size:1.18rem;font-weight:500;color:var(--ice)}
+.bb-s{font-size:.76rem;color:var(--mute);line-height:1.35}
 
 .gate-strip{
-  display:flex;flex-wrap:wrap;gap:.42rem;padding:.85rem 1rem;border-radius:14px;
-  background:rgba(7,8,12,.55);border:1px solid rgba(201,208,221,.1);margin-bottom:1.4rem
+  display:flex;flex-wrap:wrap;gap:.45rem;padding:.9rem 1.05rem;border-radius:14px;
+  background:rgba(8,9,13,.5);border:1px solid rgba(201,208,221,.1);margin-bottom:1.4rem;
+  position:relative;z-index:2
 }
 .gt-badge{
-  display:inline-flex;align-items:center;gap:.38rem;padding:.26rem .62rem;border-radius:99px;
-  background:rgba(52,211,153,.09);border:1px solid rgba(52,211,153,.28);
-  font:600 .68rem/1.1 var(--mono);color:#D1FAE5
+  display:inline-flex;align-items:center;gap:.42rem;padding:.28rem .7rem;border-radius:99px;
+  background:rgba(201,208,221,.06);border:1px solid rgba(201,208,221,.14);
+  font-size:.75rem;font-weight:400;color:var(--ice)
 }
-.gt-badge i{width:5px;height:5px;border-radius:50%;background:var(--emerald);display:inline-block}
+.gt-badge i{width:5px;height:5px;border-radius:50%;background:#4ADE80;display:inline-block}
 
-/* Collapsible Full Academic & Mathematical Specification Drawer */
 details.spec-drawer{
-  border-radius:16px;border:1px solid rgba(130,155,203,.28);
-  background:rgba(12,15,22,.72);overflow:hidden
+  border-radius:16px;border:1px solid rgba(130,155,203,.26);
+  background:rgba(14,17,24,.7);overflow:hidden;position:relative;z-index:2
 }
 details.spec-drawer summary{
   list-style:none;cursor:pointer;padding:1rem 1.25rem;
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  font-weight:600;font-size:.9rem;color:var(--ice);user-select:none;
-  transition:background .2s
+  font-weight:500;font-size:.92rem;color:var(--ice);user-select:none;
+  transition:background .25s
 }
 details.spec-drawer summary::-webkit-details-marker{display:none}
-details.spec-drawer summary:hover{background:rgba(130,155,203,.1)}
+details.spec-drawer summary:hover{background:rgba(130,155,203,.08)}
 .sd-toggle-pill{
-  font:600 .72rem/1 var(--mono);padding:.34rem .75rem;border-radius:99px;
-  background:rgba(130,155,203,.16);border:1px solid rgba(130,155,203,.38);color:var(--ice);white-space:nowrap
+  font-size:.76rem;font-weight:500;padding:.34rem .82rem;border-radius:99px;
+  background:rgba(130,155,203,.15);border:1px solid rgba(130,155,203,.35);color:var(--ice);white-space:nowrap
 }
-details.spec-drawer[open] .sd-toggle-pill{background:var(--amber);color:var(--obs);border-color:var(--amber)}
+details.spec-drawer[open] .sd-toggle-pill{background:var(--silver);color:var(--obs);border-color:var(--silver);font-weight:600}
 .sd-body{padding:1.4rem 1.4rem 1.6rem;border-top:1px solid var(--line)}
 
 .rpt-nav{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.85rem;margin-bottom:1.4rem}
 .rpt-tab{
-  all:unset;cursor:pointer;padding:.5rem .95rem;border-radius:9px;font-size:.8rem;font-weight:500;
+  all:unset;cursor:pointer;padding:.48rem .95rem;border-radius:10px;font-size:.82rem;font-weight:500;
   color:var(--mute);border:1px solid transparent;display:inline-flex;align-items:center;gap:.45rem;transition:all .2s
 }
-.rpt-tab:hover{color:var(--ice);background:rgba(201,208,221,.06)}
-.rpt-tab.on{color:var(--ice);background:rgba(130,155,203,.16);border-color:rgba(130,155,203,.36)}
+.rpt-tab:hover{color:var(--ice);background:rgba(201,208,221,.05)}
+.rpt-tab.on{color:var(--ice);background:rgba(130,155,203,.15);border-color:rgba(130,155,203,.35)}
 .rpt-panel{display:none}
 .rpt-panel.on{display:grid;gap:1.2rem}
 .rpt-block{padding:1.35rem;border-radius:14px;background:rgba(20,24,34,.55);border:1px solid rgba(201,208,221,.1)}
-.rpt-block h4{margin:0 0 .7rem;font-size:1.05rem;font-weight:600;color:var(--ice)}
-.rpt-block p{margin:0 0 .7rem;font-size:.86rem;color:var(--silver);line-height:1.65}
+.rpt-block h4{margin:0 0 .7rem;font-size:1.06rem;font-weight:500;color:var(--ice)}
+.rpt-block p{margin:0 0 .7rem;font-size:.88rem;color:var(--silver);line-height:1.7}
 .rpt-block p:last-child{margin-bottom:0}
 .math-box{
-  padding:.75rem 1rem;border-radius:9px;background:rgba(130,155,203,.08);
-  border:1px solid rgba(130,155,203,.25);border-left:3px solid var(--blue);
-  font-family:var(--mono);font-size:.86rem;color:var(--ice);margin:.75rem 0;text-align:center
+  padding:.75rem 1rem;border-radius:10px;background:rgba(130,155,203,.08);
+  border:1px solid rgba(130,155,203,.24);border-left:3px solid var(--blue);
+  font-size:.88rem;font-weight:500;color:var(--ice);margin:.75rem 0;text-align:center
 }
-.tbl-wrap{overflow-x:auto;border-radius:11px;border:1px solid rgba(201,208,221,.14)}
-.rpt-table{width:100%;border-collapse:collapse;font-size:.82rem;text-align:left}
-.rpt-table th{background:rgba(201,208,221,.07);color:var(--ice);font-weight:600;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
-.rpt-table td{padding:.7rem .9rem;border-bottom:1px solid rgba(201,208,221,.08);color:var(--silver)}
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(201,208,221,.14)}
+.rpt-table{width:100%;border-collapse:collapse;font-size:.84rem;text-align:left}
+.rpt-table th{background:rgba(201,208,221,.06);color:var(--ice);font-weight:500;padding:.75rem .95rem;border-bottom:1px solid var(--line)}
+.rpt-table td{padding:.75rem .95rem;border-bottom:1px solid rgba(201,208,221,.08);color:var(--silver)}
 .rpt-table tr:last-child td{border-bottom:none}
-.rpt-table .tag-pass{display:inline-block;padding:.18rem .5rem;border-radius:5px;background:rgba(74,222,128,.15);color:#4ADE80;font-weight:600;font-size:.73rem}
-.rpt-table .mono{font-family:var(--mono);color:var(--ice)}
+.rpt-table .stack-col{color:var(--ice);font-weight:500}
 .ref-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
-.ref-list li{padding:.65rem .9rem;border-radius:9px;background:rgba(201,208,221,.03);border:1px solid rgba(201,208,221,.08);font-size:.8rem;color:var(--silver)}
+.ref-list li{padding:.65rem .9rem;border-radius:10px;background:rgba(201,208,221,.03);border:1px solid rgba(201,208,221,.08);font-size:.82rem;color:var(--silver)}
 
 .btm-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-top:2.5rem;border-top:1px solid var(--line)}
 footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--mute)}
 
-/* Page Curtain, Progress & Ripple */
-#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--amber),var(--ice));transform:scaleX(0);transform-origin:left;z-index:50}
-#veil{position:fixed;inset:0;z-index:70;background:#090b10;pointer-events:none;display:grid;place-items:center;clip-path:inset(0 0 100% 0)}
+/* Scroll Progress, Page Curtain, Ripple & Magnetic */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transform:scaleX(0);transform-origin:left;z-index:45}
+#veil{position:fixed;inset:0;z-index:70;background:#0b0d13;pointer-events:none;display:grid;place-items:center;clip-path:inset(0 0 100% 0)}
 #veil:not(.in):not(.out){transition:none}
 #veil.in,#veil.out{transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
 #veil.in{clip-path:inset(0)}#veil.out{clip-path:inset(100% 0 0 0)}
@@ -586,11 +588,11 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
 .rip{position:fixed;z-index:60;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--ice);pointer-events:none;animation:rip .7s ease-out forwards}
 @keyframes rip{to{transform:scale(14);opacity:0}}
-[data-mag]{transition-property:translate,background-color,color,border-color;transition-duration:.4s,.3s,.3s,.3s;transition-timing-function:cubic-bezier(.2,.7,.2,1),ease,ease,ease}
+[data-mag]{transition-property:translate,background-color,color,border-color,transform;transition-duration:.4s,.3s,.3s,.3s,.3s;transition-timing-function:cubic-bezier(.2,.7,.2,1),ease,ease,ease,ease}
 
 /* Full-screen Pan & Wheel-Zoom Lightbox */
 .zoom-modal{
-  position:fixed;inset:0;z-index:95;background:rgba(5,7,11,.93);
+  position:fixed;inset:0;z-index:95;background:rgba(6,8,12,.93);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   display:grid;place-items:center;opacity:0;pointer-events:none;
   transition:opacity .28s var(--ease-expo)
@@ -612,19 +614,19 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
   gap:.75rem;pointer-events:none;z-index:2;flex-wrap:wrap
 }
 .zm-caption{
-  padding:.36rem .82rem;border-radius:99px;background:rgba(7,8,12,.88);
-  border:1px solid rgba(201,208,221,.2);font:500 .74rem/1.2 var(--mono);color:var(--ice)
+  padding:.38rem .88rem;border-radius:99px;background:rgba(8,9,13,.88);
+  border:1px solid rgba(201,208,221,.2);font-size:.8rem;font-weight:500;color:var(--ice)
 }
 .zm-controls{display:inline-flex;gap:.4rem;pointer-events:auto}
 .zm-btn{
-  all:unset;cursor:pointer;padding:.36rem .76rem;border-radius:99px;
-  background:rgba(13,16,23,.92);border:1px solid rgba(201,208,221,.25);
-  font:600 .74rem/1 var(--mono);color:var(--ice);transition:background .2s,border-color .2s
+  all:unset;cursor:pointer;padding:.36rem .82rem;border-radius:99px;
+  background:rgba(16,20,28,.92);border:1px solid rgba(201,208,221,.24);
+  font-size:.78rem;font-weight:500;color:var(--ice);transition:background .2s,border-color .2s,color .2s
 }
 .zm-btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
 
-/* Sound widget */
-.snd{display:flex;gap:.65rem;align-items:center;padding:.62rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:rgba(7,8,12,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ice);font:500 .8rem var(--sans);cursor:pointer;transition:border-color .3s}
+/* Sound widget — Original VLUX Style */
+.snd{display:flex;gap:.65rem;align-items:center;padding:.62rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:rgba(8,9,13,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ice);font:500 .8rem var(--sans);cursor:pointer;transition:border-color .3s}
 .snd:hover{border-color:var(--silver)}
 .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{display:block;width:3px;height:30%;background:var(--silver);border-radius:2px;transition:height .2s ease}
@@ -635,7 +637,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 .snd.on .eq i:nth-child(4){animation:eqBounce .7s ease-in-out infinite .4s}
 .snd.on .eq i:nth-child(5){animation:eqBounce .8s ease-in-out infinite .25s}
 .sndbox{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
-.sndpanel{display:flex;align-items:center;gap:.5rem;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:rgba(7,8,12,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translateY(8px) scale(0.96);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
+.sndpanel{display:flex;align-items:center;gap:.5rem;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:rgba(8,9,13,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translateY(8px) scale(0.96);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
 .sndpanel.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 .snd.on{border-color:var(--silver);background:rgba(18,22,31,.85)}
 .sndpanel button{all:unset;cursor:pointer;font:500 .75rem var(--sans);color:var(--mute);padding:.32rem .7rem;border-radius:99px;border:1px solid transparent}
@@ -670,7 +672,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <button type="button" class="zm-btn" id="zmOut" aria-label="Zoom out">−</button>
         <button type="button" class="zm-btn" id="zmReset">100%</button>
         <button type="button" class="zm-btn" id="zmIn" aria-label="Zoom in">+</button>
-        <button type="button" class="zm-btn" id="zmClose" aria-label="Close">✕ ESC</button>
+        <button type="button" class="zm-btn" id="zmClose" aria-label="Close">✕ Đóng</button>
       </div>
     </div>
     <img id="zmImg" src="assets/projects/vlux_w9_footprint.png" alt="Zoomed terminal preview">
@@ -679,13 +681,12 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
 <header><div class="wrap"><nav aria-label="Primary">
   <a class="logo" href="index.html" aria-label="VLUX, home">VLUX<sup>®</sup></a>
-  <div class="nav-links" id="navLinks">
-    <a class="nav-pill on" href="#top"><span class="t-vi">Sân khấu 3D</span><span class="t-en">3D Stage</span></a>
-    <a class="nav-pill" href="#loupe"><span class="t-vi">Kính lúp 2.5×</span><span class="t-en">2.5× Loupe</span></a>
-    <a class="nav-pill" href="#gallery"><span class="t-vi">11 Màn hình</span><span class="t-en">11 Screens</span></a>
-    <a class="nav-pill" href="#demo"><span class="t-vi">Demo &amp; Rèm kéo</span><span class="t-en">Demo &amp; Split</span></a>
-    <a class="nav-pill" href="#research"><span class="t-vi">Số liệu G0–G9</span><span class="t-en">G0–G9 Specs</span></a>
-  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a class="on" href="#top"><span class="t-vi">Tổng quan</span><span class="t-en">Overview</span></a></li>
+    <li><a href="#gallery"><span class="t-vi">Hệ sinh thái giao diện</span><span class="t-en">UI Ecosystem</span></a></li>
+    <li><a href="#demo"><span class="t-vi">Trình diễn &amp; Đối chiếu</span><span class="t-en">Live Demo</span></a></li>
+    <li><a href="#research"><span class="t-vi">Kiểm định G0–G9</span><span class="t-en">G0–G9 Audit</span></a></li>
+  </ul>
   <div class="nav-right">
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Ngôn ngữ / Language">
       <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true">VI</button>
@@ -701,73 +702,56 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
 <main>
   <!-- ========================================================================
-       SCENE 1: PINNED 3D STAGE + VOLUMETRIC SILK-RIBBON WAVE + 3D DECK
+       SCENE 1: PINNED 3D STAGE + DUAL LEFT & RIGHT SILK WAVE STREAMS
        ======================================================================== -->
   <section class="hero-pin-track" id="top" aria-labelledby="h1">
     <div class="hero-sticky" id="heroSticky">
       <canvas id="fiberCv" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
-      <div class="wrap hero-grid">
+      <div class="wrap hero-stage-inner">
         <div class="hero-copy" id="heroCopy">
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Wave-9 · Gates G0–G9 · 158 Pytest · 88/88 Bất biến</span>
-            <span class="t-en">Wave-9 · Gates G0–G9 · 158 Pytest · 88/88 Invariants</span>
+            <span class="t-vi">Nghiên cứu Kỹ thuật Cá nhân · Wave-9 · Cổng G0–G9 · 88/88 Bất biến</span>
+            <span class="t-en">Personal Engineering Research · Wave-9 · Gates G0–G9 · 88/88 Invariants</span>
           </div>
           <div class="stage">
             <h1 class="rise" id="h1">VluxChart Terminal.</h1>
-            <span class="hero-subline">
-              <span class="t-vi">Dòng lệnh, đa tạp 3D &amp; kiểm định nhân quả.</span>
-              <span class="t-en">Order flow, 3D manifolds &amp; causal audit.</span>
-            </span>
           </div>
           <p class="lead">
-            <span class="t-vi">Terminal vi cấu trúc thị trường trên Rust, Tauri 2 &amp; React 19: hội tụ CME Globex L3, Bybit/Binance WSS và MT5 C-API với số học cố định 0 trôi số float.</span>
-            <span class="t-en">Market microstructure desktop terminal on Rust, Tauri 2 &amp; React 19: uniting CME Globex L3, Bybit/Binance WSS, and MT5 C-API with zero-float accounting.</span>
+            <span class="t-vi">Terminal dòng lệnh vi cấu trúc, đa tạp định lượng 3D &amp; kiểm định nhân quả xây dựng trên Rust, Tauri 2 và React 19 — hội tụ CME Globex L3, Bybit/Binance WSS và MT5 C-API.</span>
+            <span class="t-en">Market microstructure order flow, 3D quantitative manifolds &amp; causal backtesting terminal built on Rust, Tauri 2, and React 19 — uniting CME Globex L3, Bybit/Binance WSS, and MT5 C-API.</span>
           </p>
-
           <div class="actions">
-            <a class="btn btn-primary" href="#gallery">
-              <span class="t-vi">Xem 11 Màn Hình Thực Tế</span>
-              <span class="t-en">Explore 11 Live Screens</span>
+            <a class="btn" data-mag href="#gallery">
+              <span class="t-vi">Khám phá 11 giao diện thực tế</span>
+              <span class="t-en">Explore 11 live workspaces</span>
               <i>↓</i>
             </a>
-            <a class="btn" href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
-              <span class="t-vi">Mã nguồn GitHub</span>
-              <span class="t-en">View on GitHub</span>
-              <i>↗</i>
+            <a class="link" href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
+              <span class="t-vi">Xem mã nguồn trên GitHub ↗</span>
+              <span class="t-en">View source on GitHub ↗</span>
             </a>
-          </div>
-
-          <div class="hero-metrics">
-            <div class="hm-item">
-              <span class="hm-val">88 / 88</span>
-              <span class="hm-lbl"><span class="t-vi">Bất biến toán học</span><span class="t-en">Math invariants</span></span>
-            </div>
-            <div class="hm-item">
-              <span class="hm-val">158</span>
-              <span class="hm-lbl"><span class="t-vi">Pytest G0–G9</span><span class="t-en">G0–G9 Pytest</span></span>
-            </div>
-            <div class="hm-item">
-              <span class="hm-val">98.28%</span>
-              <span class="hm-lbl"><span class="t-vi">Viewport Culling</span><span class="t-en">Viewport Culling</span></span>
-            </div>
-            <div class="hm-item">
-              <span class="hm-val">0.0000%</span>
-              <span class="hm-lbl"><span class="t-vi">Sai lệch G3</span><span class="t-en">G3 Vol Variance</span></span>
-            </div>
           </div>
         </div>
 
-        <!-- Interactive 3D Cascading & Draggable Screen Stack -->
+        <!-- Centered 3D Cascading & Draggable 4-Screen Deck -->
         <div class="deck-stage" id="heroDeckWrap">
           <div class="deck-toolbar">
             <div class="deck-tabs" role="tablist" aria-label="Workspace channels">
-              <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">W1 · FOOTPRINT</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">W2 · 3D MANIFOLD</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">W3 · SVI VOL 3D</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">W4 · 2×2 GRID</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">
+                <span class="t-vi">01 · Cụm Footprint</span><span class="t-en">01 · Footprint</span>
+              </button>
+              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">
+                <span class="t-vi">02 · Đa tạp 3D</span><span class="t-en">02 · 3D Manifold</span>
+              </button>
+              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">
+                <span class="t-vi">03 · Bề mặt SVI 3D</span><span class="t-en">03 · 3D SVI Vol</span>
+              </button>
+              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">
+                <span class="t-vi">04 · Đa khung 2×2</span><span class="t-en">04 · 2×2 Grid</span>
+              </button>
             </div>
             <div class="deck-actions-bar">
               <span class="deck-hint">
@@ -783,176 +767,101 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
           <div class="deck-viewport">
             <div class="deck-3d" id="deck3d">
-              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="W1 Footprint Clusters & Stoikov DOM">
+              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="Footprint Clusters & Stoikov DOM">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W1 · BTCUSDT-PERP (BYBIT)</span>
-                  <span class="dc-tag">FOOTPRINT · STOIKOV DOM</span>
+                  <span class="dc-live"><i class="dc-dot"></i> BTCUSDT-PERP · Footprint &amp; Stoikov DOM</span>
+                  <span class="dc-tag">Bybit WSS</span>
                 </div>
                 <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint Bid×Ask clusters, Dual Session Volume Profile, VWAP, Tick CVD, and Stoikov Microprice L2 DOM" draggable="false">
                 <div class="dc-foot">
                   <span>Bid×Ask · Dual VPOC · Tick CVD</span>
-                  <span style="color:var(--emerald)">ZERO FLOAT</span>
+                  <span class="dc-pill">0.0000% G3 Variance</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="W2 Split-Dock 3D Liquidity Manifold">
+              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="Split-Dock 3D Liquidity Manifold">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W2 · XAUUSDT 3D MANIFOLD</span>
-                  <span class="dc-tag">32×36 SURFACE · SPLIT DOCK</span>
+                  <span class="dc-live"><i class="dc-dot"></i> XAUUSDT · Đa tạp Thanh khoản 3D</span>
+                  <span class="dc-tag">32×36 Surface</span>
                 </div>
                 <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-dock 3D Quantitative Liquidity Manifold alongside live XAUUSDT Gold chart" draggable="false">
                 <div class="dc-foot">
                   <span>Liquidity Valley · 9-Filter Consensus</span>
-                  <span style="color:var(--amber)">98.3% CULLING</span>
+                  <span class="dc-pill">98.28% Culling</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="W3 3D SVI Volatility Surface & IV Smile">
+              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="3D SVI Volatility Surface & IV Smile">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W3 · SVI VOL SURFACE 3D</span>
-                  <span class="dc-tag">2,562 OPTIONS LIVE</span>
+                  <span class="dc-live"><i class="dc-dot"></i> Bề mặt Biến động Quyền chọn 3D SVI</span>
+                  <span class="dc-tag">2,562 Contracts</span>
                 </div>
                 <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Implied Volatility Surface, IV Walls, IV Smile, and Skew across 2,562 contracts" draggable="false">
                 <div class="dc-foot">
                   <span>SVI Smile · Vanna/Charm · IV Walls</span>
-                  <span style="color:var(--emerald)">DERIBIT + OKX</span>
+                  <span class="dc-pill">Deribit + OKX</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="3" data-pos="3" tabindex="0" role="button" aria-label="W4 2x2 Synchronized Multi-Chart Grid">
+              <div class="deck-card" data-card="3" data-pos="3" tabindex="0" role="button" aria-label="2x2 Synchronized Multi-Chart Grid">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W4 · 2×2 MULTI-TIMEFRAME</span>
-                  <span class="dc-tag">5M · 15M · 1H · 1M SYNC</span>
+                  <span class="dc-live"><i class="dc-dot"></i> Lưới Đa Khung 2×2 Đồng Bộ Nhân Quả</span>
+                  <span class="dc-tag">5m · 15m · 1h · 1m</span>
                 </div>
                 <img src="assets/projects/vlux_w9_multichart_2x2.png" alt="Synchronized 2x2 four-pane order flow workspace across 5m, 15m, 1h, and 1m" draggable="false">
                 <div class="dc-foot">
                   <span>O(1) Causal MTF · 3.5 µs Governor</span>
-                  <span style="color:var(--amber)">60 FPS LOCK</span>
+                  <span class="dc-pill">60 FPS Lock</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- Bottom Live Telemetry Ticker -->
-      <div class="hero-ticker-bar" id="heroTicker">
-        <div class="ticker-track">
-          <span class="tk-item"><i></i> CME GLOBEX L3 MBO <b>GLBX.MDP3 CRAM-SHA256 + DPAPI</b></span>
-          <span class="tk-item"><i></i> 31 QUANT INDICATORS <b>FFD-Z · BNS-JV · TPO · FRVP · STOIKOV DOM</b></span>
-          <span class="tk-item"><i></i> 3D QUANT MANIFOLDS <b>5 SURFACES + 1,000-SCENARIO MONTE CARLO</b></span>
-          <span class="tk-item"><i></i> FIXED-POINT 64/128-BIT <b>0.0000% G3 VARIANCE</b></span>
-          <span class="tk-item"><i></i> GATE G9 RED-TEAM <b>EPOCH-3 SHA-256 GUARDIAN</b></span>
-          <span class="tk-item"><i></i> CME GLOBEX L3 MBO <b>GLBX.MDP3 CRAM-SHA256 + DPAPI</b></span>
-          <span class="tk-item"><i></i> 31 QUANT INDICATORS <b>FFD-Z · BNS-JV · TPO · FRVP · STOIKOV DOM</b></span>
-          <span class="tk-item"><i></i> 3D QUANT MANIFOLDS <b>5 SURFACES + 1,000-SCENARIO MONTE CARLO</b></span>
-          <span class="tk-item"><i></i> FIXED-POINT 64/128-BIT <b>0.0000% G3 VARIANCE</b></span>
-          <span class="tk-item"><i></i> GATE G9 RED-TEAM <b>EPOCH-3 SHA-256 GUARDIAN</b></span>
-        </div>
-        <button type="button" class="ticker-pause" id="tickerPauseBtn" aria-pressed="false" aria-label="Pause ticker">⏸</button>
-      </div>
     </div>
   </section>
 
+  <!-- Compact VLUX Spec Strip -->
   <div class="wrap">
-    <!-- ======================================================================
-         SCENE 2: INTERACTIVE 2.5× PIXEL-LOUPE WORKBENCH (4 CORE PILLARS)
-         ====================================================================== -->
-    <section class="loupe-section" id="loupe">
-      <div class="loupe-head">
-        <div>
-          <div class="meta-tag">
-            <span class="dot"></span>
-            <span class="t-vi">Thấu Kính Soi Điểm Ảnh 2.5× · Kéo Hoặc Di Chuột Trực Tiếp</span>
-            <span class="t-en">2.5× Optical Pixel Loupe · Drag or Move Across Live UI</span>
-          </div>
-          <h2 class="sec-title">
-            <span class="t-vi">Soi Chi Tiết 4 Phân Hệ Lõi.</span>
-            <span class="t-en">Inspect 4 Core Subsystems at 2.5×.</span>
-          </h2>
-        </div>
-        <div class="loupe-hotspots" id="loupeHotspots">
-          <button type="button" class="hs-chip on" data-hx="0.34" data-hy="0.56">
-            <span class="t-vi">◎ Cụm Bid×Ask</span><span class="t-en">◎ Bid×Ask Cells</span>
-          </button>
-          <button type="button" class="hs-chip" data-hx="0.91" data-hy="0.34">
-            <span class="t-vi">◎ Stoikov DOM</span><span class="t-en">◎ Stoikov DOM</span>
-          </button>
-          <button type="button" class="hs-chip" data-hx="0.28" data-hy="0.88">
-            <span class="t-vi">◎ Bảng phụ CVD / FFD</span><span class="t-en">◎ CVD / FFD Pane</span>
-          </button>
-          <button type="button" class="hs-chip" data-hx="0.06" data-hy="0.38">
-            <span class="t-vi">◎ Đỉnh VPOC</span><span class="t-en">◎ VPOC Node</span>
-          </button>
-        </div>
+    <div class="spec-strip">
+      <div class="spec-item">
+        <span class="spec-label"><span class="t-vi">Nền tảng Lõi</span><span class="t-en">Core Stack</span></span>
+        <span class="spec-val">Rust 2021 · Tauri 2 · React 19</span>
+        <span class="spec-note"><span class="t-vi">Số nguyên cố định 64/128-bit</span><span class="t-en">64/128-bit fixed-point math</span></span>
       </div>
-
-      <div class="loupe-layout">
-        <div class="loupe-rail" id="loupeRail" role="tablist" aria-label="Core Subsystems">
-          <button type="button" class="lp-btn gx-spot on" role="tab" aria-selected="true" data-src="assets/projects/vlux_w9_footprint.png" data-label="01 · BTCUSDT-PERP · Footprint Clusters, Dual VPOC & Stoikov DOM" data-hx="0.34" data-hy="0.56">
-            <div class="lp-top"><span>01 / CORE ENGINE</span><span>p50 = 0.0087ms</span></div>
-            <div class="lp-title"><span class="t-vi">Footprint, VPOC Kép &amp; Stoikov DOM</span><span class="t-en">Footprint, Dual VPOC &amp; Stoikov DOM</span></div>
-            <div class="lp-desc"><span class="t-vi">Số nguyên cố định 0 trôi số float, điều tiết nến 3.5 µs &amp; cắt lọc 98.28% trên 40.000 ô.</span><span class="t-en">Fixed-point integers, 3.5 µs Bar Governor &amp; 98.28% culling across 40,000 cells.</span></div>
-            <div class="lp-pills"><span>PriceTicks</span><span>0.0000% G3</span><span>Stoikov Microprice</span></div>
-          </button>
-
-          <button type="button" class="lp-btn gx-spot" role="tab" aria-selected="false" data-src="assets/projects/vlux_w9_ffd_bns_tpo.png" data-label="02 · Econometrics · FFD-Z (d=0.35/0.45), BNS Jump Volatility & Steidlmayer TPO" data-hx="0.26" data-hy="0.86">
-            <div class="lp-top"><span>02 / ECONOMETRICS</span><span>31 INDICATORS</span></div>
-            <div class="lp-title"><span class="t-vi">Vi Phân Phân Số FFD-Z, BNS-JV &amp; TPO</span><span class="t-en">FFD-Z, BNS Jump Vol &amp; TPO Profile</span></div>
-            <div class="lp-desc"><span class="t-vi">Chuỗi dừng López de Prado (d=0.35/0.45), kiểm định nhảy giá BNS &amp; hồ sơ chữ cái TPO.</span><span class="t-en">López de Prado stationary FFD-Z, BNS jump-volatility separation &amp; TPO letters.</span></div>
-            <div class="lp-pills"><span>FFD-Z</span><span>BNS-JV</span><span>TPO Single Prints</span></div>
-          </button>
-
-          <button type="button" class="lp-btn gx-spot" role="tab" aria-selected="false" data-src="assets/projects/vlux_w9_3d_manifold.png" data-label="03 · Split-Dock 3D Liquidity Valley Manifold (32×36) & 9-Filter Consensus" data-hx="0.61" data-hy="0.52">
-            <div class="lp-top"><span>03 / 3D MANIFOLDS</span><span>4HZ WORKER</span></div>
-            <div class="lp-title"><span class="t-vi">5 Bề Mặt Đa Tạp 3D &amp; 9 Bộ Lọc</span><span class="t-en">5× 3D Quant Surfaces &amp; 9 Filters</span></div>
-            <div class="lp-desc"><span class="t-vi">Thung lũng thanh khoản 32×36 chia đôi cạnh biểu đồ XAUUSDT &amp; đồng thuận kỷ luật.</span><span class="t-en">32×36 Liquidity Valley mesh split-docked beside XAUUSDT &amp; 9-filter consensus.</span></div>
-            <div class="lp-pills"><span>32×36 Mesh</span><span>VS-CQR</span><span>Non-Advisory</span></div>
-          </button>
-
-          <button type="button" class="lp-btn gx-spot" role="tab" aria-selected="false" data-src="assets/projects/vlux_w9_multichart_2x2.png" data-label="04 · 2×2 Synchronized Multi-Timeframe Grid (5m · 15m · 1h · 1m)" data-hx="0.62" data-hy="0.28">
-            <div class="lp-top"><span>04 / MULTI-CHART</span><span>O(1) MTF SYNC</span></div>
-            <div class="lp-title"><span class="t-vi">Lưới Đa Biểu Đồ 2×2 &amp; Khóa An Toàn</span><span class="t-en">2×2 Multi-Chart &amp; Safety Lock</span></div>
-            <div class="lp-desc"><span class="t-vi">Đồng bộ nhân quả 5m·15m·1h·1m không rò rỉ tương lai, tự khóa lệnh khi chưa nối MT5.</span><span class="t-en">Zero-leakage causal MTF rollup across 4 live panes with fail-closed execution lock.</span></div>
-            <div class="lp-pills"><span>2×2 Grid</span><span>WAL CRC32</span><span>HWID SHA-256</span></div>
-          </button>
-        </div>
-
-        <div class="loupe-stage-wrap gx-spot">
-          <div class="ls-topbar">
-            <span id="loupeLabel">01 · BTCUSDT-PERP · Footprint Clusters, Dual VPOC &amp; Stoikov DOM</span>
-            <div style="display:flex;align-items:center;gap:.65rem">
-              <span class="ls-coords" id="loupeCoords">2.5× · X:34% Y:56%</span>
-              <button type="button" class="ac-zoom" id="loupeFullBtn">
-                <span class="t-vi">⤢ Toàn màn hình</span><span class="t-en">⤢ Fullscreen</span>
-              </button>
-            </div>
-          </div>
-          <div class="ls-canvas" id="loupeCanvas">
-            <img id="loupeImg" src="assets/projects/vlux_w9_footprint.png" alt="Interactive 2.5x Loupe VluxChart Inspection Stage" draggable="false">
-            <div class="loupe-glass" id="loupeGlass" aria-hidden="true">
-              <span class="loupe-badge">2.5× LOUPE</span>
-            </div>
-          </div>
-        </div>
+      <div class="spec-item">
+        <span class="spec-label"><span class="t-vi">Nguồn Dữ liệu Sống</span><span class="t-en">Live Market Feeds</span></span>
+        <span class="spec-val">CME Globex L3 · Crypto · MT5</span>
+        <span class="spec-note">GLBX.MDP3 · Bybit/Binance · DPAPI</span>
       </div>
-    </section>
+      <div class="spec-item">
+        <span class="spec-label"><span class="t-vi">Hiệu năng Kết xuất</span><span class="t-en">Render Telemetry</span></span>
+        <span class="spec-val">98.28% Culling · 0.0087 ms</span>
+        <span class="spec-note"><span class="t-vi">40.000 ô Footprint @ DPR 2</span><span class="t-en">40,000 Footprint cells @ DPR 2</span></span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label"><span class="t-vi">Kiểm định Định lượng</span><span class="t-en">Verification Suite</span></span>
+        <span class="spec-val">158 Pytest · 88/88 Invariants</span>
+        <span class="spec-note"><span class="t-vi">10 cổng chất lượng G0 – G9</span><span class="t-en">10 passed quality gates G0 – G9</span></span>
+      </div>
+    </div>
   </div>
 
   <!-- ========================================================================
-       SCENE 3: MOMENTUM INERTIA-DRAG 11-SCREEN VISUAL ATLAS (#gallery)
+       SCENE 2: HỆ SINH THÁI GIAO DIỆN VLUXCHART (#gallery)
+       3D Curved Perspective + Kinetic Drag + Inner Parallax + Spotlight + Bento
        ======================================================================== -->
   <section class="atlas-section" id="gallery">
     <div class="wrap atlas-head">
       <div>
         <div class="meta-tag">
           <span class="dot"></span>
-          <span class="t-vi">Triển Lãm 11 Màn Hình Thật Wave-9 · Nắm Kéo Ngang Có Quán Tính</span>
-          <span class="t-en">11 Real Wave-9 Screens · Grab &amp; Flick With Momentum Physics</span>
+          <span class="t-vi">11 Giao diện Thực tế Wave-9 · Nắm kéo 3D quán tính &amp; Chiều sâu quang học</span>
+          <span class="t-en">11 Real Wave-9 Workspaces · 3D Curved Inertia Stream &amp; Optical Parallax</span>
         </div>
         <h2 class="sec-title">
           <span class="t-vi">Hệ Sinh Thái Giao Diện VluxChart.</span>
-          <span class="t-en">Complete VluxChart Visual Atlas.</span>
+          <span class="t-en">VluxChart Interface Ecosystem.</span>
         </h2>
       </div>
 
@@ -960,12 +869,22 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <div class="flt-tabs" id="atlasFilters" role="tablist" aria-label="Filter screens">
           <button type="button" class="flt-btn on" data-cat="all"><span class="t-vi">Tất cả (11)</span><span class="t-en">All (11)</span></button>
           <button type="button" class="flt-btn" data-cat="flow"><span class="t-vi">Dòng lệnh &amp; MTF (5)</span><span class="t-en">Order Flow &amp; MTF (5)</span></button>
-          <button type="button" class="flt-btn" data-cat="3d"><span class="t-vi">3D &amp; Quyền chọn (3)</span><span class="t-en">3D &amp; Options (3)</span></button>
-          <button type="button" class="flt-btn" data-cat="quant"><span class="t-vi">Kiểm định &amp; Rủi ro (3)</span><span class="t-en">Backtest &amp; Risk (3)</span></button>
+          <button type="button" class="flt-btn" data-cat="3d"><span class="t-vi">Đa tạp 3D &amp; Quyền chọn (3)</span><span class="t-en">3D &amp; Options (3)</span></button>
+          <button type="button" class="flt-btn" data-cat="quant"><span class="t-vi">Kiểm định &amp; Rủi ro (3)</span><span class="t-en">Audit &amp; Risk (3)</span></button>
         </div>
-        <div class="step-arrows">
-          <button type="button" class="arr-btn" id="atlasPrev" aria-label="Previous screen">←</button>
-          <button type="button" class="arr-btn" id="atlasNext" aria-label="Next screen">→</button>
+
+        <div class="view-tabs" role="group" aria-label="Layout mode">
+          <button type="button" class="view-btn on" data-view="stream">
+            <span class="t-vi">Dải 3D</span><span class="t-en">3D Stream</span>
+          </button>
+          <button type="button" class="view-btn" data-view="grid">
+            <span class="t-vi">Lưới toàn cảnh</span><span class="t-en">Grid View</span>
+          </button>
+        </div>
+
+        <div class="step-arrows" id="atlasArrows">
+          <button type="button" class="arr-btn" data-mag id="atlasPrev" aria-label="Previous screen">←</button>
+          <button type="button" class="arr-btn" data-mag id="atlasNext" aria-label="Next screen">→</button>
         </div>
       </div>
     </div>
@@ -973,137 +892,218 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
     <div class="atlas-viewport" id="atlasViewport">
       <div class="atlas-track" id="atlasTrack">
         <!-- 01 -->
-        <article class="atlas-card" data-cat="flow">
-          <div class="ac-top"><span><span class="ac-idx">01 / 11</span> · FOOTPRINT &amp; STOIKOV DOM</span><span class="ac-cat">ORDER FLOW</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_footprint.png" alt="Footprint clusters, Dual VPOC, VWAP, Tick CVD, and Stoikov DOM" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Cụm Bid×Ask, VPOC kép, VWAP 5 dải, CVD tick thật &amp; Stoikov Microprice.</span><span class="t-en">Bid×Ask clusters, Dual VPOC, 5-band VWAP, Tick CVD &amp; Stoikov Microprice.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_footprint.png" data-zoom-caption="01/11 · Footprint Clusters, Dual VPOC & Stoikov Microprice DOM">⤢ Zoom</button>
+        <article class="atlas-card gx-spot is-center" data-cat="flow" style="--i:0">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Dòng lệnh L2</span><span class="t-en">Order Flow</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_footprint.png" data-zoom-caption="01 · Footprint Clusters, Dual VPOC & Stoikov Microprice DOM">⤢</button>
+            <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint clusters, Dual VPOC, VWAP, Tick CVD, and Stoikov DOM" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Cụm Footprint, VPOC Kép &amp; Stoikov DOM</span><span class="t-en">Footprint Clusters, Dual VPOC &amp; Stoikov DOM</span></h3>
+              <p><span class="t-vi">Mất cân bằng chéo 300%, VWAP 5 dải lệch chuẩn, CVD tick thật &amp; định giá vi mô Stoikov.</span><span class="t-en">300% diagonal imbalance, 5-band VWAP, tick-exact CVD &amp; Stoikov microprice DOM.</span></p>
+            </div>
+            <span class="ac-num">01</span>
           </div>
         </article>
 
         <!-- 02 -->
-        <article class="atlas-card" data-cat="3d">
-          <div class="ac-top"><span><span class="ac-idx">02 / 11</span> · SPLIT-DOCK 3D LIQUIDITY MANIFOLD</span><span class="ac-cat">3D SURFACE</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-Dock 3D Liquidity Valley Manifold alongside XAUUSDT" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Thung lũng thanh khoản 32×36 phiên/giá, điểm hấp thụ &amp; 9 bộ lọc XAUUSD.</span><span class="t-en">32×36 Liquidity Valley mesh, absorption nodes &amp; 9-filter XAUUSD dock.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_3d_manifold.png" data-zoom-caption="02/11 · Split-Dock 3D Liquidity Manifold (32×36) & XAUUSD Signals">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="3d" style="--i:1">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Đa tạp 3D</span><span class="t-en">3D Manifold</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_3d_manifold.png" data-zoom-caption="02 · Split-Dock 3D Liquidity Manifold (32×36) & XAUUSDT Signals">⤢</button>
+            <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-Dock 3D Liquidity Valley Manifold alongside XAUUSDT" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Thung Lũng Thanh Khoản 3D Chia Đôi</span><span class="t-en">Split-Dock 3D Liquidity Valley Manifold</span></h3>
+              <p><span class="t-vi">Lưới 32×36 thời gian × mức giá hiển thị song song cùng biểu đồ Vàng XAUUSDT &amp; 9 bộ lọc.</span><span class="t-en">32×36 time-by-price mesh docked live beside XAUUSDT with 9-filter consensus.</span></p>
+            </div>
+            <span class="ac-num">02</span>
           </div>
         </article>
 
         <!-- 03 -->
-        <article class="atlas-card" data-cat="flow">
-          <div class="ac-top"><span><span class="ac-idx">03 / 11</span> · 2×2 SYNCHRONIZED MULTI-CHART</span><span class="ac-cat">MULTI-TF</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_multichart_2x2.png" alt="2x2 Synchronized 4-pane Order Flow Grid" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">4 khung đồng bộ 5m · 15m · 1h · 1m cùng bảng đặt lệnh khóa an toàn.</span><span class="t-en">4 synchronized panes (5m · 15m · 1h · 1m) with fail-safe order ticket.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_multichart_2x2.png" data-zoom-caption="03/11 · 2×2 Synchronized Multi-Timeframe Footprint Workspace">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="flow" style="--i:2">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Đa khung MTF</span><span class="t-en">Multi-Chart</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_multichart_2x2.png" data-zoom-caption="03 · 2×2 Synchronized Multi-Timeframe Footprint Workspace">⤢</button>
+            <img src="assets/projects/vlux_w9_multichart_2x2.png" alt="2x2 Synchronized 4-pane Order Flow Grid" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Không Gian Đa Biểu Đồ 2×2 Đồng Bộ</span><span class="t-en">2×2 Synchronized Multi-Timeframe Grid</span></h3>
+              <p><span class="t-vi">Đồng bộ nhân quả 5m · 15m · 1h · 1m không rò rỉ tương lai kèm khóa an toàn thực thi.</span><span class="t-en">Zero-leakage causal rollup across 5m · 15m · 1h · 1m with fail-closed order lock.</span></p>
+            </div>
+            <span class="ac-num">03</span>
           </div>
         </article>
 
         <!-- 04 -->
-        <article class="atlas-card" data-cat="3d">
-          <div class="ac-top"><span><span class="ac-idx">04 / 11</span> · 3D SVI VOLATILITY SURFACE &amp; SKEW</span><span class="ac-cat">OPTIONS 3D</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Volatility Surface, IV Walls, IV Smile, and Skew" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Bề mặt IV 3D, đường cong SVI Smile, Vanna/Charm &amp; tường IV trên 2.562 HĐ.</span><span class="t-en">3D Vol Surface, SVI IV Smile, Vanna/Charm &amp; IV Walls across 2,562 contracts.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_vol_surface_svi.png" data-zoom-caption="04/11 · 3D SVI Volatility Surface, IV Smile & Skew (2,562 Live Contracts)">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="3d" style="--i:3">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Quyền chọn 3D</span><span class="t-en">Options 3D</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_vol_surface_svi.png" data-zoom-caption="04 · 3D SVI Volatility Surface, IV Smile & Skew (2,562 Live Contracts)">⤢</button>
+            <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Volatility Surface, IV Walls, IV Smile, and Skew" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Bề Mặt Biến Động SVI 3D &amp; Độ Lệch IV</span><span class="t-en">3D SVI Implied Volatility Surface &amp; Skew</span></h3>
+              <p><span class="t-vi">Nội suy đường cong SVI Smile, Vanna/Charm &amp; tường biến động trên 2.562 hợp đồng sống.</span><span class="t-en">Live SVI smile curve, Vanna/Charm flows &amp; IV walls across 2,562 active contracts.</span></p>
+            </div>
+            <span class="ac-num">04</span>
           </div>
         </article>
 
         <!-- 05 -->
-        <article class="atlas-card" data-cat="flow">
-          <div class="ac-top"><span><span class="ac-idx">05 / 11</span> · FFD-Z, BNS JUMP VOL &amp; TPO</span><span class="ac-cat">ECONOMETRICS</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_ffd_bns_tpo.png" alt="Fractional Differentiation FFD-Z, BNS Jump Volatility, and TPO Profile" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Độ lệch chuỗi dừng FFD (d=0.35/0.45), tách biến động nhảy BNS &amp; TPO.</span><span class="t-en">Stationary FFD Z-Score (d=0.35/0.45), BNS jump-diffusion split &amp; TPO.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_ffd_bns_tpo.png" data-zoom-caption="05/11 · FFD-Z Stationary Series, BNS Jump Volatility & Steidlmayer TPO">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="flow" style="--i:4">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Kinh tế lượng</span><span class="t-en">Econometrics</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_ffd_bns_tpo.png" data-zoom-caption="05 · FFD-Z Stationary Series, BNS Jump Volatility & Steidlmayer TPO">⤢</button>
+            <img src="assets/projects/vlux_w9_ffd_bns_tpo.png" alt="Fractional Differentiation FFD-Z, BNS Jump Volatility, and TPO Profile" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Vi Phân Phân Số FFD-Z, BNS-JV &amp; Hồ Sơ TPO</span><span class="t-en">Fractional Diff FFD-Z, BNS Jump Vol &amp; TPO</span></h3>
+              <p><span class="t-vi">Chuỗi dừng López de Prado (d=0.35/0.45), tách nhảy giá BNS &amp; cấu trúc chữ cái TPO.</span><span class="t-en">López de Prado stationary FFD-Z, BNS jump-diffusion split &amp; Steidlmayer TPO letters.</span></p>
+            </div>
+            <span class="ac-num">05</span>
           </div>
         </article>
 
         <!-- 06 -->
-        <article class="atlas-card" data-cat="quant">
-          <div class="ac-top"><span><span class="ac-idx">06 / 11</span> · 1,000-SCENARIO MONTE CARLO STUDIO</span><span class="ac-cat">STOCHASTIC</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_monte_carlo_1000.png" alt="1,000-Scenario Causal Stochastic Studio & P25-P75 Forecast Fan" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Tái lấy mẫu lịch sử 1.000 kịch bản nhân quả, dải quạt [P25–P75] neo VPOC.</span><span class="t-en">1,000-path historical bootstrap fan [P25–P75] anchored to session VPOC.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_monte_carlo_1000.png" data-zoom-caption="06/11 · 1,000-Scenario Causal Monte Carlo & Deep MTF Studio">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="quant" style="--i:5">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Xác suất</span><span class="t-en">Stochastic</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_monte_carlo_1000.png" data-zoom-caption="06 · 1,000-Scenario Causal Monte Carlo & Deep MTF Studio">⤢</button>
+            <img src="assets/projects/vlux_w9_monte_carlo_1000.png" alt="1,000-Scenario Causal Stochastic Studio & P25-P75 Forecast Fan" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Studio Tái Lấy Mẫu 1.000 Kịch Bản Nhân Quả</span><span class="t-en">1,000-Scenario Causal Monte Carlo Studio</span></h3>
+              <p><span class="t-vi">Quạt phân vị xác suất [P25–P75] tái lấy mẫu từ lịch sử thật và neo trực tiếp về VPOC.</span><span class="t-en">Historical bootstrap quantile fan [P25–P75] anchored to live session VPOC.</span></p>
+            </div>
+            <span class="ac-num">06</span>
           </div>
         </article>
 
         <!-- 07 -->
-        <article class="atlas-card" data-cat="3d">
-          <div class="ac-top"><span><span class="ac-idx">07 / 11</span> · MULTI-EXCHANGE DEALER GEX</span><span class="ac-cat">GAMMA WALLS</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_options_gex.png" alt="Multi-Exchange Options Gamma Exposure across Deribit, Bybit, OKX, Binance" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Phân bổ Gamma đa sàn (Deribit/Bybit/OKX/Binance): Call/Put Wall &amp; Max Pain.</span><span class="t-en">Multi-venue Dealer Gamma Exposure: Call/Put Walls, Gamma Flip &amp; Max Pain.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_options_gex.png" data-zoom-caption="07/11 · Multi-Exchange Dealer Gamma Exposure (2,558 Active Contracts)">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="3d" style="--i:6">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Tường Gamma</span><span class="t-en">Dealer GEX</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_options_gex.png" data-zoom-caption="07 · Multi-Exchange Dealer Gamma Exposure (2,558 Active Contracts)">⤢</button>
+            <img src="assets/projects/vlux_w9_options_gex.png" alt="Multi-Exchange Options Gamma Exposure across Deribit, Bybit, OKX, Binance" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Phân Bổ Gamma Nhà Cái Đa Sàn (GEX)</span><span class="t-en">Multi-Exchange Dealer Gamma Exposure (GEX)</span></h3>
+              <p><span class="t-vi">Tổng hợp Deribit, Bybit, OKX &amp; Binance định vị Call/Put Wall, Gamma Flip và Max Pain.</span><span class="t-en">Aggregating Deribit, Bybit, OKX &amp; Binance for Call/Put Walls, Gamma Flip &amp; Max Pain.</span></p>
+            </div>
+            <span class="ac-num">07</span>
           </div>
         </article>
 
         <!-- 08 -->
-        <article class="atlas-card" data-cat="quant">
-          <div class="ac-top"><span><span class="ac-idx">08 / 11</span> · GATE G9 ZERO-ILLUSION BACKTESTER</span><span class="ac-cat">CAUSAL AUDIT</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_honest_backtest.png" alt="Zero-Illusion Causal Order Flow Backtester & DSR Sweep" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Khớp Open[t+1], SL-First, thác phí TCA 1 vòng, PSR/DSR &amp; Purged K-Fold OOS.</span><span class="t-en">Open[t+1] fills, SL-First tie-break, TCA waterfall, PSR/DSR &amp; Purged OOS.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_honest_backtest.png" data-zoom-caption="08/11 · Gate G9 Zero-Illusion Causal Backtester & DSR Sweep (8,001 Real Bars)">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="quant" style="--i:7">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Cổng G9</span><span class="t-en">Gate G9 Audit</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_honest_backtest.png" data-zoom-caption="08 · Gate G9 Zero-Illusion Causal Backtester & DSR Sweep (8,001 Real Bars)">⤢</button>
+            <img src="assets/projects/vlux_w9_honest_backtest.png" alt="Zero-Illusion Causal Order Flow Backtester & DSR Sweep" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Kiểm Định Nhân Quả G9 &amp; Thác Phí TCA</span><span class="t-en">Gate G9 Zero-Illusion Causal Backtester</span></h3>
+              <p><span class="t-vi">Khớp lệnh Open[t+1], quy tắc SL-First, khấu trừ TCA thực tế, PSR/DSR &amp; Purged K-Fold.</span><span class="t-en">Open[t+1] execution, SL-First tie-break, post-TCA PnL, PSR/DSR &amp; Purged K-Fold OOS.</span></p>
+            </div>
+            <span class="ac-num">08</span>
           </div>
         </article>
 
         <!-- 09 -->
-        <article class="atlas-card" data-cat="flow">
-          <div class="ac-top"><span><span class="ac-idx">09 / 11</span> · INSTRUMENT STUDIO &amp; AST SYNTH:*</span><span class="ac-cat">NON-TIME BARS</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_instrument_studio.png" alt="Instrument Studio Range/Volume/Tick Bars and Safe AST Synthetic Spreads" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Tạo cặp lai đa chân SYNTH:* bằng cây cú pháp AST (0 eval) &amp; nến Range/Vol/Tick.</span><span class="t-en">Zero-eval AST multi-leg SYNTH:* spread builder &amp; Range/Volume/Tick bars.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_instrument_studio.png" data-zoom-caption="09/11 · Instrument Studio: Safe AST SYNTH:* Spreads & Non-Time Bars">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="flow" style="--i:8">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Nến phi thời gian</span><span class="t-en">AST Studio</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_instrument_studio.png" data-zoom-caption="09 · Instrument Studio: Safe AST SYNTH:* Spreads & Non-Time Bars">⤢</button>
+            <img src="assets/projects/vlux_w9_instrument_studio.png" alt="Instrument Studio Range/Volume/Tick Bars and Safe AST Synthetic Spreads" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Instrument Studio &amp; Công Thức AST SYNTH:*</span><span class="t-en">Instrument Studio &amp; Safe AST SYNTH:*</span></h3>
+              <p><span class="t-vi">Biên dịch cặp chênh lệch đa chân không dùng eval() và nến Range / Volume / Tick.</span><span class="t-en">Zero-eval recursive-descent synthetic spread builder &amp; Range / Volume / Tick bars.</span></p>
+            </div>
+            <span class="ac-num">09</span>
           </div>
         </article>
 
         <!-- 10 -->
-        <article class="atlas-card" data-cat="quant">
-          <div class="ac-top"><span><span class="ac-idx">10 / 11</span> · 5-TRIGGER KILL-SWITCH &amp; KELLY RISK</span><span class="ac-cat">GOVERNANCE</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_risk_governance.png" alt="Persisted 5-Trigger Kill-Switch and Grossman-Zhou Kelly Risk Governance" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Đệm Grossman-Zhou Kelly, trần sụt giảm HWM &amp; công tắc khóa cứng Fail-Closed.</span><span class="t-en">Grossman-Zhou Kelly cushion, HWM drawdown cap &amp; persisted Fail-Closed latch.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_risk_governance.png" data-zoom-caption="10/11 · Risk Manager & Persisted 5-Trigger Fail-Closed Kill-Switch">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="quant" style="--i:9">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Quản trị rủi ro</span><span class="t-en">Risk Guard</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_risk_governance.png" data-zoom-caption="10 · Risk Manager & Persisted 5-Trigger Fail-Closed Kill-Switch">⤢</button>
+            <img src="assets/projects/vlux_w9_risk_governance.png" alt="Persisted 5-Trigger Kill-Switch and Grossman-Zhou Kelly Risk Governance" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">Đệm Rủi Ro Kelly &amp; Khóa Cứng 5 Tầng</span><span class="t-en">Grossman-Zhou Kelly &amp; 5-Trigger Kill-Switch</span></h3>
+              <p><span class="t-vi">Kiểm soát sụt giảm HWM, giới hạn lỗ ngày &amp; chốt khóa Fail-Closed bền vững trên đĩa.</span><span class="t-en">HWM trailing drawdown cap, daily loss limit &amp; disk-persisted Fail-Closed latch.</span></p>
+            </div>
+            <span class="ac-num">10</span>
           </div>
         </article>
 
         <!-- 11 -->
-        <article class="atlas-card" data-cat="flow">
-          <div class="ac-top"><span><span class="ac-idx">11 / 11</span> · XAUUSDT-GOLD VWAP &amp; DISCIPLINE</span><span class="ac-cat">GOLD FLOW</span></div>
-          <div class="ac-shot"><img src="assets/projects/vlux_w9_gold_signals.png" alt="XAUUSDT Gold Multi-Band VWAP and Non-Advisory Stand-Aside Consensus" loading="lazy"></div>
-          <div class="ac-foot">
-            <span class="ac-spec"><span class="t-vi">Biểu đồ Vàng đa dải VWAP (±1σ/±2σ) &amp; kỷ luật đứng ngoài khi thiếu lợi thế ròng.</span><span class="t-en">Gold multi-band VWAP (±1σ/±2σ) &amp; disciplined stand-aside consensus.</span></span>
-            <button type="button" class="ac-zoom" data-zoom-src="assets/projects/vlux_w9_gold_signals.png" data-zoom-caption="11/11 · XAUUSDT-GOLD Multi-Band VWAP & 9-Filter Non-Advisory Consensus">⤢ Zoom</button>
+        <article class="atlas-card gx-spot" data-cat="flow" style="--i:10">
+          <div class="ac-shot">
+            <span class="ac-badge"><span class="t-vi">Dòng lệnh Vàng</span><span class="t-en">Gold Flow</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_gold_signals.png" data-zoom-caption="11 · XAUUSDT-GOLD Multi-Band VWAP & 9-Filter Non-Advisory Consensus">⤢</button>
+            <img src="assets/projects/vlux_w9_gold_signals.png" alt="XAUUSDT Gold Multi-Band VWAP and Non-Advisory Stand-Aside Consensus" loading="lazy">
+          </div>
+          <div class="ac-body">
+            <div class="ac-txt">
+              <h3><span class="t-vi">XAUUSDT-GOLD Đa Dải VWAP &amp; Kỷ Luật Đứng Ngoài</span><span class="t-en">XAUUSDT-GOLD Multi-Band VWAP &amp; Discipline</span></h3>
+              <p><span class="t-vi">Dải lệch chuẩn ±1σ/±2σ trực tiếp và cơ chế tự động đứng ngoài khi thiếu lợi thế ròng.</span><span class="t-en">Live ±1σ/±2σ session bands and disciplined stand-aside consensus when edge is absent.</span></p>
+            </div>
+            <span class="ac-num">11</span>
           </div>
         </article>
       </div>
     </div>
 
-    <div class="wrap atlas-scrub-wrap">
-      <input type="range" class="atlas-range" id="atlasRange" min="0" max="1000" value="0" aria-label="Scrub gallery">
-      <span class="atlas-count" id="atlasCount">DRAG ⇄ · 11</span>
+    <div class="wrap atlas-dock-row">
+      <div class="atlas-dots" id="atlasDots" aria-label="Jump to screen">
+        <button type="button" class="ad-pill on" data-go="0">01</button>
+        <button type="button" class="ad-pill" data-go="1">02</button>
+        <button type="button" class="ad-pill" data-go="2">03</button>
+        <button type="button" class="ad-pill" data-go="3">04</button>
+        <button type="button" class="ad-pill" data-go="4">05</button>
+        <button type="button" class="ad-pill" data-go="5">06</button>
+        <button type="button" class="ad-pill" data-go="6">07</button>
+        <button type="button" class="ad-pill" data-go="7">08</button>
+        <button type="button" class="ad-pill" data-go="8">09</button>
+        <button type="button" class="ad-pill" data-go="9">10</button>
+        <button type="button" class="ad-pill" data-go="10">11</button>
+      </div>
+      <div class="atlas-scrub-box">
+        <input type="range" class="atlas-range" id="atlasRange" min="0" max="1000" value="0" aria-label="Scrub gallery">
+        <span class="atlas-status" id="atlasCount">01 / 11</span>
+      </div>
     </div>
   </section>
 
   <div class="wrap">
     <!-- ======================================================================
-         SCENE 4: 60 FPS VIDEO + 3-PAIR INTERACTIVE DRAG SPLIT CURTAIN (#demo)
+         SCENE 3: 60 FPS LIVE VIDEO + 3-PAIR DRAG SPLIT CURTAIN (#demo)
          ====================================================================== -->
     <section class="video-section" id="demo">
       <div class="video-header">
         <div>
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Video Thực Thi 60 FPS &amp; Rèm Kéo Đối Chiếu 3 Chế Độ</span>
-            <span class="t-en">60 FPS Live Video &amp; 3-Mode Drag Split Curtain</span>
+            <span class="t-vi">Video Thực Thi 60 FPS &amp; Rèm Kéo Đối Chiếu Trực Tiếp</span>
+            <span class="t-en">60 FPS Execution Capture &amp; Interactive Split Curtain</span>
           </div>
           <h2 class="sec-title" style="margin:0">
-            <span class="t-vi">Trình Diễn &amp; Kéo So Sánh Trực Quan.</span>
+            <span class="t-vi">Trình Diễn &amp; Đối Chiếu Không Gian.</span>
             <span class="t-en">Live Execution &amp; Split Comparator.</span>
           </h2>
         </div>
@@ -1114,7 +1114,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
               <span class="t-vi">1 · Nến ↔ Footprint</span><span class="t-en">1 · Candles ↔ Footprint</span>
             </button>
             <button type="button" class="pair-btn" data-pair="1">
-              <span class="t-vi">2 · FFD/TPO ↔ Bề mặt 3D</span><span class="t-en">2 · FFD/TPO ↔ 3D Manifold</span>
+              <span class="t-vi">2 · FFD/TPO ↔ Đa tạp 3D</span><span class="t-en">2 · FFD/TPO ↔ 3D Manifold</span>
             </button>
             <button type="button" class="pair-btn" data-pair="2">
               <span class="t-vi">3 · SVI Vol 3D ↔ Backtest G9</span><span class="t-en">3 · SVI Vol 3D ↔ G9 Audit</span>
@@ -1126,7 +1126,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
               <span class="t-vi">▶ Video 60 FPS</span><span class="t-en">▶ 60 FPS Video</span>
             </button>
             <button type="button" class="demo-mode-btn" data-mode="split" role="tab" aria-selected="false">
-              <span class="t-vi">⇔ Kéo Rèm So Sánh</span><span class="t-en">⇔ Drag Split Curtain</span>
+              <span class="t-vi">⇔ Rèm Kéo So Sánh</span><span class="t-en">⇔ Drag Split Curtain</span>
             </button>
           </div>
         </div>
@@ -1141,8 +1141,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
       <div class="split-wiper" id="splitWiper" aria-label="Drag left or right to compare VluxChart workspaces">
         <img class="split-img" id="splitRightImg" src="assets/projects/vlux_w9_footprint.png" alt="Right comparison workspace" draggable="false">
         <img class="split-img split-before" id="splitLeftImg" src="assets/projects/vlux_w9_gold_signals.png" alt="Left comparison workspace" draggable="false">
-        <span class="split-tag left" id="splitLeftTag">TRÁI · Nến Chuẩn &amp; Dải VWAP</span>
-        <span class="split-tag right" id="splitRightTag">PHẢI · Cụm Footprint &amp; Stoikov DOM</span>
+        <span class="split-tag left" id="splitLeftTag">Trái · Nến Chuẩn &amp; Dải VWAP</span>
+        <span class="split-tag right" id="splitRightTag">Phải · Cụm Footprint &amp; Stoikov DOM</span>
         <div class="split-handle" aria-hidden="true">
           <div class="split-knob">⇄</div>
         </div>
@@ -1150,23 +1150,23 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
     </section>
 
     <!-- ======================================================================
-         SCENE 5: COMPACT BENCHMARK MATRIX + COLLAPSIBLE DOSSIER DRAWER
+         SCENE 4: COMPACT BENCHMARK MATRIX + COLLAPSIBLE DOSSIER DRAWER
          ====================================================================== -->
     <section class="research-section gx-spot" id="research">
       <div class="rs-top">
         <div>
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Đo Đạc Thực Nghiệm Từ Repo · 0% Bịa Đặt</span>
-            <span class="t-en">Verified Repo Telemetry · Zero Fabrication</span>
+            <span class="t-vi">Đo Đạc Thực Nghiệm Từ Mã Nguồn · 0% Bịa Đặt</span>
+            <span class="t-en">Codebase-Verified Telemetry · Zero Fabrication</span>
           </div>
           <h2 class="sec-title" style="margin:0">
             <span class="t-vi">Chuẩn Kiểm Định Cổng G0 – G9.</span>
             <span class="t-en">Gates G0 – G9 Verification Matrix.</span>
           </h2>
         </div>
-        <a class="btn" href="assets/projects/VLUXCHART_RESEARCH_REPORT.md" target="_blank" download="VLUXCHART_RESEARCH_REPORT.md">
-          <span class="t-vi">Tải Báo Cáo (.MD)</span><span class="t-en">Download Report (.MD)</span>
+        <a class="btn" data-mag href="assets/projects/VLUXCHART_RESEARCH_REPORT.md" target="_blank" download="VLUXCHART_RESEARCH_REPORT.md">
+          <span class="t-vi">Tải Báo Cáo Kỹ Thuật (.MD)</span><span class="t-en">Download Technical Report (.MD)</span>
           <i>↓</i>
         </a>
       </div>
@@ -1174,7 +1174,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
       <div class="bench-bento">
         <div class="bb-card">
           <span class="bb-k">Gate G3 Binance</span>
-          <span class="bb-v ok">0.0000%</span>
+          <span class="bb-v">0.0000%</span>
           <span class="bb-s"><span class="t-vi">Sai lệch khối lượng</span><span class="t-en">Volume variance</span></span>
         </div>
         <div class="bb-card">
@@ -1184,22 +1184,22 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         </div>
         <div class="bb-card">
           <span class="bb-k">Canvas Render p50</span>
-          <span class="bb-v ok">0.0087ms</span>
-          <span class="bb-s">p95 = 0.2411 ms · -0.73 MB</span>
+          <span class="bb-v">0.0087 ms</span>
+          <span class="bb-s">p95 = 0.2411 ms · −0.73 MB</span>
         </div>
         <div class="bb-card">
           <span class="bb-k">Rust Core Burst</span>
-          <span class="bb-v">18,450/s</span>
+          <span class="bb-v">18,450 tx/s</span>
           <span class="bb-s">p50 = 0.18 ms · 0 byte loss</span>
         </div>
         <div class="bb-card">
           <span class="bb-k">Bar Governor</span>
-          <span class="bb-v gold">3.5 µs</span>
+          <span class="bb-v">3.5 µs</span>
           <span class="bb-s"><span class="t-vi">Cập nhật nội nến O(1)</span><span class="t-en">O(1) intra-bar commit</span></span>
         </div>
         <div class="bb-card">
           <span class="bb-k">Automated Audit</span>
-          <span class="bb-v ok">158 · 88/88</span>
+          <span class="bb-v">158 · 88/88</span>
           <span class="bb-s"><span class="t-vi">Pytest &amp; Bất biến toán</span><span class="t-en">Pytest &amp; Math invariants</span></span>
         </div>
       </div>
@@ -1219,12 +1219,11 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <span class="gt-badge"><i></i> 21 PDF Monographs (~520p)</span>
       </div>
 
-      <!-- Collapsible Full Specification Drawer (Keeps main screen ultra-clean) -->
       <details class="spec-drawer" id="specDrawer">
         <summary>
           <span>
-            <span class="t-vi">Đọc Hồ Sơ Kiến Trúc, Công Thức Toán Học &amp; Tài Liệu Tham Khảo Đầy Đủ (Wave-9)</span>
-            <span class="t-en">Expand Full Architecture, Mathematical Proofs &amp; References Dossier (Wave-9)</span>
+            <span class="t-vi">Hồ Sơ Kiến Trúc, Công Thức Bất Biến &amp; Tài Liệu Tham Khảo Đầy Đủ (Wave-9)</span>
+            <span class="t-en">Full Architecture, Mathematical Invariants &amp; References Dossier (Wave-9)</span>
           </span>
           <span class="sd-toggle-pill">
             <span class="t-vi">+ Mở chi tiết</span><span class="t-en">+ Expand Specs</span>
@@ -1248,22 +1247,22 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
             <div class="rpt-block">
               <h4><span class="t-vi">8 Đóng Góp Kỹ Thuật Đã Kiểm Chứng Trong Mã Nguồn</span><span class="t-en">8 Codebase-Verified Engineering Contributions</span></h4>
               <div class="math-box">TotalVolume ≡ BuyVolume + SellVolume + UnknownVolume &nbsp;·&nbsp; G3 Variance = 0.0000%</div>
-              <p><span class="t-vi">1. <strong>Số học cố định 64/128-bit (<code>PriceTicks</code> / <code>ScaledQuantity</code>):</strong> Loại bỏ hoàn toàn trôi số IEEE-754 trên cả nến thời gian và nến phi thời gian.<br>
-              2. <strong>31 chỉ báo vi cấu trúc &amp; kinh tế lượng:</strong> Footprint Imbalance 300%, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, <code>FFD-Z</code> ($d=0.35/0.45$) và <code>BNS-JV</code> ($Z_{\text{BNS}}$).<br>
-              3. <strong>CME Globex L3 MBO 2 tầng:</strong> OHLCV trực tiếp miễn phí (`ES, NQ, GC, CL, 6E`) + BYOK Databento <code>GLBX.MDP3</code> (`CRAM-SHA256`, khóa mã hóa bằng Windows DPAPI), dxFeed &amp; Rithmic.<br>
-              4. <strong>Nến Range/Volume/Tick &amp; <code>SYNTH:*</code> AST:</strong> Trình biên dịch đệ quy an toàn, tuyệt đối không dùng <code>eval()</code>.<br>
+              <p><span class="t-vi">1. <strong>Số học cố định 64/128-bit (PriceTicks / ScaledQuantity):</strong> Loại bỏ hoàn toàn trôi số IEEE-754 trên cả nến thời gian và nến phi thời gian.<br>
+              2. <strong>31 chỉ báo vi cấu trúc &amp; kinh tế lượng:</strong> Footprint Imbalance 300%, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, FFD-Z (d=0.35/0.45) và BNS-JV.<br>
+              3. <strong>CME Globex L3 MBO 2 tầng:</strong> OHLCV trực tiếp miễn phí (ES, NQ, GC, CL, 6E) + BYOK Databento GLBX.MDP3 (CRAM-SHA256, khóa mã hóa bằng Windows DPAPI), dxFeed &amp; Rithmic.<br>
+              4. <strong>Nến Range/Volume/Tick &amp; SYNTH:* AST:</strong> Trình biên dịch đệ quy an toàn, tuyệt đối không dùng eval().<br>
               5. <strong>Quyền chọn đa sàn &amp; OPRA/CBOE Gold Options Rust thuần:</strong> Định vị Call/Put Walls, Gamma Flip, Vanna/Charm và đường cong SVI.<br>
-              6. <strong>5 bề mặt đa tạp 3D &amp; Studio 1.000 kịch bản:</strong> Điều tiết worker <code>4Hz</code> cùng khoảng dự báo hiệu chuẩn VS-CQR + ACI.<br>
-              7. <strong>Gate G9 Red-Team &amp; <code>Epoch-3 Guardian</code>:</strong> Khớp <code>Open[t+1]</code>, <code>SL-First</code>, TCA 1 vòng, PSR/DSR, Purged K-Fold và khóa chuỗi băm <code>SHA-256</code>.<br>
-              8. <strong>Desktop Login-Only gắn <code>HWID SHA-256</code>:</strong> Khóa 30s sau 5 lần sai, phân quyền 3 cấp (`PILOT / PRO / QUANT`) &amp; Bootstrapper <code>&lt;300 ms</code>.</span>
-              <span class="t-en">1. <strong>64/128-bit Fixed-Point Math (<code>PriceTicks</code> / <code>ScaledQuantity</code>):</strong> Zero IEEE-754 drift across time and non-time bars.<br>
-              2. <strong>31 Microstructure &amp; Econometric Indicators:</strong> Footprint 300% Imbalance, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, <code>FFD-Z</code> ($d=0.35/0.45$), and <code>BNS-JV</code> ($Z_{\text{BNS}}$).<br>
-              3. <strong>2-Tier CME Globex L3 MBO:</strong> Free live OHLCV (`ES, NQ, GC, CL, 6E`) + BYOK Databento <code>GLBX.MDP3</code> (`CRAM-SHA256`, Windows DPAPI encrypted secrets), dxFeed &amp; Rithmic.<br>
-              4. <strong>Range/Volume/Tick Bars &amp; Safe AST <code>SYNTH:*</code>:</strong> Recursive-descent formula engine with zero <code>eval()</code>.<br>
+              6. <strong>5 bề mặt đa tạp 3D &amp; Studio 1.000 kịch bản:</strong> Điều tiết worker 4Hz cùng khoảng dự báo hiệu chuẩn VS-CQR + ACI.<br>
+              7. <strong>Gate G9 Red-Team &amp; Epoch-3 Guardian:</strong> Khớp Open[t+1], SL-First, TCA 1 vòng, PSR/DSR, Purged K-Fold và khóa chuỗi băm SHA-256.<br>
+              8. <strong>Desktop Login-Only gắn HWID SHA-256:</strong> Khóa 30s sau 5 lần sai, phân quyền 3 cấp (PILOT / PRO / QUANT) &amp; Bootstrapper &lt;300 ms.</span>
+              <span class="t-en">1. <strong>64/128-bit Fixed-Point Math (PriceTicks / ScaledQuantity):</strong> Zero IEEE-754 drift across time and non-time bars.<br>
+              2. <strong>31 Microstructure &amp; Econometric Indicators:</strong> Footprint 300% Imbalance, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, FFD-Z (d=0.35/0.45), and BNS-JV.<br>
+              3. <strong>2-Tier CME Globex L3 MBO:</strong> Free live OHLCV (ES, NQ, GC, CL, 6E) + BYOK Databento GLBX.MDP3 (CRAM-SHA256, Windows DPAPI encrypted secrets), dxFeed &amp; Rithmic.<br>
+              4. <strong>Range/Volume/Tick Bars &amp; Safe AST SYNTH:*:</strong> Recursive-descent formula engine with zero eval().<br>
               5. <strong>Multi-Venue Crypto &amp; Rust-Native OPRA/CBOE Gold Options:</strong> Live Call/Put Walls, Gamma Flip, Vanna/Charm, and SVI smile.<br>
-              6. <strong>5× 3D Manifolds &amp; 1,000-Scenario Studio:</strong> <code>4Hz</code> worker-throttled meshes plus VS-CQR + ACI reference intervals.<br>
-              7. <strong>Gate G9 Red-Team &amp; <code>Epoch-3 Guardian</code>:</strong> <code>Open[t+1]</code> fills, <code>SL-First</code> tie-breaks, single-roundtrip TCA, PSR/DSR, Purged K-Fold, and <code>SHA-256</code> ledger chain.<br>
-              8. <strong>HWID-Bound <code>SHA-256</code> Login-Only Desktop Auth:</strong> 5-attempt / 30s lockout, 3 tiers (`PILOT / PRO / QUANT`), and <code>&lt;300 ms</code> Runtime Bootstrapper.</span></p>
+              6. <strong>5× 3D Manifolds &amp; 1,000-Scenario Studio:</strong> 4Hz worker-throttled meshes plus VS-CQR + ACI reference intervals.<br>
+              7. <strong>Gate G9 Red-Team &amp; Epoch-3 Guardian:</strong> Open[t+1] fills, SL-First tie-breaks, single-roundtrip TCA, PSR/DSR, Purged K-Fold, and SHA-256 ledger chain.<br>
+              8. <strong>HWID-Bound SHA-256 Login-Only Desktop Auth:</strong> 5-attempt / 30s lockout, 3 tiers (PILOT / PRO / QUANT), and &lt;300 ms Runtime Bootstrapper.</span></p>
             </div>
           </div>
 
@@ -1278,11 +1277,11 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td><strong>Core Engine</strong></td><td class="mono">Rust 2021 + Tokio + WAL CRC32</td><td>18,450 tx/s burst, p50 = 0.18 ms, 100% crash recovery (0 byte loss).</td></tr>
-                  <tr><td><strong>Desktop &amp; Auth</strong></td><td class="mono">Tauri 2 + HWID SHA-256 + DPAPI</td><td>Native WebView2, signed hardware-bound sessions &amp; encrypted API keys.</td></tr>
-                  <tr><td><strong>UI &amp; Graphics</strong></td><td class="mono">React 19 + TypeScript 5 + Canvas2D</td><td>&lt;300 kB initial split bundle, 98.28% culling, p50 = 0.0087 ms render.</td></tr>
-                  <tr><td><strong>Feeds &amp; Bridges</strong></td><td class="mono">GLBX.MDP3 · Bybit/Binance WSS · MT5</td><td>Simultaneous US Futures L3, Crypto Perps &amp; local Windows MT5 C-API.</td></tr>
-                  <tr><td><strong>Audit Suite</strong></td><td class="mono">Pytest (158) · Cargo · Node 22 (88)</td><td>Gates G0–G9, 20-seed Martingale Null Suite &amp; 88/88 math invariants.</td></tr>
+                  <tr><td><strong>Core Engine</strong></td><td class="stack-col">Rust 2021 + Tokio + WAL CRC32</td><td>18,450 tx/s burst, p50 = 0.18 ms, 100% crash recovery (0 byte loss).</td></tr>
+                  <tr><td><strong>Desktop &amp; Auth</strong></td><td class="stack-col">Tauri 2 + HWID SHA-256 + DPAPI</td><td>Native WebView2, signed hardware-bound sessions &amp; encrypted API keys.</td></tr>
+                  <tr><td><strong>UI &amp; Graphics</strong></td><td class="stack-col">React 19 + TypeScript 5 + Canvas2D</td><td>&lt;300 kB initial split bundle, 98.28% culling, p50 = 0.0087 ms render.</td></tr>
+                  <tr><td><strong>Feeds &amp; Bridges</strong></td><td class="stack-col">GLBX.MDP3 · Bybit/Binance WSS · MT5</td><td>Simultaneous US Futures L3, Crypto Perps &amp; local Windows MT5 C-API.</td></tr>
+                  <tr><td><strong>Audit Suite</strong></td><td class="stack-col">Pytest (158) · Cargo · Node 22 (88)</td><td>Gates G0–G9, 20-seed Martingale Null Suite &amp; 88/88 math invariants.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1290,8 +1289,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
           <div class="rpt-panel" id="tab-refs">
             <div class="rpt-block">
-              <p><span class="t-vi"><strong>Tuyên ngôn Liêm chính Khoa học &amp; 21 Chuyên khảo PDF (~520 trang):</strong> Mọi công cụ trong VluxChart phân định rạch ròi giữa dữ liệu khớp lệnh thực tế trên sàn (`0% Math.sin / [SIM]`, kiểm chứng bởi `TC-G8-08`) và mô hình định lượng tham khảo. Các mẫu kiểm thử không vượt qua chi phí giao dịch TCA đều được công bố nguyên trạng âm và tự động chuyển về trạng thái kỷ luật <code>ĐỨNG NGOÀI · 0.00 Lot</code>.</span>
-              <span class="t-en"><strong>Scientific Integrity &amp; 21 PDF Monographs (~520 pages):</strong> VluxChart strictly separates observed exchange trades (`0% Math.sin / [SIM]`, enforced by `TC-G8-08`) from causal analytical models. Strategies failing post-TCA significance are transparently reported negative and default to <code>STAND ASIDE · 0.00 Lot</code>.</span></p>
+              <p><span class="t-vi"><strong>Tuyên ngôn Liêm chính Khoa học &amp; 21 Chuyên khảo PDF (~520 trang):</strong> Mọi công cụ trong VluxChart phân định rạch ròi giữa dữ liệu khớp lệnh thực tế trên sàn (0% Math.sin / [SIM], kiểm chứng bởi TC-G8-08) và mô hình định lượng tham khảo. Các mẫu kiểm thử không vượt qua chi phí giao dịch TCA đều được công bố nguyên trạng âm và tự động chuyển về trạng thái kỷ luật ĐỨNG NGOÀI · 0.00 Lot.</span>
+              <span class="t-en"><strong>Scientific Integrity &amp; 21 PDF Monographs (~520 pages):</strong> VluxChart strictly separates observed exchange trades (0% Math.sin / [SIM], enforced by TC-G8-08) from causal analytical models. Strategies failing post-TCA significance are transparently reported negative and default to STAND ASIDE · 0.00 Lot.</span></p>
               <ul class="ref-list">
                 <li>[1] Kyle (1985) <em>Continuous auctions and insider trading</em> · [2] Steidlmayer &amp; Koy (1986) <em>Markets and Market Logic</em></li>
                 <li>[3] Avellaneda &amp; Stoikov (2008) <em>HFT in a limit order book</em> · [4] Almgren &amp; Chriss (2001) <em>Optimal execution</em></li>
@@ -1304,7 +1303,7 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
     </section>
 
     <div class="btm-nav">
-      <a href="projects.html" class="btn">
+      <a href="projects.html" class="btn" data-mag>
         <span class="t-vi">← Quay lại Tất cả Dự án</span>
         <span class="t-en">← Back to All Projects</span>
       </a>
@@ -1370,23 +1369,51 @@ addEventListener('pageshow', function(e) {
   if (e.persisted) { veil.className = 'out'; setTimeout(function() { veil.className = ''; }, 520); }
 });
 
+/* Magnetic Buttons ([data-mag]) — Original VLUX Portfolio Micro-Interaction */
+if (fine && !reduce) {
+  document.querySelectorAll('[data-mag]').forEach(function(el) {
+    el.addEventListener('pointermove', function(e) {
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+      var dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+      el.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px';
+    });
+    el.addEventListener('pointerleave', function() { el.style.translate = ''; });
+  });
+}
+
 /* ==========================================================================
-   1. COMPOSITE 1PX SPOTLIGHT BORDER (.gx-spot)
+   1. POINTER SPOTLIGHT GLARE & 3D CARD HOVER (.gx-spot)
    ========================================================================== */
 var spotCards = [].slice.call(document.querySelectorAll('.gx-spot'));
 if (fine && spotCards.length) {
   addEventListener('pointermove', function(e) {
     for (var i = 0; i < spotCards.length; i++) {
       var el = spotCards[i], r = el.getBoundingClientRect();
-      if (e.clientY < r.top - 240 || e.clientY > r.bottom + 240 || e.clientX < r.left - 240 || e.clientX > r.right + 240) {
-        if (el._sp) { el.style.setProperty('--spot', '0'); el._sp = 0; }
+      if (e.clientY < r.top - 220 || e.clientY > r.bottom + 220 || e.clientX < r.left - 220 || e.clientX > r.right + 220) {
+        if (el._sp) {
+          el.style.setProperty('--spot', '0');
+          el.style.setProperty('--rx-card', '0deg');
+          el.style.setProperty('--ry-card', '0deg');
+          el._sp = 0;
+        }
         continue;
       }
-      var inside = e.clientX >= r.left - 36 && e.clientX <= r.right + 36 && e.clientY >= r.top - 36 && e.clientY <= r.bottom + 36;
-      el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
-      el.style.setProperty('--spot', inside ? '1' : '0');
-      el._sp = inside ? 1 : 0;
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      var lx = e.clientX - r.left, ly = e.clientY - r.top;
+      el.style.setProperty('--mx', lx.toFixed(1) + 'px');
+      el.style.setProperty('--my', ly.toFixed(1) + 'px');
+      el.style.setProperty('--spot', (e.clientX >= r.left - 32 && e.clientX <= r.right + 32 && e.clientY >= r.top - 32 && e.clientY <= r.bottom + 32) ? '1' : '0');
+      if (inside && !reduce && el.classList.contains('atlas-card')) {
+        var nx = (lx / Math.max(1, r.width)) - 0.5;
+        var ny = (ly / Math.max(1, r.height)) - 0.5;
+        el.style.setProperty('--rx-card', (-ny * 4.5).toFixed(2) + 'deg');
+        el.style.setProperty('--ry-card', (nx * 5.5).toFixed(2) + 'deg');
+      } else if (el._sp) {
+        el.style.setProperty('--rx-card', '0deg');
+        el.style.setProperty('--ry-card', '0deg');
+      }
+      el._sp = 1;
     }
   }, { passive: true });
 }
@@ -1465,10 +1492,10 @@ var deck3d = document.getElementById('deck3d'),
     deckZoomBtn = document.getElementById('deckZoomBtn');
 var deckOrder = [0, 1, 2, 3];
 var deckCaptions = [
-  'W1 · BTCUSDT-PERP Footprint Clusters, Dual VPOC, Tick CVD & Stoikov Microprice DOM',
-  'W2 · Split-Dock 3D Quantitative Liquidity Manifold (32×36) & XAUUSDT 9-Filter Consensus',
-  'W3 · 3D SVI Implied Volatility Surface, IV Smile & Skew (2,562 Live Options Contracts)',
-  'W4 · 2×2 Synchronized Multi-Timeframe Footprint Grid (5m · 15m · 1h · 1m)'
+  '01 · BTCUSDT-PERP Footprint Clusters, Dual VPOC, Tick CVD & Stoikov Microprice DOM',
+  '02 · Split-Dock 3D Quantitative Liquidity Manifold (32×36) & XAUUSDT 9-Filter Consensus',
+  '03 · 3D SVI Implied Volatility Surface, IV Smile & Skew (2,562 Live Options Contracts)',
+  '04 · 2×2 Synchronized Multi-Timeframe Footprint Grid (5m · 15m · 1h · 1m)'
 ];
 var deckImages = [
   'assets/projects/vlux_w9_footprint.png',
@@ -1553,27 +1580,17 @@ if (deckCards.length) {
   });
 }
 
-/* Ticker Pause */
-var heroTicker = document.getElementById('heroTicker'),
-    tickerPauseBtn = document.getElementById('tickerPauseBtn');
-if (heroTicker && tickerPauseBtn) {
-  tickerPauseBtn.addEventListener('click', function() {
-    var paused = heroTicker.classList.toggle('paused');
-    tickerPauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-    tickerPauseBtn.textContent = paused ? '▶' : '⏸';
-  });
-}
-
 /* ==========================================================================
-   4. PINNED HERO SCROLL-SCRUB + VOLUMETRIC SILK-RIBBON WAVE ENGINE (#fiberCv)
+   4. PINNED HERO SCROLL-SCRUB + DUAL LEFT & RIGHT SILK WAVE ENGINE (#fiberCv)
    ========================================================================== */
 var heroPinTrack = document.getElementById('top'),
+    heroSticky = document.getElementById('heroSticky'),
     heroCopy = document.getElementById('heroCopy'),
     heroDeckWrap = document.getElementById('heroDeckWrap'),
     pg = document.getElementById('prog'),
-    navPills = [].slice.call(document.querySelectorAll('.nav-pill'));
+    navLinks = [].slice.call(document.querySelectorAll('#navLinks a'));
 
-var heroScrub = { target: 0, cur: 0, raf: 0, deckRx: 4.5, deckRy: -13.5, ptrX: 0, ptrY: 0 };
+var heroScrub = { target: 0, cur: 0, raf: 0, deckRx: 5.5, deckRy: -7.5, ptrX: 0, ptrY: 0 };
 
 function updateScrollTargets() {
   var docMax = document.documentElement.scrollHeight - innerHeight;
@@ -1597,33 +1614,28 @@ function tickHeroScrub() {
   var p = heroScrub.cur;
   if (innerWidth >= 1024 && !reduce) {
     if (heroCopy) {
-      var pc = Math.max(0, Math.min(1, p / 0.50));
+      var pc = Math.max(0, Math.min(1, p / 0.46));
       heroCopy.style.opacity = (1 - pc).toFixed(3);
-      heroCopy.style.transform = 'translate3d(' + (-82 * pc).toFixed(1) + 'px, 0, 0)';
-    }
-    if (heroTicker) {
-      heroTicker.style.opacity = (1 - Math.max(0, Math.min(1, p / 0.24))).toFixed(3);
+      heroCopy.style.transform = 'translate3d(0, ' + (-52 * pc).toFixed(1) + 'px, 0)';
     }
     if (heroDeckWrap) {
       var ps = Math.max(0, Math.min(1, p / 0.74));
       var ease = ps < 0.5 ? 2 * ps * ps : 1 - Math.pow(-2 * ps + 2, 2) / 2;
-      var pf = Math.max(0, Math.min(1, (p - 0.78) / 0.22));
-      var tx = -24 * ease;
-      var ty = -8 * ease;
-      var sc = 1 + 0.125 * ease + 0.035 * pf;
-      heroDeckWrap.style.transform = 'translate3d(' + tx.toFixed(2) + '%, ' + ty.toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
-      heroDeckWrap.style.opacity = (1 - pf * 0.88).toFixed(3);
+      var pf = Math.max(0, Math.min(1, (p - 0.80) / 0.20));
+      var ty = -88 * ease;
+      var sc = 1 + 0.15 * ease + 0.03 * pf;
+      heroDeckWrap.style.transform = 'translate3d(0, ' + ty.toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
+      heroDeckWrap.style.opacity = (1 - pf * 0.85).toFixed(3);
     }
   } else {
     if (heroCopy) { heroCopy.style.opacity = ''; heroCopy.style.transform = ''; }
-    if (heroTicker) heroTicker.style.opacity = '';
     if (heroDeckWrap) { heroDeckWrap.style.transform = ''; heroDeckWrap.style.opacity = ''; }
   }
 
   if (deck3d && !reduce) {
-    var flatten = innerWidth >= 1024 ? Math.max(0, Math.min(1, p / 0.7)) : 0;
-    var targetRy = (-13.5 + heroScrub.ptrX * 7) * (1 - 0.76 * flatten);
-    var targetRx = (4.5 - heroScrub.ptrY * 5) * (1 - 0.68 * flatten);
+    var flatten = innerWidth >= 1024 ? Math.max(0, Math.min(1, p / 0.68)) : 0;
+    var targetRy = (-7.5 + heroScrub.ptrX * 6.5) * (1 - 0.82 * flatten);
+    var targetRx = (5.5 - heroScrub.ptrY * 4.5) * (1 - 0.78 * flatten);
     heroScrub.deckRy += (targetRy - heroScrub.deckRy) * 0.09;
     heroScrub.deckRx += (targetRx - heroScrub.deckRx) * 0.09;
     deck3d.style.setProperty('--deck-ry', heroScrub.deckRy.toFixed(2) + 'deg');
@@ -1645,44 +1657,62 @@ if (fine && !reduce) {
 }
 updateScrollTargets();
 
-/* Dense Volumetric Silk-Ribbon Wave Shader Canvas (#fiberCv) */
-(function initVolumetricRibbonStage() {
+/* Dual-Wing Left & Right Volumetric Silk Wave Streams (#fiberCv) */
+(function initDualWingSilkStage() {
   var fcv = document.getElementById('fiberCv');
   if (!fcv) return;
   var fctx = fcv.getContext('2d');
   var fW = 0, fH = 0, fActive = true, fTime = 0, fLast = 0;
   var ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, pull: 0, lastMove: 0 };
 
-  /* 3 Liquidity Bundles × 22 Organic Silk Filaments = 66 Volumetric Strands */
-  var BUNDLE_PALETTES = [
-    ['229,169,60', '251,229,182', '201,208,221'], /* Bundle 0: CME Globex L3 (Warm Amber & Platinum) */
-    ['130,155,203', '243,245,250', '166,192,238'],/* Bundle 1: Bybit/Binance WSS (Crisp Ice & Silver) */
-    ['52,211,153', '130,155,203', '210,245,232']  /* Bundle 2: MT5 C-API & Options (Emerald & Slate) */
+  /* Pure VLUX Portfolio Palette: Ice, Slate Blue, Platinum Silver, Soft Glacier */
+  var WING_PALETTES = [
+    ['130,155,203', '243,245,250', '166,192,238'],
+    ['201,208,221', '243,245,250', '130,155,203'],
+    ['152,182,232', '224,233,248', '201,208,221']
   ];
-  var strands = [];
-  var totalPerBundle = 22;
-  for (var b = 0; b < 3; b++) {
-    for (var j = 0; j < totalPerBundle; j++) {
-      var frac = j / (totalPerBundle - 1);
-      var spreadCenter = b === 0 ? 0.14 : (b === 1 ? 0.50 : 0.88);
-      var yStart = spreadCenter + (frac - 0.5) * 0.44;
-      var pal = BUNDLE_PALETTES[b];
-      strands.push({
-        bundle: b,
-        frac: frac,
-        y0: yStart,
-        amp1: 18 + (j % 7) * 6.5,
-        amp2: 9 + ((j * 3) % 5) * 4.2,
-        freq1: 1.55 + (j % 5) * 0.34,
-        freq2: 3.1 + (j % 4) * 0.55,
-        spd: 0.62 + (j % 6) * 0.14,
-        phase: b * 2.1 + j * 0.41,
-        col: pal[j % pal.length],
-        width: j % 5 === 0 ? 1.65 : (j % 2 === 0 ? 1.05 : 0.72),
-        hasPulse: j % 3 === 0,
-        pulseOff: ((j * 0.19) + b * 0.31) % 1
-      });
+
+  /* Build 2 Symmetric yet Organically Phase-Shifted Wings: Left (-1) & Right (+1) */
+  var wingStrands = [];
+  var perBundle = 15; /* 3 bundles × 15 strands × 2 wings = 90 volumetric silk strands */
+  for (var sideIdx = 0; sideIdx < 2; sideIdx++) {
+    var side = sideIdx === 0 ? -1 : 1; /* -1 = Left Wing, +1 = Right Wing */
+    for (var b = 0; b < 3; b++) {
+      var pal = WING_PALETTES[b];
+      var edgeSpreadCenter = b === 0 ? 0.18 : (b === 1 ? 0.52 : 0.86);
+      for (var j = 0; j < perBundle; j++) {
+        var frac = j / (perBundle - 1);
+        wingStrands.push({
+          side: side,
+          bundle: b,
+          frac: frac,
+          yEdge: edgeSpreadCenter + (frac - 0.5) * 0.42,
+          amp1: 16 + (j % 6) * 6.2,
+          amp2: 8 + ((j * 3) % 5) * 4.0,
+          freq1: 1.5 + (j % 5) * 0.32,
+          freq2: 2.9 + (j % 4) * 0.48,
+          spd: 0.65 + (j % 6) * 0.13,
+          phase: sideIdx * 1.45 + b * 2.05 + j * 0.39,
+          col: pal[j % pal.length],
+          width: j % 5 === 0 ? 1.55 : (j % 2 === 0 ? 1.0 : 0.68),
+          hasPulse: j % 3 === 0,
+          pulseOff: ((j * 0.21) + b * 0.33 + sideIdx * 0.47) % 1
+        });
+      }
     }
+  }
+
+  /* Continuous Full-Width Gossamer Carrier Threads Connecting Left & Right Wings */
+  var carrierThreads = [];
+  for (var c = 0; c < 10; c++) {
+    carrierThreads.push({
+      yNorm: 0.28 + (c / 9) * 0.48,
+      amp: 14 + (c % 4) * 7,
+      freq: 2.2 + (c % 3) * 0.6,
+      spd: 0.45 + (c % 4) * 0.12,
+      phase: c * 0.72,
+      col: c % 2 === 0 ? '130,155,203' : '201,208,221'
+    });
   }
 
   function fSize() {
@@ -1706,41 +1736,42 @@ updateScrollTargets();
 
   var fObs = new IntersectionObserver(function(entries) {
     fActive = entries[0].isIntersecting;
-  }, { rootMargin: '100px' });
+  }, { rootMargin: '120px' });
   fObs.observe(fcv);
 
-  function evalStrand(st, u, portX, portsY, scrub) {
-    var x = -24 + u * (portX + 24);
-    /* Pinch smoothly into a horizontal laser collector beam in the final 22% before the 3D screen edge */
-    var k = Math.max(0, Math.min(1, (u - 0.04) / 0.88));
+  /* u = 0 at outer screen edge (left or right), u = 1 at collector port on 3D deck */
+  function evalWingStrand(st, u, portX, portsY, scrub) {
+    var edgeX = st.side < 0 ? -26 : (fW + 26);
+    var x = edgeX + u * (portX - edgeX);
+    var k = Math.max(0, Math.min(1, (u - 0.03) / 0.90));
     var smooth = k * k * (3 - 2 * k);
-    var pinch = Math.pow(Math.max(0, 1 - u), 1.35);
+    var pinch = Math.pow(Math.max(0, 1 - u), 1.28);
     var py = portsY[st.bundle] + (st.frac - 0.5) * 9 * Math.max(0, 1 - u * 0.92);
 
     var w1 = Math.sin(u * st.freq1 * 3.14159 - fTime * st.spd + st.phase) * st.amp1;
-    var w2 = Math.cos(u * st.freq2 * 3.14159 + fTime * st.spd * 0.72 - st.phase * 0.6) * st.amp2;
-    var wave = (w1 + w2) * pinch * (1 - 0.28 * scrub);
+    var w2 = Math.cos(u * st.freq2 * 3.14159 + fTime * st.spd * 0.74 - st.phase * 0.65) * st.amp2;
+    var wave = (w1 + w2) * pinch * (1 - 0.22 * scrub);
 
-    var y = st.y0 * fH * (1 - smooth) + py * smooth + wave;
+    var y = st.yEdge * fH * (1 - smooth) + py * smooth + wave;
 
-    if (ptr.pull > 0.01 && u < 0.92) {
+    if (ptr.pull > 0.01 && u < 0.94) {
       var dx = x - ptr.sx, dy = y - ptr.sy;
       var d2 = dx * dx + dy * dy;
-      if (d2 < 42000) {
-        var push = Math.exp(-d2 / 14500) * ptr.pull * 36 * pinch;
+      if (d2 < 40000) {
+        var push = Math.exp(-d2 / 14000) * ptr.pull * 34 * pinch;
         y += (dy >= 0 ? 1 : -1) * push;
       }
     }
     return { x: x, y: y };
   }
 
-  function renderRibbons(now) {
-    requestAnimationFrame(renderRibbons);
+  function renderSilkWings(now) {
+    requestAnimationFrame(renderSilkWings);
     if (!fActive || document.hidden) { fLast = now; return; }
     var dt = fLast ? Math.min(0.05, (now - fLast) / 1000) : 0.016;
     fLast = now;
     var scrub = heroScrub.cur;
-    if (!reduce) fTime += dt * (0.88 + scrub * 1.65);
+    if (!reduce) fTime += dt * (0.85 + scrub * 1.45);
 
     ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 9);
     ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 9);
@@ -1748,296 +1779,388 @@ updateScrollTargets();
     ptr.pull += (wantPull - ptr.pull) * Math.min(1, dt * 4);
 
     fctx.clearRect(0, 0, fW, fH);
-    var wide = fW >= 1024;
-    /* Track the 3D screen stack's left collector edge as it scrubs across the stage */
-    var portX = wide ? fW * (0.535 - 0.135 * scrub) : fW * 0.94;
-    var portsY = [fH * 0.35, fH * 0.50, fH * 0.65];
+
+    /* Dynamically anchor Left & Right wave collector ports to the centered 3D Deck */
+    var leftPortX = fW * 0.28, rightPortX = fW * 0.72, centerY = fH * 0.62;
+    if (heroDeckWrap && heroSticky) {
+      var sr = heroSticky.getBoundingClientRect();
+      var dr = heroDeckWrap.getBoundingClientRect();
+      if (dr.width > 120) {
+        leftPortX = Math.max(fW * 0.16, Math.min(fW * 0.40, (dr.left - sr.left) + dr.width * 0.09));
+        rightPortX = Math.min(fW * 0.84, Math.max(fW * 0.60, (dr.right - sr.left) - dr.width * 0.09));
+        centerY = Math.max(fH * 0.36, Math.min(fH * 0.76, (dr.top - sr.top) + dr.height * 0.54));
+      }
+    }
+    var spreadY = Math.min(68, fH * 0.085);
+    var portsY = [centerY - spreadY, centerY, centerY + spreadY];
 
     fctx.save();
     fctx.globalCompositeOperation = 'lighter';
 
-    /* 1. Soft Volumetric Silk-Wave Haze Behind the Stage */
-    for (var band = 0; band < 3; band++) {
-      var by = portsY[band] + Math.sin(fTime * 0.45 + band * 1.7) * 26;
-      var bgGrad = fctx.createRadialGradient(portX * 0.72, by, 10, portX * 0.72, by, fW * 0.44);
-      var bCol = band === 0 ? '229,169,60' : (band === 1 ? '130,155,203' : '52,211,153');
-      bgGrad.addColorStop(0, 'rgba(' + bCol + ',' + (0.065 + scrub * 0.045).toFixed(3) + ')');
-      bgGrad.addColorStop(0.55, 'rgba(' + bCol + ',0.018)');
-      bgGrad.addColorStop(1, 'rgba(' + bCol + ',0)');
-      fctx.fillStyle = bgGrad;
+    /* 1. Dual Left & Right Volumetric Atmospheric Wave Glow */
+    for (var sideGlow = -1; sideGlow <= 1; sideGlow += 2) {
+      var gx = sideGlow < 0 ? leftPortX * 0.62 : (rightPortX + (fW - rightPortX) * 0.38);
+      var gy = centerY + Math.sin(fTime * 0.48 + sideGlow) * 20;
+      var radG = fctx.createRadialGradient(gx, gy, 12, gx, gy, fW * 0.36);
+      radG.addColorStop(0, 'rgba(130,155,203,' + (0.095 + scrub * 0.05).toFixed(3) + ')');
+      radG.addColorStop(0.5, 'rgba(201,208,221,0.028)');
+      radG.addColorStop(1, 'rgba(130,155,203,0)');
+      fctx.fillStyle = radG;
       fctx.fillRect(0, 0, fW, fH);
     }
 
-    /* 2. 66 Multi-Filament Silk Strands Converging Into 3 Luminous Beams */
-    var segs = wide ? 40 : 24;
-    var boost = 1 + scrub * 0.85;
-    for (var i = 0; i < strands.length; i++) {
-      var st = strands[i];
-      var pStart = evalStrand(st, 0, portX, portsY, scrub);
+    /* 2. Full-Width Continuous Carrier Silk Waves Behind Stage */
+    var cSegs = fW >= 900 ? 44 : 26;
+    for (var c = 0; c < carrierThreads.length; c++) {
+      var ct = carrierThreads[c];
+      fctx.beginPath();
+      for (var cs = 0; cs <= cSegs; cs++) {
+        var cu = cs / cSegs;
+        var cx = cu * fW;
+        var env = 0.35 + 0.65 * Math.pow(Math.abs(cu - 0.5) * 2, 0.85);
+        var cy = ct.yNorm * fH
+          + Math.sin(cu * ct.freq * 6.283 - fTime * ct.spd + ct.phase) * ct.amp * env
+          + Math.cos(cu * 9.4 + fTime * 0.4 + ct.phase) * 5 * env;
+        if (cs === 0) fctx.moveTo(cx, cy);
+        else fctx.lineTo(cx, cy);
+      }
+      fctx.strokeStyle = 'rgba(' + ct.col + ',0.048)';
+      fctx.lineWidth = 0.8;
+      fctx.stroke();
+    }
+
+    /* 3. Render Both Left (-1) & Right (+1) 45-Strand Silk Wave Streams */
+    var segs = fW >= 900 ? 34 : 20;
+    var boost = 1 + scrub * 0.75;
+    for (var i = 0; i < wingStrands.length; i++) {
+      var st = wingStrands[i];
+      var pX = st.side < 0 ? leftPortX : rightPortX;
+      var edgeX = st.side < 0 ? 0 : fW;
+      var pStart = evalWingStrand(st, 0, pX, portsY, scrub);
+
       fctx.beginPath();
       fctx.moveTo(pStart.x, pStart.y);
       for (var s = 1; s <= segs; s++) {
-        var pt = evalStrand(st, s / segs, portX, portsY, scrub);
+        var pt = evalWingStrand(st, s / segs, pX, portsY, scrub);
         fctx.lineTo(pt.x, pt.y);
       }
-      var lGrad = fctx.createLinearGradient(0, st.y0 * fH, portX, portsY[st.bundle]);
-      var baseA = Math.min(0.42, (0.065 + (st.hasPulse ? 0.055 : 0.02)) * boost);
-      var tipA = Math.min(0.68, (0.20 + (st.hasPulse ? 0.12 : 0.05)) * boost);
-      lGrad.addColorStop(0, 'rgba(' + st.col + ',' + (baseA * 0.45).toFixed(3) + ')');
-      lGrad.addColorStop(0.58, 'rgba(' + st.col + ',' + baseA.toFixed(3) + ')');
-      lGrad.addColorStop(0.92, 'rgba(' + st.col + ',' + tipA.toFixed(3) + ')');
-      lGrad.addColorStop(1, 'rgba(243,245,250,' + Math.min(0.85, tipA * 1.25).toFixed(3) + ')');
+
+      var lGrad = fctx.createLinearGradient(edgeX, st.yEdge * fH, pX, portsY[st.bundle]);
+      var baseA = Math.min(0.48, (0.095 + (st.hasPulse ? 0.065 : 0.028)) * boost);
+      var tipA = Math.min(0.78, (0.26 + (st.hasPulse ? 0.14 : 0.065)) * boost);
+      lGrad.addColorStop(0, 'rgba(' + st.col + ',' + (baseA * 0.62).toFixed(3) + ')');
+      lGrad.addColorStop(0.55, 'rgba(' + st.col + ',' + baseA.toFixed(3) + ')');
+      lGrad.addColorStop(0.90, 'rgba(' + st.col + ',' + tipA.toFixed(3) + ')');
+      lGrad.addColorStop(1, 'rgba(243,245,250,' + Math.min(0.92, tipA * 1.28).toFixed(3) + ')');
       fctx.strokeStyle = lGrad;
       fctx.lineWidth = st.width;
       fctx.stroke();
 
-      /* Travelling Additive Energy Packet */
+      /* Luminous Travelling Pulse Along Both Left & Right Wings */
       if (!reduce && st.hasPulse) {
-        var pu = (fTime * st.spd * 0.28 + st.pulseOff) % 1;
-        var u0 = Math.max(0, pu - 0.085);
-        var q0 = evalStrand(st, u0, portX, portsY, scrub);
-        var q1 = evalStrand(st, pu, portX, portsY, scrub);
+        var pu = (fTime * st.spd * 0.27 + st.pulseOff) % 1;
+        var u0 = Math.max(0, pu - 0.09);
+        var q0 = evalWingStrand(st, u0, pX, portsY, scrub);
+        var q1 = evalWingStrand(st, pu, pX, portsY, scrub);
         var pGrad = fctx.createLinearGradient(q0.x, q0.y, q1.x, q1.y);
         pGrad.addColorStop(0, 'rgba(' + st.col + ',0)');
-        pGrad.addColorStop(0.7, 'rgba(' + st.col + ',0.65)');
-        pGrad.addColorStop(1, 'rgba(243,245,250,0.95)');
+        pGrad.addColorStop(0.68, 'rgba(' + st.col + ',0.62)');
+        pGrad.addColorStop(1, 'rgba(243,245,250,0.94)');
         fctx.beginPath();
         fctx.moveTo(q0.x, q0.y);
-        var qm = evalStrand(st, (u0 + pu) * 0.5, portX, portsY, scrub);
+        var qm = evalWingStrand(st, (u0 + pu) * 0.5, pX, portsY, scrub);
         fctx.quadraticCurveTo(qm.x, qm.y, q1.x, q1.y);
         fctx.strokeStyle = pGrad;
-        fctx.lineWidth = 2.2;
+        fctx.lineWidth = 2.1;
         fctx.stroke();
       }
     }
 
-    /* 3. Luminous Collector Socket Halos (Port Bloom at Left Edge of 3D Deck) */
-    var socketCols = ['229,169,60', '166,192,238', '52,211,153'];
-    for (var pIdx = 0; pIdx < 3; pIdx++) {
-      var sy = portsY[pIdx];
-      var pulseR = 34 + Math.sin(fTime * 2.4 + pIdx * 1.9) * 6 + scrub * 12;
-      var halo = fctx.createRadialGradient(portX, sy, 1.5, portX, sy, pulseR);
-      halo.addColorStop(0, 'rgba(243,245,250,0.92)');
-      halo.addColorStop(0.22, 'rgba(' + socketCols[pIdx] + ',0.55)');
-      halo.addColorStop(0.58, 'rgba(' + socketCols[pIdx] + ',0.14)');
-      halo.addColorStop(1, 'rgba(' + socketCols[pIdx] + ',0)');
-      fctx.fillStyle = halo;
-      fctx.beginPath();
-      fctx.arc(portX, sy, pulseR, 0, 6.283);
-      fctx.fill();
+    /* 4. Twin Collector Port Halos on Both Left & Right Edges of 3D Stage */
+    var portXPair = [leftPortX, rightPortX];
+    for (var sideP = 0; sideP < 2; sideP++) {
+      var px = portXPair[sideP];
+      for (var pIdx = 0; pIdx < 3; pIdx++) {
+        var sy = portsY[pIdx];
+        var pulseR = 30 + Math.sin(fTime * 2.3 + pIdx * 1.8 + sideP * 1.2) * 5 + scrub * 10;
+        var halo = fctx.createRadialGradient(px, sy, 1.5, px, sy, pulseR);
+        halo.addColorStop(0, 'rgba(243,245,250,0.9)');
+        halo.addColorStop(0.24, 'rgba(130,155,203,0.52)');
+        halo.addColorStop(0.60, 'rgba(130,155,203,0.13)');
+        halo.addColorStop(1, 'rgba(130,155,203,0)');
+        fctx.fillStyle = halo;
+        fctx.beginPath();
+        fctx.arc(px, sy, pulseR, 0, 6.283);
+        fctx.fill();
+      }
     }
 
     fctx.restore();
     if (reduce) fActive = false;
   }
-  requestAnimationFrame(renderRibbons);
+  requestAnimationFrame(renderSilkWings);
 })();
 
 /* ==========================================================================
-   5. INTERACTIVE 2.5× PIXEL-LOUPE INSPECTOR (#loupe)
+   5. HỆ SINH THÁI GIAO DIỆN (#gallery)
+      3D Curved Perspective + Kinetic Velocity + Inner Parallax + Bento Morph
    ========================================================================== */
-(function initPixelLoupe() {
-  var canvas = document.getElementById('loupeCanvas'),
-      img = document.getElementById('loupeImg'),
-      glass = document.getElementById('loupeGlass'),
-      coordsEl = document.getElementById('loupeCoords'),
-      labelEl = document.getElementById('loupeLabel'),
-      fullBtn = document.getElementById('loupeFullBtn'),
-      railBtns = [].slice.call(document.querySelectorAll('.lp-btn')),
-      hsChips = [].slice.call(document.querySelectorAll('.hs-chip'));
-  if (!canvas || !img || !glass) return;
-
-  var ZOOM = 2.5;
-  var lState = { nx: 0.34, ny: 0.56, tx: 0.34, ty: 0.56, dragging: false, raf: 0, src: img.getAttribute('src'), label: labelEl ? labelEl.textContent : '' };
-  glass.style.backgroundImage = 'url("' + lState.src + '")';
-
-  function renderLoupe() {
-    lState.raf = 0;
-    lState.nx += (lState.tx - lState.nx) * 0.22;
-    lState.ny += (lState.ty - lState.ny) * 0.22;
-    var w = canvas.clientWidth || 800, h = canvas.clientHeight || 450;
-    var gw = glass.offsetWidth || 204;
-    var x = lState.nx * w, y = lState.ny * h;
-    glass.style.setProperty('--lx', x.toFixed(1) + 'px');
-    glass.style.setProperty('--ly', y.toFixed(1) + 'px');
-    glass.style.backgroundSize = (w * ZOOM).toFixed(0) + 'px ' + (h * ZOOM).toFixed(0) + 'px';
-    glass.style.backgroundPosition = (-x * ZOOM + gw * 0.5).toFixed(1) + 'px ' + (-y * ZOOM + gw * 0.5).toFixed(1) + 'px';
-    if (coordsEl) {
-      coordsEl.textContent = '2.5× · X:' + Math.round(lState.nx * 100) + '% Y:' + Math.round(lState.ny * 100) + '%';
-    }
-    if (Math.hypot(lState.tx - lState.nx, lState.ty - lState.ny) > 0.001) {
-      lState.raf = requestAnimationFrame(renderLoupe);
-    }
-  }
-  function moveLoupeToClient(cx, cy) {
-    var r = canvas.getBoundingClientRect();
-    lState.tx = Math.max(0.04, Math.min(0.96, (cx - r.left) / Math.max(1, r.width)));
-    lState.ty = Math.max(0.06, Math.min(0.94, (cy - r.top) / Math.max(1, r.height)));
-    if (!lState.raf) lState.raf = requestAnimationFrame(renderLoupe);
-  }
-
-  canvas.addEventListener('pointerdown', function(e) {
-    lState.dragging = true;
-    hsChips.forEach(function(c) { c.classList.remove('on'); });
-    moveLoupeToClient(e.clientX, e.clientY);
-    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  canvas.addEventListener('pointermove', function(e) {
-    if (fine || lState.dragging) moveLoupeToClient(e.clientX, e.clientY);
-  });
-  canvas.addEventListener('pointerup', function() { lState.dragging = false; });
-  canvas.addEventListener('pointercancel', function() { lState.dragging = false; });
-  addEventListener('resize', function() { if (!lState.raf) lState.raf = requestAnimationFrame(renderLoupe); }, { passive: true });
-
-  railBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      railBtns.forEach(function(b) {
-        var on = b === btn;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      lState.src = btn.getAttribute('data-src');
-      lState.label = btn.getAttribute('data-label') || '';
-      img.src = lState.src;
-      glass.style.backgroundImage = 'url("' + lState.src + '")';
-      if (labelEl) labelEl.textContent = lState.label;
-      lState.tx = parseFloat(btn.getAttribute('data-hx') || '0.5');
-      lState.ty = parseFloat(btn.getAttribute('data-hy') || '0.5');
-      if (!lState.raf) lState.raf = requestAnimationFrame(renderLoupe);
-    });
-  });
-
-  hsChips.forEach(function(chip) {
-    chip.addEventListener('click', function() {
-      hsChips.forEach(function(c) { c.classList.toggle('on', c === chip); });
-      lState.tx = parseFloat(chip.getAttribute('data-hx') || '0.5');
-      lState.ty = parseFloat(chip.getAttribute('data-hy') || '0.5');
-      if (!lState.raf) lState.raf = requestAnimationFrame(renderLoupe);
-    });
-  });
-
-  if (fullBtn) {
-    fullBtn.addEventListener('click', function() { openZoomModal(lState.src, lState.label); });
-  }
-  requestAnimationFrame(renderLoupe);
-})();
-
-/* ==========================================================================
-   6. MOMENTUM INERTIA-DRAG 11-SCREEN VISUAL ATLAS (#gallery)
-   ========================================================================== */
-(function initMomentumAtlas() {
+(function initEcosystemAtlas() {
   var vp = document.getElementById('atlasViewport'),
       track = document.getElementById('atlasTrack'),
       range = document.getElementById('atlasRange'),
       countEl = document.getElementById('atlasCount'),
       prevBtn = document.getElementById('atlasPrev'),
       nextBtn = document.getElementById('atlasNext'),
+      arrowsWrap = document.getElementById('atlasArrows'),
       fltBtns = [].slice.call(document.querySelectorAll('.flt-btn')),
+      viewBtns = [].slice.call(document.querySelectorAll('.view-btn')),
+      dotPills = [].slice.call(document.querySelectorAll('.ad-pill')),
       cards = [].slice.call(document.querySelectorAll('.atlas-card'));
   if (!vp || !track || !cards.length) return;
 
-  var m = { x: 0, vx: 0, max: 0, drag: false, moved: false, sx: 0, startX: 0, lastX: 0, lastT: 0, raf: 0, visibleCount: cards.length };
+  var m = {
+    x: 0, vx: 0, velDeg: 0, max: 0,
+    drag: false, moved: false, sx: 0, startX: 0, lastX: 0, lastT: 0,
+    raf: 0, gridMode: false, activeIdx: 0, visibleCards: cards.slice()
+  };
 
-  function measureMax() {
-    m.max = Math.max(0, track.scrollWidth - vp.clientWidth);
-    m.x = Math.max(0, Math.min(m.max, m.x));
-    applyTrack();
+  function getVisibleCards() {
+    return cards.filter(function(c) { return !c.classList.contains('hidden-cat'); });
   }
-  function applyTrack() {
+
+  function cardTargetScrollX(card) {
+    var vpCenter = vp.clientWidth * 0.5;
+    var cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
+    return Math.max(0, Math.min(m.max, cardCenter - vpCenter));
+  }
+
+  function updateCurved3D() {
+    if (m.gridMode) return;
     track.style.transform = 'translate3d(' + (-m.x).toFixed(1) + 'px, 0, 0)';
+    var vpW = Math.max(1, vp.clientWidth);
+    var vpCenter = m.x + vpW * 0.5;
+    var bestDist = Infinity, bestCard = null;
+    var targetVelDeg = Math.max(-3.6, Math.min(3.6, m.vx * -0.11));
+    m.velDeg += (targetVelDeg - m.velDeg) * 0.22;
+
+    var vis = m.visibleCards;
+    for (var i = 0; i < vis.length; i++) {
+      var c = vis[i];
+      var cCenter = c.offsetLeft + c.offsetWidth * 0.5;
+      var rawOff = (cCenter - vpCenter) / (vpW * 0.62);
+      var clampedOff = Math.max(-1.25, Math.min(1.25, rawOff));
+      var focus = Math.max(0, 1 - Math.min(1, Math.abs(rawOff) * 0.88));
+      c.style.setProperty('--off', clampedOff.toFixed(3));
+      c.style.setProperty('--focus', focus.toFixed(3));
+      c.style.setProperty('--vel-deg', m.velDeg.toFixed(2) + 'deg');
+
+      var dist = Math.abs(cCenter - vpCenter);
+      if (dist < bestDist) { bestDist = dist; bestCard = c; }
+    }
+
+    var visIdx = bestCard ? vis.indexOf(bestCard) : 0;
+    var globalIdx = bestCard ? cards.indexOf(bestCard) : 0;
+    m.activeIdx = Math.max(0, visIdx);
+
+    cards.forEach(function(c) { c.classList.toggle('is-center', c === bestCard); });
+    dotPills.forEach(function(d, idx) { d.classList.toggle('on', idx === globalIdx); });
+
     if (range) range.value = m.max > 0 ? String(Math.round((m.x / m.max) * 1000)) : '0';
     if (countEl) {
-      var pct = m.max > 0 ? Math.round((m.x / m.max) * 100) : 100;
-      countEl.textContent = pct + '% · ' + m.visibleCount + ' UI';
+      var curNum = String(m.activeIdx + 1).padStart(2, '0');
+      var totNum = String(vis.length).padStart(2, '0');
+      countEl.textContent = curNum + ' / ' + totNum;
     }
   }
+
+  function measureMax() {
+    m.visibleCards = getVisibleCards();
+    if (m.gridMode) {
+      cards.forEach(function(c) {
+        c.style.removeProperty('--off');
+        c.style.removeProperty('--focus');
+        c.style.removeProperty('--vel-deg');
+      });
+      return;
+    }
+    m.max = Math.max(0, track.scrollWidth - vp.clientWidth);
+    m.x = Math.max(0, Math.min(m.max, m.x));
+    updateCurved3D();
+  }
+
+  function animateGlideTo(targetX) {
+    if (m.raf) cancelAnimationFrame(m.raf);
+    m.vx = 0;
+    function step() {
+      if (m.drag || m.gridMode) { m.raf = 0; return; }
+      var diff = targetX - m.x;
+      m.vx = diff * 0.14;
+      m.x += m.vx;
+      updateCurved3D();
+      if (Math.abs(diff) > 0.6) {
+        m.raf = requestAnimationFrame(step);
+      } else {
+        m.x = targetX; m.vx = 0; m.velDeg = 0;
+        updateCurved3D();
+        m.raf = 0;
+      }
+    }
+    m.raf = requestAnimationFrame(step);
+  }
+
   function coast() {
     m.raf = 0;
-    if (m.drag) return;
+    if (m.drag || m.gridMode) return;
     m.x += m.vx;
-    m.vx *= 0.92;
+    m.vx *= 0.925;
     if (m.x < 0) { m.x = 0; m.vx = 0; }
     else if (m.x > m.max) { m.x = m.max; m.vx = 0; }
-    applyTrack();
-    if (Math.abs(m.vx) > 0.35) m.raf = requestAnimationFrame(coast);
+    updateCurved3D();
+    if (Math.abs(m.vx) > 0.25 || Math.abs(m.velDeg) > 0.08) {
+      m.raf = requestAnimationFrame(coast);
+    } else {
+      m.vx = 0; m.velDeg = 0;
+      updateCurved3D();
+    }
   }
 
   vp.addEventListener('pointerdown', function(e) {
-    if (e.button && e.button !== 0) return;
-    if (e.target.closest('.ac-zoom')) return;
+    if (m.gridMode || (e.button && e.button !== 0)) return;
+    if (e.target.closest('[data-zoom-src]')) return;
+    if (m.raf) { cancelAnimationFrame(m.raf); m.raf = 0; }
     m.drag = true; m.moved = false; m.vx = 0;
     m.sx = e.clientX; m.lastX = e.clientX; m.startX = m.x; m.lastT = performance.now();
     vp.classList.add('dragging');
     try { vp.setPointerCapture(e.pointerId); } catch (_) {}
   });
+
   vp.addEventListener('pointermove', function(e) {
-    if (!m.drag) return;
+    if (!m.drag || m.gridMode) return;
     var dx = e.clientX - m.sx;
-    if (!m.moved && Math.abs(dx) > 5) m.moved = true;
+    if (!m.moved && Math.abs(dx) > 6) m.moved = true;
     var now = performance.now(), dt = Math.max(8, now - m.lastT);
     var stepDx = m.lastX - e.clientX;
-    m.vx = (stepDx / dt) * 15;
+    m.vx = (stepDx / dt) * 15.5;
     m.lastX = e.clientX; m.lastT = now;
     m.x = Math.max(0, Math.min(m.max, m.startX - dx));
-    applyTrack();
+    updateCurved3D();
   });
-  function stopAtlasDrag() {
+
+  function stopAtlasDrag(e) {
     if (!m.drag) return;
     m.drag = false;
     vp.classList.remove('dragging');
-    if (Math.abs(m.vx) > 0.5 && !reduce) m.raf = requestAnimationFrame(coast);
+    if (!m.moved && e && e.type === 'pointerup') {
+      var clickedCard = document.elementFromPoint(e.clientX, e.clientY);
+      clickedCard = clickedCard ? clickedCard.closest('.atlas-card') : null;
+      if (clickedCard && !clickedCard.classList.contains('hidden-cat')) {
+        if (clickedCard.classList.contains('is-center')) {
+          var zBtn = clickedCard.querySelector('[data-zoom-src]');
+          if (zBtn) openZoomModal(zBtn.getAttribute('data-zoom-src'), zBtn.getAttribute('data-zoom-caption'));
+        } else {
+          animateGlideTo(cardTargetScrollX(clickedCard));
+        }
+        return;
+      }
+    }
+    if (!reduce) m.raf = requestAnimationFrame(coast);
   }
   vp.addEventListener('pointerup', stopAtlasDrag);
   vp.addEventListener('pointercancel', stopAtlasDrag);
 
-  /* Support trackpad horizontal two-finger scroll cleanly */
+  /* Click card in Grid Mode opens zoom cleanly */
+  cards.forEach(function(card) {
+    card.addEventListener('click', function(e) {
+      if (!m.gridMode || e.target.closest('[data-zoom-src]')) return;
+      var zBtn = card.querySelector('[data-zoom-src]');
+      if (zBtn) openZoomModal(zBtn.getAttribute('data-zoom-src'), zBtn.getAttribute('data-zoom-caption'));
+    });
+  });
+
+  /* Horizontal trackpad / shift-wheel glide */
   vp.addEventListener('wheel', function(e) {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && m.max > 0) {
+    if (m.gridMode || m.max <= 0) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
       e.preventDefault();
+      m.vx = e.deltaX * 0.25;
       m.x = Math.max(0, Math.min(m.max, m.x + e.deltaX));
-      applyTrack();
+      updateCurved3D();
+      if (!m.raf) m.raf = requestAnimationFrame(coast);
     }
   }, { passive: false });
 
   if (range) {
     range.addEventListener('input', function() {
+      if (m.gridMode) return;
       m.vx = 0;
       m.x = (parseFloat(range.value) / 1000) * m.max;
-      applyTrack();
+      updateCurved3D();
     });
   }
-  function stepBy(dir) {
-    m.vx = 0;
-    var stepW = Math.min(vp.clientWidth * 0.78, 680);
-    var target = Math.max(0, Math.min(m.max, m.x + dir * stepW));
-    m.vx = (target - m.x) * 0.14;
-    if (!m.raf) m.raf = requestAnimationFrame(coast);
+
+  function stepByCard(dir) {
+    var vis = m.visibleCards;
+    if (!vis.length || m.gridMode) return;
+    var nextIdx = Math.max(0, Math.min(vis.length - 1, m.activeIdx + dir));
+    animateGlideTo(cardTargetScrollX(vis[nextIdx]));
   }
-  if (prevBtn) prevBtn.addEventListener('click', function() { stepBy(-1); });
-  if (nextBtn) nextBtn.addEventListener('click', function() { stepBy(1); });
+  if (prevBtn) prevBtn.addEventListener('click', function() { stepByCard(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function() { stepByCard(1); });
+
+  dotPills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      var idx = parseInt(pill.getAttribute('data-go') || '0', 10);
+      var targetCard = cards[idx];
+      if (targetCard && !targetCard.classList.contains('hidden-cat')) {
+        animateGlideTo(cardTargetScrollX(targetCard));
+      }
+    });
+  });
 
   fltBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       var cat = btn.getAttribute('data-cat');
       fltBtns.forEach(function(b) { b.classList.toggle('on', b === btn); });
-      var vis = 0;
-      cards.forEach(function(c) {
+      var visOrder = 0;
+      cards.forEach(function(c, idx) {
         var match = (cat === 'all') || (c.getAttribute('data-cat') === cat);
         c.classList.toggle('hidden-cat', !match);
-        if (match) vis++;
+        if (match) { c.style.setProperty('--i', String(visOrder++)); }
+        if (dotPills[idx]) dotPills[idx].classList.toggle('hidden-cat', !match);
       });
-      m.visibleCount = vis;
-      m.x = 0; m.vx = 0;
+      m.x = 0; m.vx = 0; m.velDeg = 0;
+      measureMax();
+      if (!m.gridMode && m.visibleCards[0]) {
+        m.x = cardTargetScrollX(m.visibleCards[0]);
+        updateCurved3D();
+      }
+    });
+  });
+
+  viewBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var mode = btn.getAttribute('data-view');
+      viewBtns.forEach(function(b) { b.classList.toggle('on', b === btn); });
+      m.gridMode = (mode === 'grid');
+      vp.classList.toggle('grid-mode', m.gridMode);
+      if (arrowsWrap) arrowsWrap.style.display = m.gridMode ? 'none' : 'inline-flex';
       measureMax();
     });
   });
 
   addEventListener('resize', measureMax, { passive: true });
-  setTimeout(measureMax, 80);
+  setTimeout(function() {
+    measureMax();
+    if (m.visibleCards[0]) {
+      m.x = cardTargetScrollX(m.visibleCards[0]);
+      updateCurved3D();
+    }
+  }, 60);
 })();
 
 /* ==========================================================================
-   7. DEMO MODE SWITCHER + 3-PAIR DRAGGABLE SPLIT CURTAIN (#splitWiper)
+   6. DEMO MODE SWITCHER + 3-PAIR DRAGGABLE SPLIT CURTAIN (#splitWiper)
    ========================================================================== */
 (function initDemoAndSplitPairs() {
   var modeBtns = [].slice.call(document.querySelectorAll('.demo-mode-btn')),
@@ -2056,26 +2179,26 @@ updateScrollTargets();
     {
       left: 'assets/projects/vlux_w9_gold_signals.png',
       right: 'assets/projects/vlux_w9_footprint.png',
-      viL: 'TRÁI · Nến Chuẩn & Dải VWAP (±1σ/±2σ)',
-      viR: 'PHẢI · Cụm Footprint Bid×Ask & Stoikov DOM',
-      enL: 'LEFT · Standard Candles & VWAP Bands',
-      enR: 'RIGHT · Footprint Bid×Ask & Stoikov DOM'
+      viL: 'Trái · Nến Chuẩn & Dải VWAP (±1σ/±2σ)',
+      viR: 'Phải · Cụm Footprint Bid×Ask & Stoikov DOM',
+      enL: 'Left · Standard Candles & VWAP Bands',
+      enR: 'Right · Footprint Bid×Ask & Stoikov DOM'
     },
     {
       left: 'assets/projects/vlux_w9_ffd_bns_tpo.png',
       right: 'assets/projects/vlux_w9_3d_manifold.png',
-      viL: 'TRÁI · Kinh Tế Lượng FFD-Z, BNS-JV & TPO',
-      viR: 'PHẢI · Bề Mặt Thanh Khoản 3D Chia Đôi',
-      enL: 'LEFT · FFD-Z, BNS Jump Vol & TPO Profile',
-      enR: 'RIGHT · Split-Dock 3D Liquidity Manifold'
+      viL: 'Trái · Kinh Tế Lượng FFD-Z, BNS-JV & TPO',
+      viR: 'Phải · Đa Tạp Thanh Khoản 3D Chia Đôi',
+      enL: 'Left · FFD-Z, BNS Jump Vol & TPO Profile',
+      enR: 'Right · Split-Dock 3D Liquidity Manifold'
     },
     {
       left: 'assets/projects/vlux_w9_vol_surface_svi.png',
       right: 'assets/projects/vlux_w9_honest_backtest.png',
-      viL: 'TRÁI · Bề Mặt Biến Động 3D SVI (2.562 HĐ)',
-      viR: 'PHẢI · Kiểm Định Nhân Quả G9 (Open[t+1] · TCA)',
-      enL: 'LEFT · 3D SVI Volatility Surface (2,562 Contracts)',
-      enR: 'RIGHT · Gate G9 Causal Backtester (Open[t+1] · TCA)'
+      viL: 'Trái · Bề Mặt Biến Động 3D SVI (2.562 HĐ)',
+      viR: 'Phải · Kiểm Định Nhân Quả G9 (Open[t+1] · TCA)',
+      enL: 'Left · 3D SVI Volatility Surface (2,562 Contracts)',
+      enR: 'Right · Gate G9 Causal Backtester (Open[t+1] · TCA)'
     }
   ];
   var activePair = 0;
@@ -2135,14 +2258,14 @@ updateScrollTargets();
 })();
 
 /* Header Nav Section Spy */
-var spyIds = ['top', 'loupe', 'gallery', 'demo', 'research'];
-if (navPills.length) {
+var spyIds = ['top', 'gallery', 'demo', 'research'];
+if (navLinks.length) {
   var spyObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(en) {
       if (en.isIntersecting) {
         var id = en.target.id;
-        navPills.forEach(function(pill) {
-          pill.classList.toggle('on', pill.getAttribute('href') === '#' + id);
+        navLinks.forEach(function(link) {
+          link.classList.toggle('on', link.getAttribute('href') === '#' + id);
         });
       }
     });
@@ -2170,7 +2293,7 @@ rptTabs.forEach(function(tab) {
 
 /* Pointer Ripple */
 addEventListener('pointerdown', function(e) {
-  if (e.target.closest('.deck-card, .ls-canvas, .atlas-viewport, .split-wiper, .zm-stage')) return;
+  if (e.target.closest('.deck-card, .atlas-viewport, .split-wiper, .zm-stage')) return;
   var r = document.createElement('div'); r.className = 'rip';
   r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
   document.body.appendChild(r);
@@ -2285,7 +2408,7 @@ sMus.addEventListener('click', function(e) {
   e.stopPropagation(); var cur = sMus.getAttribute('aria-pressed') === 'true';
   sMus.setAttribute('aria-pressed', cur ? 'false' : 'true');
   if (!au) return;
-  if (cur) { au.aud.pause(); au.playing = false; } else if (sndOn) { au.aud.play().then(function() { au.playing = true; }).catch(function() {}); }
+  if (cur) { au.aud.pause(); au.playing = false; } else if (sndOn) { a.aud.play().then(function() { a.playing = true; }).catch(function() {}); }
 });
 sVol.addEventListener('input', function() { if (au && au.mGain) au.mGain.gain.value = parseFloat(sVol.value); });
 </script>
