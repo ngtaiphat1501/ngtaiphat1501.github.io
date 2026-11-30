@@ -7,15 +7,18 @@
 <meta name="description" content="VluxChart Terminal — High-performance order flow, 3D quantitative manifolds & causal microstructure desktop terminal by Nguyễn Phát Tài (VLUX).">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --obs:#08090D;--graph:#11141C;--char:#171A22;
+  --obs:#07080C;--graph:#10141E;--char:#171A22;
   --silver:#C9D0DD;--ice:#F3F5FA;--blue:#829BCB;--mute:#a6aebd;
+  --emerald:#34D399;--amber:#FBB94B;
   --line:rgba(201,208,221,.18);
   --card:rgba(23,26,34,.75);--card-border:rgba(201,208,221,.14);
-  --ease-expo:cubic-bezier(.2,.7,.2,1);
+  --ease-expo:cubic-bezier(.16,1,.3,1);
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   box-sizing:border-box;color-scheme:dark
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -104,27 +107,33 @@ main{min-height:100svh;padding:0 0 5rem}
 .sec-sub{font-size:.94rem;color:var(--mute);margin:0;max-width:58ch;line-height:1.65}
 
 .btn{
-  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.5rem;
-  border:1px solid var(--silver);border-radius:99px;color:var(--ice);font-size:.85rem;font-weight:400;
-  background:rgba(20,24,34,.55);transition:background .3s,color .3s,border-color .3s,transform .3s;cursor:pointer
+  display:inline-flex;align-items:center;gap:.5rem;padding:.76rem 1.42rem;
+  border:1px solid rgba(201,208,221,.38);border-radius:99px;color:var(--ice);font-size:.84rem;font-weight:500;
+  background:rgba(18,22,31,.68);transition:background .3s var(--ease-expo),color .3s,border-color .3s,transform .3s var(--ease-expo),box-shadow .3s;cursor:pointer
 }
-.btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-2px)}
+.btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(243,245,250,.32)}
+.btn-primary{
+  background:linear-gradient(180deg,rgba(130,155,203,.34),rgba(130,155,203,.14));
+  border-color:rgba(130,155,203,.68);
+  box-shadow:0 0 0 1px rgba(130,155,203,.24),0 10px 32px -8px rgba(130,155,203,.36)
+}
+.btn-primary:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
 .link{border-bottom:1px solid var(--line);padding-bottom:2px;font-size:.88rem;color:var(--silver);transition:color .3s,border-color .3s}
 .link:hover{color:var(--ice);border-color:var(--silver)}
 
 /* ==========================================================================
-   SCENE 1: PINNED 3D STAGE WITH SYMMETRIC LEFT & RIGHT SILK WAVE STREAMS
+   SCENE 1: 2-COLUMN SPLIT HERO + WEBGL OPTIC-FIBRE SILK WAVES (LEFT & RIGHT)
    ========================================================================== */
 .hero-pin-track{position:relative;width:100%}
 @media(min-width:1024px){
-  html:not(.reduced-motion) .hero-pin-track{height:188svh}
+  html:not(.reduced-motion) .hero-pin-track{height:195svh}
   html:not(.reduced-motion) .hero-sticky{
     position:sticky;top:0;height:100svh;overflow:clip;
     display:flex;flex-direction:column;justify-content:center
   }
 }
 @media(max-width:1023px){
-  .hero-sticky{padding:clamp(5.6rem,10vw,7rem) 0 2.5rem;position:relative;overflow:clip}
+  .hero-sticky{padding:clamp(5.6rem,10vw,7.2rem) 0 2.5rem;position:relative;overflow:clip}
 }
 
 #fiberCv{
@@ -133,117 +142,125 @@ main{min-height:100svh;padding:0 0 5rem}
 .hero-vignette{
   position:absolute;inset:0;pointer-events:none;z-index:1;
   background:
-    radial-gradient(38% 34% at 50% 24%,rgba(8,9,13,.62),transparent 76%),
-    linear-gradient(180deg,rgba(8,9,13,.45) 0%,transparent 16%,transparent 86%,rgba(8,9,13,.9) 100%)
+    radial-gradient(42% 48% at 22% 50%,rgba(7,8,12,.34),transparent 74%),
+    linear-gradient(180deg,rgba(7,8,12,.38) 0%,transparent 16%,transparent 86%,rgba(7,8,12,.88) 100%)
 }
 
-.hero-stage-inner{
-  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
-  gap:1.25rem;padding-top:2.6rem;padding-bottom:1rem
+.hero-grid{
+  position:relative;z-index:2;display:grid;
+  grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);
+  gap:clamp(1.8rem,3.6vw,3.2rem);align-items:center;
+  padding-top:2.8rem;padding-bottom:1.8rem
 }
-@media(max-width:1023px){.hero-stage-inner{padding-top:.8rem}}
+@media(max-width:1023px){
+  .hero-grid{grid-template-columns:1fr;padding-top:1rem;padding-bottom:1.4rem}
+}
 
-.hero-copy{
-  text-align:center;max-width:740px;margin-inline:auto;
-  display:flex;flex-direction:column;align-items:center;
-  will-change:transform,opacity
-}
+.hero-copy{will-change:transform,opacity}
 .stage{perspective:1100px}
 h1{
-  margin:0 0 .7rem -.03em;font-weight:600;color:var(--ice);letter-spacing:-.04em;line-height:.95;
-  font-size:clamp(2.5rem,5.5vw,4.45rem);
-  background:linear-gradient(105deg,#8f9ab0 0%,#F3F5FA var(--gx,45%),#8f9ab0 100%);
+  margin:0 0 .5rem -.03em;font-weight:600;color:var(--ice);letter-spacing:-.04em;line-height:.95;
+  font-size:clamp(2.5rem,5.2vw,4.4rem);
+  background:linear-gradient(105deg,#9aa5bc 0%,#F3F5FA var(--gx,45%),#9aa5bc 100%);
   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:center center;transition:transform .3s ease-out;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:left center;transition:transform .3s ease-out;
   will-change:transform,translate
 }
-.lead{
-  font-size:clamp(.96rem,1.35vw,1.12rem);line-height:1.62;color:var(--silver);
-  max-width:56ch;margin:0 0 1.15rem
+.hero-subline{
+  display:block;font-size:clamp(1.32rem,2.5vw,2.08rem);font-weight:600;letter-spacing:-.03em;line-height:1.15;
+  margin:0 0 1.05rem;
+  background:linear-gradient(180deg,#FFE7BD 5%,var(--amber) 55%,#DF8A2B 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent
 }
-.actions{display:flex;gap:1.25rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.lead{
+  font-size:clamp(.95rem,1.25vw,1.06rem);line-height:1.64;color:var(--silver);
+  max-width:46ch;margin:0 0 1.55rem
+}
+.actions{display:flex;gap:.88rem;align-items:center;flex-wrap:wrap}
 
-/* Centered 3D Draggable Screen Deck (Flanked on Left & Right by Silk Waves) */
+/* Right-Column 3D Diagonal Cascading Screen Deck */
 .deck-stage{
-  position:relative;width:min(748px,100%);margin-inline:auto;
+  position:relative;width:100%;max-width:690px;margin-inline:auto;
   will-change:transform,opacity;user-select:none
 }
 .deck-toolbar{
   display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;
-  margin-bottom:.55rem;position:relative;z-index:6
+  margin-bottom:.75rem;position:relative;z-index:6
 }
 .deck-tabs{
   display:inline-flex;align-items:center;gap:.2rem;padding:.22rem;border-radius:99px;
-  background:rgba(17,20,28,.82);border:1px solid var(--line);
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);max-width:100%;flex-wrap:wrap
+  background:rgba(13,16,23,.84);border:1px solid rgba(201,208,221,.16);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-width:100%;flex-wrap:wrap
 }
 .deck-tab{
-  all:unset;cursor:pointer;padding:.26rem .64rem;border-radius:99px;white-space:nowrap;
-  font-size:.74rem;font-weight:500;color:var(--mute);transition:all .25s var(--ease-expo)
+  all:unset;cursor:pointer;padding:.28rem .66rem;border-radius:99px;white-space:nowrap;
+  font:600 .7rem/1 var(--mono);color:var(--mute);transition:all .25s var(--ease-expo)
 }
 .deck-tab:hover{color:var(--ice)}
-.deck-tab[aria-selected="true"]{color:var(--obs);background:var(--silver);font-weight:600}
+.deck-tab[aria-selected="true"]{color:var(--obs);background:var(--ice);box-shadow:0 2px 12px rgba(243,245,250,.26)}
 @media(max-width:560px){
   .deck-tabs{border-radius:14px}
-  .deck-tab{padding:.24rem .48rem;font-size:.68rem}
+  .deck-tab{padding:.24rem .48rem;font-size:.62rem}
 }
-.deck-actions-bar{display:inline-flex;align-items:center;gap:.4rem}
+.deck-actions-bar{display:inline-flex;align-items:center;gap:.42rem}
 .deck-hint{
-  font-size:.73rem;color:var(--blue);padding:.24rem .6rem;border-radius:99px;
-  background:rgba(130,155,203,.1);border:1px solid rgba(130,155,203,.28)
+  font:500 .7rem/1 var(--mono);color:var(--amber);letter-spacing:.01em;
+  padding:.26rem .64rem;border-radius:99px;background:rgba(251,185,75,.1);
+  border:1px solid rgba(251,185,75,.3)
 }
 .deck-zoom-btn{
-  all:unset;cursor:pointer;padding:.25rem .64rem;border-radius:99px;
-  font-size:.74rem;font-weight:500;color:var(--silver);background:rgba(20,24,34,.78);
+  all:unset;cursor:pointer;padding:.26rem .68rem;border-radius:99px;
+  font:500 .73rem/1 var(--sans);color:var(--silver);background:rgba(18,22,31,.82);
   border:1px solid var(--line);transition:all .22s ease
 }
 .deck-zoom-btn:hover{color:var(--obs);background:var(--ice);border-color:var(--ice)}
 
-.deck-viewport{position:relative;width:100%;aspect-ratio:16/9.6;perspective:1450px}
-@media(max-width:640px){.deck-viewport{aspect-ratio:16/10.5}}
+.deck-viewport{position:relative;width:100%;aspect-ratio:1.26/1;perspective:1450px}
+@media(max-width:640px){.deck-viewport{aspect-ratio:1.14/1}}
 .deck-3d{
   position:absolute;inset:0;transform-style:preserve-3d;
-  transform:rotateY(var(--deck-ry,-7.5deg)) rotateX(var(--deck-rx,5.5deg));
+  transform:rotateY(var(--deck-ry,-13.5deg)) rotateX(var(--deck-rx,4.5deg));
   transition:transform .1s linear
 }
 .deck-card{
-  position:absolute;width:82%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;
+  position:absolute;width:77%;aspect-ratio:16/10;border-radius:15px;overflow:hidden;
   background:#090B10;border:1px solid rgba(201,208,221,.24);
-  box-shadow:0 26px 64px -16px rgba(0,0,0,.92),0 0 32px rgba(130,155,203,.12);
+  box-shadow:0 28px 68px -16px rgba(0,0,0,.94),0 0 0 1px rgba(255,255,255,.04) inset;
   cursor:grab;touch-action:pan-y;
   transition:left .55s var(--ease-expo),top .55s var(--ease-expo),transform .55s var(--ease-expo),opacity .45s var(--ease-expo),border-color .3s,box-shadow .3s;
   will-change:transform,left,top,opacity
 }
 .deck-card[data-pos="0"]{
-  left:9%;top:14%;z-index:4;opacity:1;
-  transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),56px) rotateZ(var(--drag-rot,0deg));
-  border-color:rgba(243,245,250,.42);
-  box-shadow:0 32px 72px -14px rgba(0,0,0,.95),0 0 42px rgba(130,155,203,.22);
+  left:0%;top:27%;z-index:4;opacity:1;
+  transform:translate3d(var(--drag-x,0px),var(--drag-y,0px),68px) rotateZ(var(--drag-rot,0deg));
+  border-color:rgba(243,245,250,.48);
+  box-shadow:0 32px 74px -14px rgba(0,0,0,.96),0 0 42px rgba(130,155,203,.24);
   touch-action:none
 }
-.deck-card[data-pos="1"]{left:13%;top:9%;z-index:3;opacity:.82;transform:translate3d(0,0,8px) scale(.955);cursor:pointer}
-.deck-card[data-pos="2"]{left:5%;top:9%;z-index:2;opacity:.68;transform:translate3d(0,0,-32px) scale(.925);cursor:pointer}
-.deck-card[data-pos="3"]{left:9%;top:3%;z-index:1;opacity:.48;transform:translate3d(0,0,-72px) scale(.89);cursor:pointer}
-.deck-card[data-pos="1"]:hover,.deck-card[data-pos="2"]:hover,.deck-card[data-pos="3"]:hover{opacity:.96;border-color:rgba(243,245,250,.42)}
+.deck-card[data-pos="1"]{left:9.5%;top:18%;z-index:3;opacity:.88;transform:translate3d(0,0,16px) scale(.965);cursor:pointer}
+.deck-card[data-pos="2"]{left:18.5%;top:9%;z-index:2;opacity:.72;transform:translate3d(0,0,-36px) scale(.93);cursor:pointer}
+.deck-card[data-pos="3"]{left:26.5%;top:0%;z-index:1;opacity:.52;transform:translate3d(0,0,-88px) scale(.895);cursor:pointer}
+.deck-card[data-pos="1"]:hover,.deck-card[data-pos="2"]:hover,.deck-card[data-pos="3"]:hover{opacity:.98;border-color:rgba(243,245,250,.45)}
 .deck-card.dragging{
-  transition:none!important;cursor:grabbing!important;border-color:var(--ice);
-  box-shadow:0 38px 84px -12px rgba(0,0,0,.96),0 0 46px rgba(130,155,203,.32)
+  transition:none!important;cursor:grabbing!important;border-color:var(--amber);
+  box-shadow:0 38px 84px -12px rgba(0,0,0,.96),0 0 44px rgba(251,185,75,.28)
 }
 .dc-bar{
   display:flex;align-items:center;justify-content:space-between;gap:.5rem;
-  padding:.42rem .78rem;background:rgba(11,14,20,.95);border-bottom:1px solid rgba(201,208,221,.12);
-  font-size:.74rem;font-weight:500;color:var(--silver)
+  padding:.4rem .74rem;background:rgba(10,13,19,.95);border-bottom:1px solid rgba(201,208,221,.12);
+  font:500 .67rem/1 var(--mono);color:var(--silver)
 }
-.dc-live{display:inline-flex;align-items:center;gap:.42rem;color:var(--ice)}
-.dc-dot{width:6px;height:6px;border-radius:50%;background:#4ADE80;box-shadow:0 0 8px #4ADE80}
-.dc-tag{color:var(--mute);font-size:.72rem;font-weight:400}
-.deck-card img{width:100%;height:calc(100% - 28px);object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.dc-live{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:var(--ice)}
+.dc-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald)}
+.dc-tag{color:var(--mute);font-size:.64rem}
+.deck-card img{width:100%;height:calc(100% - 26px);object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .dc-foot{
-  position:absolute;inset:auto 0 0 0;padding:.45rem .8rem;
-  background:linear-gradient(180deg,transparent,rgba(8,9,13,.94) 70%);
-  display:flex;justify-content:space-between;align-items:center;font-size:.73rem;color:var(--silver)
+  position:absolute;inset:auto 0 0 0;padding:.42rem .74rem;
+  background:linear-gradient(180deg,transparent,rgba(7,8,12,.94) 68%);
+  display:flex;justify-content:space-between;align-items:center;font:500 .66rem/1 var(--mono);color:var(--silver)
 }
-.dc-pill{color:var(--ice);font-weight:500}
+.dc-pill-ok{color:var(--emerald);font-weight:600}
+.dc-pill-gold{color:var(--amber);font-weight:600}
 
 /* Compact Spec Strip below Hero (Original VLUX Spec Grid DNA) */
 .spec-strip{
@@ -709,54 +726,51 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
       <canvas id="fiberCv" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
-      <div class="wrap hero-stage-inner">
+      <div class="wrap hero-grid">
         <div class="hero-copy" id="heroCopy">
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Nghiên cứu Kỹ thuật Cá nhân · Wave-9 · Cổng G0–G9 · 88/88 Bất biến</span>
-            <span class="t-en">Personal Engineering Research · Wave-9 · Gates G0–G9 · 88/88 Invariants</span>
+            <span class="t-vi">Wave-9 Terminal · 10 Gates G0–G9 · 158 Tests &amp; 88/88 Bất biến</span>
+            <span class="t-en">Wave-9 Terminal · 10 Gates G0–G9 · 158 Tests &amp; 88/88 Invariants</span>
           </div>
           <div class="stage">
             <h1 class="rise" id="h1">VluxChart Terminal.</h1>
+            <span class="hero-subline">
+              <span class="t-vi">Dòng lệnh, đa tạp 3D &amp; kiểm định nhân quả.</span>
+              <span class="t-en">Order flow, 3D manifolds &amp; causal audit.</span>
+            </span>
           </div>
           <p class="lead">
-            <span class="t-vi">Terminal dòng lệnh vi cấu trúc, đa tạp định lượng 3D &amp; kiểm định nhân quả xây dựng trên Rust, Tauri 2 và React 19 — hội tụ CME Globex L3, Bybit/Binance WSS và MT5 C-API.</span>
-            <span class="t-en">Market microstructure order flow, 3D quantitative manifolds &amp; causal backtesting terminal built on Rust, Tauri 2, and React 19 — uniting CME Globex L3, Bybit/Binance WSS, and MT5 C-API.</span>
+            <span class="t-vi">Terminal vi cấu trúc thị trường xây dựng trên Rust, Tauri 2 và React 19: hội tụ CME Globex L3 MBO, Bybit/Binance WSS, cầu nối MT5 C-API, 31 chỉ báo kinh tế lượng (FFD-Z, BNS-JV), 5 đa tạp 3D và kiểm định nhân quả không ảo tưởng.</span>
+            <span class="t-en">Market microstructure desktop terminal built on Rust, Tauri 2, and React 19: CME Globex L3 MBO, Bybit/Binance WSS, MT5 C-API bridge, 31 order-flow &amp; econometric indicators (FFD-Z, BNS-JV), 5 interactive 3D quant manifolds, and zero-illusion causal backtesting.</span>
           </p>
           <div class="actions">
-            <a class="btn" data-mag href="#gallery">
-              <span class="t-vi">Khám phá 11 giao diện thực tế</span>
-              <span class="t-en">Explore 11 live workspaces</span>
+            <a class="btn btn-primary" data-mag href="#gallery">
+              <span class="t-vi">Khám phá 11 Giao diện Wave-9</span>
+              <span class="t-en">Explore Wave-9 Architecture</span>
               <i>↓</i>
             </a>
-            <a class="link" href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
-              <span class="t-vi">Xem mã nguồn trên GitHub ↗</span>
-              <span class="t-en">View source on GitHub ↗</span>
+            <a class="btn" data-mag href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
+              <span class="t-vi">Mã nguồn GitHub</span>
+              <span class="t-en">View on GitHub</span>
+              <i>↗</i>
             </a>
           </div>
         </div>
 
-        <!-- Centered 3D Cascading & Draggable 4-Screen Deck -->
+        <!-- Right-Column 3D Diagonal Cascading & Draggable 4-Screen Stack -->
         <div class="deck-stage" id="heroDeckWrap">
           <div class="deck-toolbar">
             <div class="deck-tabs" role="tablist" aria-label="Workspace channels">
-              <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">
-                <span class="t-vi">01 · Cụm Footprint</span><span class="t-en">01 · Footprint</span>
-              </button>
-              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">
-                <span class="t-vi">02 · Đa tạp 3D</span><span class="t-en">02 · 3D Manifold</span>
-              </button>
-              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">
-                <span class="t-vi">03 · Bề mặt SVI 3D</span><span class="t-en">03 · 3D SVI Vol</span>
-              </button>
-              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">
-                <span class="t-vi">04 · Đa khung 2×2</span><span class="t-en">04 · 2×2 Grid</span>
-              </button>
+              <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">W1 · FOOTPRINT</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">W2 · 3D SURFACE</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">W3 · SVI VOL 3D</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">W4 · 2×2 GRID</button>
             </div>
             <div class="deck-actions-bar">
               <span class="deck-hint">
-                <span class="t-vi">⇄ Kéo lật thẻ</span>
-                <span class="t-en">⇄ Drag card</span>
+                <span class="t-vi">⇄ Kéo thẻ để lật</span>
+                <span class="t-en">⇄ Drag card to cycle</span>
               </span>
               <button type="button" class="deck-zoom-btn" id="deckZoomBtn">
                 <span class="t-vi">⤢ Phóng to</span>
@@ -767,51 +781,51 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
           <div class="deck-viewport">
             <div class="deck-3d" id="deck3d">
-              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="Footprint Clusters & Stoikov DOM">
+              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="W1 Footprint Clusters & Stoikov DOM">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> BTCUSDT-PERP · Footprint &amp; Stoikov DOM</span>
-                  <span class="dc-tag">Bybit WSS</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W1 · BTCUSDT-PERP (BYBIT)</span>
+                  <span class="dc-tag">FOOTPRINT · STOIKOV DOM</span>
                 </div>
                 <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint Bid×Ask clusters, Dual Session Volume Profile, VWAP, Tick CVD, and Stoikov Microprice L2 DOM" draggable="false">
                 <div class="dc-foot">
-                  <span>Bid×Ask · Dual VPOC · Tick CVD</span>
-                  <span class="dc-pill">0.0000% G3 Variance</span>
+                  <span>Bid×Ask Clusters · Dual VPOC · Tick CVD</span>
+                  <span class="dc-pill-ok">ZERO FLOAT</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="Split-Dock 3D Liquidity Manifold">
+              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="W2 Split-Dock 3D Liquidity Manifold">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> XAUUSDT · Đa tạp Thanh khoản 3D</span>
-                  <span class="dc-tag">32×36 Surface</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W2 · XAUUSDT 3D MANIFOLD</span>
+                  <span class="dc-tag">32×36 SURFACE · SPLIT DOCK</span>
                 </div>
                 <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-dock 3D Quantitative Liquidity Manifold alongside live XAUUSDT Gold chart" draggable="false">
                 <div class="dc-foot">
                   <span>Liquidity Valley · 9-Filter Consensus</span>
-                  <span class="dc-pill">98.28% Culling</span>
+                  <span class="dc-pill-gold">98.3% CULLING</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="3D SVI Volatility Surface & IV Smile">
+              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="W3 3D SVI Volatility Surface & IV Smile">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> Bề mặt Biến động Quyền chọn 3D SVI</span>
-                  <span class="dc-tag">2,562 Contracts</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W3 · SVI VOL SURFACE 3D</span>
+                  <span class="dc-tag">2,562 OPTIONS LIVE</span>
                 </div>
                 <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Implied Volatility Surface, IV Walls, IV Smile, and Skew across 2,562 contracts" draggable="false">
                 <div class="dc-foot">
                   <span>SVI Smile · Vanna/Charm · IV Walls</span>
-                  <span class="dc-pill">Deribit + OKX</span>
+                  <span class="dc-pill-ok">DERIBIT + OKX</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="3" data-pos="3" tabindex="0" role="button" aria-label="2x2 Synchronized Multi-Chart Grid">
+              <div class="deck-card" data-card="3" data-pos="3" tabindex="0" role="button" aria-label="W4 2x2 Synchronized Multi-Chart Grid">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> Lưới Đa Khung 2×2 Đồng Bộ Nhân Quả</span>
-                  <span class="dc-tag">5m · 15m · 1h · 1m</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W4 · 2×2 MULTI-TIMEFRAME</span>
+                  <span class="dc-tag">5M · 15M · 1H · 1M SYNC</span>
                 </div>
                 <img src="assets/projects/vlux_w9_multichart_2x2.png" alt="Synchronized 2x2 four-pane order flow workspace across 5m, 15m, 1h, and 1m" draggable="false">
                 <div class="dc-foot">
                   <span>O(1) Causal MTF · 3.5 µs Governor</span>
-                  <span class="dc-pill">60 FPS Lock</span>
+                  <span class="dc-pill-gold">60 FPS LOCK</span>
                 </div>
               </div>
             </div>
@@ -1590,7 +1604,7 @@ var heroPinTrack = document.getElementById('top'),
     pg = document.getElementById('prog'),
     navLinks = [].slice.call(document.querySelectorAll('#navLinks a'));
 
-var heroScrub = { target: 0, cur: 0, raf: 0, deckRx: 5.5, deckRy: -7.5, ptrX: 0, ptrY: 0 };
+var heroScrub = { target: 0, cur: 0, raf: 0, deckRx: 4.5, deckRy: -13.5, ptrX: 0, ptrY: 0 };
 
 function updateScrollTargets() {
   var docMax = document.documentElement.scrollHeight - innerHeight;
@@ -1614,18 +1628,19 @@ function tickHeroScrub() {
   var p = heroScrub.cur;
   if (innerWidth >= 1024 && !reduce) {
     if (heroCopy) {
-      var pc = Math.max(0, Math.min(1, p / 0.46));
+      var pc = Math.max(0, Math.min(1, p / 0.52));
       heroCopy.style.opacity = (1 - pc).toFixed(3);
-      heroCopy.style.transform = 'translate3d(0, ' + (-52 * pc).toFixed(1) + 'px, 0)';
+      heroCopy.style.transform = 'translate3d(' + (-82 * pc).toFixed(1) + 'px, 0, 0)';
     }
     if (heroDeckWrap) {
-      var ps = Math.max(0, Math.min(1, p / 0.74));
+      var ps = Math.max(0, Math.min(1, p / 0.76));
       var ease = ps < 0.5 ? 2 * ps * ps : 1 - Math.pow(-2 * ps + 2, 2) / 2;
-      var pf = Math.max(0, Math.min(1, (p - 0.80) / 0.20));
-      var ty = -88 * ease;
-      var sc = 1 + 0.15 * ease + 0.03 * pf;
-      heroDeckWrap.style.transform = 'translate3d(0, ' + ty.toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
-      heroDeckWrap.style.opacity = (1 - pf * 0.85).toFixed(3);
+      var pf = Math.max(0, Math.min(1, (p - 0.78) / 0.22));
+      var tx = -34 * ease;
+      var ty = -8 * ease;
+      var sc = 1 + 0.12 * ease + 0.03 * pf;
+      heroDeckWrap.style.transform = 'translate3d(' + tx.toFixed(2) + '%, ' + ty.toFixed(1) + 'px, 0) scale(' + sc.toFixed(3) + ')';
+      heroDeckWrap.style.opacity = (1 - pf * 0.88).toFixed(3);
     }
   } else {
     if (heroCopy) { heroCopy.style.opacity = ''; heroCopy.style.transform = ''; }
@@ -1633,9 +1648,9 @@ function tickHeroScrub() {
   }
 
   if (deck3d && !reduce) {
-    var flatten = innerWidth >= 1024 ? Math.max(0, Math.min(1, p / 0.68)) : 0;
-    var targetRy = (-7.5 + heroScrub.ptrX * 6.5) * (1 - 0.82 * flatten);
-    var targetRx = (5.5 - heroScrub.ptrY * 4.5) * (1 - 0.78 * flatten);
+    var flatten = innerWidth >= 1024 ? Math.max(0, Math.min(1, p / 0.70)) : 0;
+    var targetRy = (-13.5 + heroScrub.ptrX * 7) * (1 - 0.78 * flatten);
+    var targetRx = (4.5 - heroScrub.ptrY * 5) * (1 - 0.72 * flatten);
     heroScrub.deckRy += (targetRy - heroScrub.deckRy) * 0.09;
     heroScrub.deckRx += (targetRx - heroScrub.deckRx) * 0.09;
     deck3d.style.setProperty('--deck-ry', heroScrub.deckRy.toFixed(2) + 'deg');
@@ -1657,248 +1672,321 @@ if (fine && !reduce) {
 }
 updateScrollTargets();
 
-/* Dual-Wing Left & Right Volumetric Silk Wave Streams (#fiberCv) */
-(function initDualWingSilkStage() {
+/* WebGL GPU Optic-Fibre Silk Wave Engine (#fiberCv — Dual Left & Right 3-Port Convergence) */
+(function initWebGLOpticFibreStage() {
   var fcv = document.getElementById('fiberCv');
   if (!fcv) return;
-  var fctx = fcv.getContext('2d');
-  var fW = 0, fH = 0, fActive = true, fTime = 0, fLast = 0;
-  var ptr = { x: -9999, y: -9999, sx: -9999, sy: -9999, pull: 0, lastMove: 0 };
 
-  /* Pure VLUX Portfolio Palette: Ice, Slate Blue, Platinum Silver, Soft Glacier */
-  var WING_PALETTES = [
-    ['130,155,203', '243,245,250', '166,192,238'],
-    ['201,208,221', '243,245,250', '130,155,203'],
-    ['152,182,232', '224,233,248', '201,208,221']
-  ];
+  var gl = null;
+  try {
+    gl = fcv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'high-performance' })
+      || fcv.getContext('experimental-webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
+  } catch (_) { gl = null; }
 
-  /* Build 2 Symmetric yet Organically Phase-Shifted Wings: Left (-1) & Right (+1) */
-  var wingStrands = [];
-  var perBundle = 15; /* 3 bundles × 15 strands × 2 wings = 90 volumetric silk strands */
-  for (var sideIdx = 0; sideIdx < 2; sideIdx++) {
-    var side = sideIdx === 0 ? -1 : 1; /* -1 = Left Wing, +1 = Right Wing */
-    for (var b = 0; b < 3; b++) {
-      var pal = WING_PALETTES[b];
-      var edgeSpreadCenter = b === 0 ? 0.18 : (b === 1 ? 0.52 : 0.86);
-      for (var j = 0; j < perBundle; j++) {
-        var frac = j / (perBundle - 1);
-        wingStrands.push({
-          side: side,
-          bundle: b,
-          frac: frac,
-          yEdge: edgeSpreadCenter + (frac - 0.5) * 0.42,
-          amp1: 16 + (j % 6) * 6.2,
-          amp2: 8 + ((j * 3) % 5) * 4.0,
-          freq1: 1.5 + (j % 5) * 0.32,
-          freq2: 2.9 + (j % 4) * 0.48,
-          spd: 0.65 + (j % 6) * 0.13,
-          phase: sideIdx * 1.45 + b * 2.05 + j * 0.39,
-          col: pal[j % pal.length],
-          width: j % 5 === 0 ? 1.55 : (j % 2 === 0 ? 1.0 : 0.68),
-          hasPulse: j % 3 === 0,
-          pulseOff: ((j * 0.21) + b * 0.33 + sideIdx * 0.47) % 1
-        });
-      }
+  /* Fallback if WebGL is unavailable */
+  if (!gl) return;
+
+  var VS_LINES = [
+    'precision highp float;',
+    'attribute float aSeed;',
+    'attribute float aU;',
+    'attribute float aSide;',
+    'uniform float uTime;',
+    'uniform float uScroll;',
+    'uniform float uAspect;',
+    'uniform float uPull;',
+    'uniform float uPortLeftX;',
+    'uniform float uPortRightX;',
+    'uniform vec3 uPortsLeft;',
+    'uniform vec3 uPortsRight;',
+    'uniform vec2 uMouse;',
+    'varying float vU;',
+    'varying float vSeed;',
+    'varying float vSide;',
+    'float h1(float n) { return fract(sin(n * 127.1) * 43758.5453123); }',
+    'vec2 pathPos(float u, float seed, float side) {',
+    '  float y0 = (h1(seed) * 2.0 - 1.0) * 1.20;',
+    '  float pi = floor(h1(seed + 3.1) * 3.0);',
+    '  vec3 ports = side < 0.0 ? uPortsLeft : uPortsRight;',
+    '  float py = pi < 0.5 ? ports.x : (pi < 1.5 ? ports.y : ports.z);',
+    '  float startX = side < 0.0 ? (-uAspect * 1.12) : (uAspect * 1.12);',
+    '  float portX = side < 0.0 ? uPortLeftX : uPortRightX;',
+    '  float x = mix(startX, portX, u);',
+    '  float k = smoothstep(0.08, 1.0, u);',
+    '  float amp = (0.042 + 0.145 * h1(seed + 7.3)) * (1.0 - k) * (1.0 - 0.65 * uScroll);',
+    '  float w = sin(u * (5.0 + 9.0 * h1(seed + 1.7)) - uTime * (0.52 + 0.88 * h1(seed + 5.5)) + seed * 40.0);',
+    '  float y = mix(y0, py + (h1(seed + 9.1) - 0.5) * 0.076, k * k * (3.0 - 2.0 * k)) + amp * w;',
+    '  vec2 d = vec2(x, y) - uMouse;',
+    '  float f = exp(-dot(d, d) * 10.0) * uPull;',
+    '  y += (d.y >= 0.0 ? 1.0 : -1.0) * f * 0.14;',
+    '  return vec2(x, y);',
+    '}',
+    'void main() {',
+    '  vec2 p = pathPos(aU, aSeed, aSide);',
+    '  vU = aU;',
+    '  vSeed = aSeed;',
+    '  vSide = aSide;',
+    '  gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FS_LINES = [
+    'precision highp float;',
+    'uniform float uTime;',
+    'uniform float uScroll;',
+    'uniform float uIntensity;',
+    'varying float vU;',
+    'varying float vSeed;',
+    'varying float vSide;',
+    'void main() {',
+    '  vec3 coolSilk = mix(vec3(0.56, 0.65, 0.96), vec3(0.72, 0.56, 0.98), fract(vSeed * 13.7));',
+    '  vec3 warmGold = vec3(0.98, 0.72, 0.29);',
+    '  float g = fract(vSeed * 7.13);',
+    '  vec3 col = mix(coolSilk, warmGold, step(0.73, g));',
+    '  float fade = smoothstep(0.0, 0.28, vU) * (0.42 + 0.58 * smoothstep(0.55, 1.0, vU));',
+    '  float speed = (0.06 + 0.10 * fract(vSeed * 3.7)) * (1.0 + 2.4 * uScroll);',
+    '  float head = fract(uTime * speed + vSeed * 5.0);',
+    '  float pulse = exp(-pow((vU - head) * 26.0, 2.0)) * smoothstep(0.02, 0.15, vU);',
+    '  float sideGain = vSide < 0.0 ? 1.0 : 0.88;',
+    '  float a = (0.092 * fade + pulse * 0.86) * uIntensity * sideGain;',
+    '  gl_FragColor = vec4(col * a, 0.0);',
+    '}'
+  ].join('\n');
+
+  var VS_PORTS = [
+    'precision highp float;',
+    'attribute vec2 aPos;',
+    'attribute float aIdx;',
+    'uniform float uAspect;',
+    'uniform float uPixelRatio;',
+    'uniform float uTime;',
+    'varying float vIdx;',
+    'void main() {',
+    '  vIdx = aIdx;',
+    '  gl_Position = vec4(aPos.x / uAspect, aPos.y, 0.0, 1.0);',
+    '  gl_PointSize = (88.0 + 14.0 * sin(uTime * 1.6 + aIdx * 2.1)) * uPixelRatio;',
+    '}'
+  ].join('\n');
+
+  var FS_PORTS = [
+    'precision highp float;',
+    'varying float vIdx;',
+    'void main() {',
+    '  vec2 q = gl_PointCoord - 0.5;',
+    '  float d = dot(q, q) * 4.0;',
+    '  vec3 col = mod(vIdx, 3.0) > 1.5 ? vec3(0.98, 0.72, 0.29) : vec3(0.64, 0.68, 0.98);',
+    '  float a = exp(-d * 6.0) * 0.54 + exp(-d * 40.0) * 0.62;',
+    '  gl_FragColor = vec4(col * a, 0.0);',
+    '}'
+  ].join('\n');
+
+  function compileShader(type, src) {
+    var sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) return null;
+    return sh;
+  }
+  function buildProgram(vsSrc, fsSrc) {
+    var vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+    var fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return null;
+    var pr = gl.createProgram();
+    gl.attachShader(pr, vs);
+    gl.attachShader(pr, fs);
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    return pr;
+  }
+
+  var lineProg = buildProgram(VS_LINES, FS_LINES);
+  var portProg = buildProgram(VS_PORTS, FS_PORTS);
+  if (!lineProg || !portProg) return;
+
+  /* 155 Left Strands + 125 Right Strands = 280 Silk Optic Fibres × 160 segments */
+  var leftCount = innerWidth < 760 ? 75 : 155;
+  var rightCount = innerWidth < 760 ? 60 : 125;
+  var totalStrands = leftCount + rightCount;
+  var segs = innerWidth < 760 ? 96 : 160;
+  var vertCount = totalStrands * segs * 2;
+
+  var seedData = new Float32Array(vertCount);
+  var uData = new Float32Array(vertCount);
+  var sideData = new Float32Array(vertCount);
+  var ptrIdx = 0;
+
+  for (var v = 0; v < totalStrands; v++) {
+    var isLeft = v < leftCount;
+    var sideVal = isLeft ? -1.0 : 1.0;
+    var seedVal = (v + 1) * 0.6180339887 + (isLeft ? 0.0013 : 0.3719);
+    for (var s = 0; s < segs; s++) {
+      seedData[ptrIdx] = seedVal;
+      uData[ptrIdx] = s / segs;
+      sideData[ptrIdx] = sideVal;
+      ptrIdx++;
+      seedData[ptrIdx] = seedVal;
+      uData[ptrIdx] = (s + 1) / segs;
+      sideData[ptrIdx] = sideVal;
+      ptrIdx++;
     }
   }
 
-  /* Continuous Full-Width Gossamer Carrier Threads Connecting Left & Right Wings */
-  var carrierThreads = [];
-  for (var c = 0; c < 10; c++) {
-    carrierThreads.push({
-      yNorm: 0.28 + (c / 9) * 0.48,
-      amp: 14 + (c % 4) * 7,
-      freq: 2.2 + (c % 3) * 0.6,
-      spd: 0.45 + (c % 4) * 0.12,
-      phase: c * 0.72,
-      col: c % 2 === 0 ? '130,155,203' : '201,208,221'
-    });
+  function makeBuf(arr) {
+    var b = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+    return b;
   }
+  var seedBuf = makeBuf(seedData);
+  var uBuf = makeBuf(uData);
+  var sideBuf = makeBuf(sideData);
 
-  function fSize() {
-    var p = fcv.parentElement || document.body;
-    var d = Math.min(devicePixelRatio || 1, 1.5);
-    fW = p.clientWidth || innerWidth;
-    fH = p.clientHeight || innerHeight;
-    fcv.width = Math.round(fW * d);
-    fcv.height = Math.round(fH * d);
-    fctx.setTransform(d, 0, 0, d, 0, 0);
+  var portPosData = new Float32Array(12); /* 6 ports × (x, y) */
+  var portIdxData = new Float32Array([0, 1, 2, 3, 4, 5]);
+  var portPosBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, portPosBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, portPosData, gl.DYNAMIC_DRAW);
+  var portIdxBuf = makeBuf(portIdxData);
+
+  var locL = {
+    aSeed: gl.getAttribLocation(lineProg, 'aSeed'),
+    aU: gl.getAttribLocation(lineProg, 'aU'),
+    aSide: gl.getAttribLocation(lineProg, 'aSide'),
+    uTime: gl.getUniformLocation(lineProg, 'uTime'),
+    uScroll: gl.getUniformLocation(lineProg, 'uScroll'),
+    uAspect: gl.getUniformLocation(lineProg, 'uAspect'),
+    uPull: gl.getUniformLocation(lineProg, 'uPull'),
+    uPortLeftX: gl.getUniformLocation(lineProg, 'uPortLeftX'),
+    uPortRightX: gl.getUniformLocation(lineProg, 'uPortRightX'),
+    uPortsLeft: gl.getUniformLocation(lineProg, 'uPortsLeft'),
+    uPortsRight: gl.getUniformLocation(lineProg, 'uPortsRight'),
+    uMouse: gl.getUniformLocation(lineProg, 'uMouse'),
+    uIntensity: gl.getUniformLocation(lineProg, 'uIntensity')
+  };
+  var locP = {
+    aPos: gl.getAttribLocation(portProg, 'aPos'),
+    aIdx: gl.getAttribLocation(portProg, 'aIdx'),
+    uAspect: gl.getUniformLocation(portProg, 'uAspect'),
+    uPixelRatio: gl.getUniformLocation(portProg, 'uPixelRatio'),
+    uTime: gl.getUniformLocation(portProg, 'uTime')
+  };
+
+  var aspect = 1, dpr = 1, fActive = true, fTime = 4.0, fLast = 0;
+  var mouse = { tx: -9, ty: -9, x: -9, y: -9, pull: 0, lastMove: 0 };
+
+  function resizeGL() {
+    var host = fcv.parentElement || document.body;
+    var w = Math.max(1, host.clientWidth || innerWidth);
+    var h = Math.max(1, host.clientHeight || innerHeight);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    fcv.width = Math.round(w * dpr);
+    fcv.height = Math.round(h * dpr);
+    aspect = w / h;
+    gl.viewport(0, 0, fcv.width, fcv.height);
   }
-  fSize();
-  addEventListener('resize', fSize, { passive: true });
+  resizeGL();
+  addEventListener('resize', resizeGL, { passive: true });
+
   addEventListener('pointermove', function(e) {
     var r = fcv.getBoundingClientRect();
-    ptr.x = e.clientX - r.left;
-    ptr.y = e.clientY - r.top;
-    if (ptr.sx < -9000) { ptr.sx = ptr.x; ptr.sy = ptr.y; }
-    ptr.lastMove = performance.now();
+    var nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
+    var ny = -(((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1);
+    mouse.tx = nx * aspect;
+    mouse.ty = ny;
+    if (mouse.x < -8) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
+    mouse.lastMove = performance.now();
   }, { passive: true });
 
   var fObs = new IntersectionObserver(function(entries) {
     fActive = entries[0].isIntersecting;
-  }, { rootMargin: '120px' });
+  }, { rootMargin: '80px' });
   fObs.observe(fcv);
 
-  /* u = 0 at outer screen edge (left or right), u = 1 at collector port on 3D deck */
-  function evalWingStrand(st, u, portX, portsY, scrub) {
-    var edgeX = st.side < 0 ? -26 : (fW + 26);
-    var x = edgeX + u * (portX - edgeX);
-    var k = Math.max(0, Math.min(1, (u - 0.03) / 0.90));
-    var smooth = k * k * (3 - 2 * k);
-    var pinch = Math.pow(Math.max(0, 1 - u), 1.28);
-    var py = portsY[st.bundle] + (st.frac - 0.5) * 9 * Math.max(0, 1 - u * 0.92);
+  gl.clearColor(0, 0, 0, 0);
+  gl.disable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND);
+  gl.blendEquation(gl.FUNC_ADD);
+  /* Exact premultiplied additive bloom from SignalScene: RGB adds, Alpha stays 0 */
+  gl.blendFuncSeparate(gl.ONE, gl.ONE, gl.ZERO, gl.ONE);
 
-    var w1 = Math.sin(u * st.freq1 * 3.14159 - fTime * st.spd + st.phase) * st.amp1;
-    var w2 = Math.cos(u * st.freq2 * 3.14159 + fTime * st.spd * 0.74 - st.phase * 0.65) * st.amp2;
-    var wave = (w1 + w2) * pinch * (1 - 0.22 * scrub);
-
-    var y = st.yEdge * fH * (1 - smooth) + py * smooth + wave;
-
-    if (ptr.pull > 0.01 && u < 0.94) {
-      var dx = x - ptr.sx, dy = y - ptr.sy;
-      var d2 = dx * dx + dy * dy;
-      if (d2 < 40000) {
-        var push = Math.exp(-d2 / 14000) * ptr.pull * 34 * pinch;
-        y += (dy >= 0 ? 1 : -1) * push;
-      }
-    }
-    return { x: x, y: y };
-  }
-
-  function renderSilkWings(now) {
-    requestAnimationFrame(renderSilkWings);
+  function renderGL(now) {
+    requestAnimationFrame(renderGL);
     if (!fActive || document.hidden) { fLast = now; return; }
     var dt = fLast ? Math.min(0.05, (now - fLast) / 1000) : 0.016;
     fLast = now;
+    if (!reduce) fTime += dt;
+
+    var kMouse = 1 - Math.exp(-dt * 6);
+    mouse.x += (mouse.tx - mouse.x) * kMouse;
+    mouse.y += (mouse.ty - mouse.y) * kMouse;
+    var wantPull = (mouse.lastMove > 0 && (now - mouse.lastMove < 2500)) ? 1 : 0;
+    mouse.pull += (wantPull - mouse.pull) * (1 - Math.exp(-dt * 3));
+
     var scrub = heroScrub.cur;
-    if (!reduce) fTime += dt * (0.85 + scrub * 1.45);
+    var wide = aspect >= 1.1;
+    /* Left 3-port bundle sits right in the channel just left of the 3D Deck (exact fxtpstream look),
+       while Right 3-port bundle anchors the right flank of the 3D Deck */
+    var portLeftX = wide ? (aspect * (0.04 - 0.24 * scrub)) : (aspect * 0.55);
+    var portRightX = wide ? (aspect * (0.76 - 0.34 * scrub)) : (-aspect * 0.55);
+    var portsL = wide ? [0.28, 0.02, -0.24] : [-0.18, -0.40, -0.62];
+    var portsR = wide ? [0.34, 0.07, -0.20] : [0.42, 0.18, -0.06];
 
-    ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 9);
-    ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 9);
-    var wantPull = (now - ptr.lastMove < 2200) ? 1 : 0;
-    ptr.pull += (wantPull - ptr.pull) * Math.min(1, dt * 4);
+    gl.clear(gl.COLOR_BUFFER_BIT);
 
-    fctx.clearRect(0, 0, fW, fH);
+    /* 1. Draw 280 Additive Optic-Fibre Strands (Left + Right Wings) */
+    gl.useProgram(lineProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+    gl.enableVertexAttribArray(locL.aSeed);
+    gl.vertexAttribPointer(locL.aSeed, 1, gl.FLOAT, false, 0, 0);
 
-    /* Dynamically anchor Left & Right wave collector ports to the centered 3D Deck */
-    var leftPortX = fW * 0.28, rightPortX = fW * 0.72, centerY = fH * 0.62;
-    if (heroDeckWrap && heroSticky) {
-      var sr = heroSticky.getBoundingClientRect();
-      var dr = heroDeckWrap.getBoundingClientRect();
-      if (dr.width > 120) {
-        leftPortX = Math.max(fW * 0.16, Math.min(fW * 0.40, (dr.left - sr.left) + dr.width * 0.09));
-        rightPortX = Math.min(fW * 0.84, Math.max(fW * 0.60, (dr.right - sr.left) - dr.width * 0.09));
-        centerY = Math.max(fH * 0.36, Math.min(fH * 0.76, (dr.top - sr.top) + dr.height * 0.54));
-      }
-    }
-    var spreadY = Math.min(68, fH * 0.085);
-    var portsY = [centerY - spreadY, centerY, centerY + spreadY];
+    gl.bindBuffer(gl.ARRAY_BUFFER, uBuf);
+    gl.enableVertexAttribArray(locL.aU);
+    gl.vertexAttribPointer(locL.aU, 1, gl.FLOAT, false, 0, 0);
 
-    fctx.save();
-    fctx.globalCompositeOperation = 'lighter';
+    gl.bindBuffer(gl.ARRAY_BUFFER, sideBuf);
+    gl.enableVertexAttribArray(locL.aSide);
+    gl.vertexAttribPointer(locL.aSide, 1, gl.FLOAT, false, 0, 0);
 
-    /* 1. Dual Left & Right Volumetric Atmospheric Wave Glow */
-    for (var sideGlow = -1; sideGlow <= 1; sideGlow += 2) {
-      var gx = sideGlow < 0 ? leftPortX * 0.62 : (rightPortX + (fW - rightPortX) * 0.38);
-      var gy = centerY + Math.sin(fTime * 0.48 + sideGlow) * 20;
-      var radG = fctx.createRadialGradient(gx, gy, 12, gx, gy, fW * 0.36);
-      radG.addColorStop(0, 'rgba(130,155,203,' + (0.095 + scrub * 0.05).toFixed(3) + ')');
-      radG.addColorStop(0.5, 'rgba(201,208,221,0.028)');
-      radG.addColorStop(1, 'rgba(130,155,203,0)');
-      fctx.fillStyle = radG;
-      fctx.fillRect(0, 0, fW, fH);
-    }
+    gl.uniform1f(locL.uTime, fTime);
+    gl.uniform1f(locL.uScroll, scrub);
+    gl.uniform1f(locL.uAspect, aspect);
+    gl.uniform1f(locL.uPull, mouse.pull);
+    gl.uniform1f(locL.uPortLeftX, portLeftX);
+    gl.uniform1f(locL.uPortRightX, portRightX);
+    gl.uniform3f(locL.uPortsLeft, portsL[0], portsL[1], portsL[2]);
+    gl.uniform3f(locL.uPortsRight, portsR[0], portsR[1], portsR[2]);
+    gl.uniform2f(locL.uMouse, mouse.x, mouse.y);
+    gl.uniform1f(locL.uIntensity, 1.08);
 
-    /* 2. Full-Width Continuous Carrier Silk Waves Behind Stage */
-    var cSegs = fW >= 900 ? 44 : 26;
-    for (var c = 0; c < carrierThreads.length; c++) {
-      var ct = carrierThreads[c];
-      fctx.beginPath();
-      for (var cs = 0; cs <= cSegs; cs++) {
-        var cu = cs / cSegs;
-        var cx = cu * fW;
-        var env = 0.35 + 0.65 * Math.pow(Math.abs(cu - 0.5) * 2, 0.85);
-        var cy = ct.yNorm * fH
-          + Math.sin(cu * ct.freq * 6.283 - fTime * ct.spd + ct.phase) * ct.amp * env
-          + Math.cos(cu * 9.4 + fTime * 0.4 + ct.phase) * 5 * env;
-        if (cs === 0) fctx.moveTo(cx, cy);
-        else fctx.lineTo(cx, cy);
-      }
-      fctx.strokeStyle = 'rgba(' + ct.col + ',0.048)';
-      fctx.lineWidth = 0.8;
-      fctx.stroke();
-    }
+    gl.drawArrays(gl.LINES, 0, vertCount);
 
-    /* 3. Render Both Left (-1) & Right (+1) 45-Strand Silk Wave Streams */
-    var segs = fW >= 900 ? 34 : 20;
-    var boost = 1 + scrub * 0.75;
-    for (var i = 0; i < wingStrands.length; i++) {
-      var st = wingStrands[i];
-      var pX = st.side < 0 ? leftPortX : rightPortX;
-      var edgeX = st.side < 0 ? 0 : fW;
-      var pStart = evalWingStrand(st, 0, pX, portsY, scrub);
+    /* 2. Draw 6 Dual-Exponential Glowing Collector Port Orbs */
+    portPosData[0] = portLeftX;  portPosData[1] = portsL[0];
+    portPosData[2] = portLeftX;  portPosData[3] = portsL[1];
+    portPosData[4] = portLeftX;  portPosData[5] = portsL[2];
+    portPosData[6] = portRightX; portPosData[7] = portsR[0];
+    portPosData[8] = portRightX; portPosData[9] = portsR[1];
+    portPosData[10] = portRightX; portPosData[11] = portsR[2];
 
-      fctx.beginPath();
-      fctx.moveTo(pStart.x, pStart.y);
-      for (var s = 1; s <= segs; s++) {
-        var pt = evalWingStrand(st, s / segs, pX, portsY, scrub);
-        fctx.lineTo(pt.x, pt.y);
-      }
+    gl.useProgram(portProg);
+    gl.bindBuffer(gl.ARRAY_BUFFER, portPosBuf);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, portPosData);
+    gl.enableVertexAttribArray(locP.aPos);
+    gl.vertexAttribPointer(locP.aPos, 2, gl.FLOAT, false, 0, 0);
 
-      var lGrad = fctx.createLinearGradient(edgeX, st.yEdge * fH, pX, portsY[st.bundle]);
-      var baseA = Math.min(0.48, (0.095 + (st.hasPulse ? 0.065 : 0.028)) * boost);
-      var tipA = Math.min(0.78, (0.26 + (st.hasPulse ? 0.14 : 0.065)) * boost);
-      lGrad.addColorStop(0, 'rgba(' + st.col + ',' + (baseA * 0.62).toFixed(3) + ')');
-      lGrad.addColorStop(0.55, 'rgba(' + st.col + ',' + baseA.toFixed(3) + ')');
-      lGrad.addColorStop(0.90, 'rgba(' + st.col + ',' + tipA.toFixed(3) + ')');
-      lGrad.addColorStop(1, 'rgba(243,245,250,' + Math.min(0.92, tipA * 1.28).toFixed(3) + ')');
-      fctx.strokeStyle = lGrad;
-      fctx.lineWidth = st.width;
-      fctx.stroke();
+    gl.bindBuffer(gl.ARRAY_BUFFER, portIdxBuf);
+    gl.enableVertexAttribArray(locP.aIdx);
+    gl.vertexAttribPointer(locP.aIdx, 1, gl.FLOAT, false, 0, 0);
 
-      /* Luminous Travelling Pulse Along Both Left & Right Wings */
-      if (!reduce && st.hasPulse) {
-        var pu = (fTime * st.spd * 0.27 + st.pulseOff) % 1;
-        var u0 = Math.max(0, pu - 0.09);
-        var q0 = evalWingStrand(st, u0, pX, portsY, scrub);
-        var q1 = evalWingStrand(st, pu, pX, portsY, scrub);
-        var pGrad = fctx.createLinearGradient(q0.x, q0.y, q1.x, q1.y);
-        pGrad.addColorStop(0, 'rgba(' + st.col + ',0)');
-        pGrad.addColorStop(0.68, 'rgba(' + st.col + ',0.62)');
-        pGrad.addColorStop(1, 'rgba(243,245,250,0.94)');
-        fctx.beginPath();
-        fctx.moveTo(q0.x, q0.y);
-        var qm = evalWingStrand(st, (u0 + pu) * 0.5, pX, portsY, scrub);
-        fctx.quadraticCurveTo(qm.x, qm.y, q1.x, q1.y);
-        fctx.strokeStyle = pGrad;
-        fctx.lineWidth = 2.1;
-        fctx.stroke();
-      }
-    }
+    gl.uniform1f(locP.uAspect, aspect);
+    gl.uniform1f(locP.uPixelRatio, dpr);
+    gl.uniform1f(locP.uTime, fTime);
 
-    /* 4. Twin Collector Port Halos on Both Left & Right Edges of 3D Stage */
-    var portXPair = [leftPortX, rightPortX];
-    for (var sideP = 0; sideP < 2; sideP++) {
-      var px = portXPair[sideP];
-      for (var pIdx = 0; pIdx < 3; pIdx++) {
-        var sy = portsY[pIdx];
-        var pulseR = 30 + Math.sin(fTime * 2.3 + pIdx * 1.8 + sideP * 1.2) * 5 + scrub * 10;
-        var halo = fctx.createRadialGradient(px, sy, 1.5, px, sy, pulseR);
-        halo.addColorStop(0, 'rgba(243,245,250,0.9)');
-        halo.addColorStop(0.24, 'rgba(130,155,203,0.52)');
-        halo.addColorStop(0.60, 'rgba(130,155,203,0.13)');
-        halo.addColorStop(1, 'rgba(130,155,203,0)');
-        fctx.fillStyle = halo;
-        fctx.beginPath();
-        fctx.arc(px, sy, pulseR, 0, 6.283);
-        fctx.fill();
-      }
-    }
+    gl.drawArrays(gl.POINTS, 0, 6);
 
-    fctx.restore();
     if (reduce) fActive = false;
   }
-  requestAnimationFrame(renderSilkWings);
+  requestAnimationFrame(renderGL);
 })();
 
 /* ==========================================================================
