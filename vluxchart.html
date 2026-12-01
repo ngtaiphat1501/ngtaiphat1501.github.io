@@ -443,24 +443,12 @@ h1{
 
 .video-frame{
   position:relative;border-radius:20px;overflow:hidden;
-  border:1px solid rgba(251,185,75,.28);background:#070607;
-  box-shadow:0 26px 64px -15px rgba(0,0,0,.88),0 0 42px rgba(251,185,75,.10);
+  border:1px solid rgba(201,208,221,.22);background:#090B10;
+  box-shadow:0 24px 60px -15px rgba(0,0,0,.85),0 0 35px rgba(130,155,203,.14);
   aspect-ratio:16/9;display:grid;place-items:center
 }
 .video-frame video{width:100%;height:100%;object-fit:cover;display:block}
 .video-frame.hide{display:none}
-.vid-sound-pill{
-  all:unset;cursor:pointer;position:absolute;top:1rem;right:1rem;z-index:5;
-  display:inline-flex;align-items:center;gap:.48rem;padding:.42rem .92rem;border-radius:99px;
-  background:rgba(10,12,18,.82);border:1px solid rgba(251,185,75,.48);
-  color:#FFE4B5;font:500 .76rem/1 var(--sans);letter-spacing:.01em;
-  box-shadow:0 10px 28px rgba(0,0,0,.72);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:transform .25s var(--ease-expo),background .25s,border-color .25s,opacity .25s
-}
-.vid-sound-pill:hover{transform:translateY(-1px);background:rgba(20,24,34,.92);border-color:rgba(251,185,75,.82)}
-.vid-sound-pill.is-live{border-color:rgba(52,211,153,.55);color:#D1FAE5}
-.vid-sound-pill.hide{display:none}
 
 .split-wiper{
   position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;
@@ -690,8 +678,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
   <a class="logo" href="index.html" aria-label="VLUX, home">VLUX<sup>®</sup></a>
   <ul class="nav-links" id="navLinks">
     <li><a class="on" href="#top"><span class="t-vi">Sản phẩm</span><span class="t-en">Product</span></a></li>
-    <li><a href="#demo"><span class="t-vi">Video Intro</span><span class="t-en">Launch Video</span></a></li>
     <li><a href="#gallery"><span class="t-vi">Bộ công cụ</span><span class="t-en">Workspaces</span></a></li>
+    <li><a href="#demo"><span class="t-vi">Xem thực tế</span><span class="t-en">Live Demo</span></a></li>
     <li><a href="#editions"><span class="t-vi">Phiên bản</span><span class="t-en">Editions</span></a></li>
   </ul>
   <div class="nav-right">
@@ -735,14 +723,15 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
             <span class="t-en">Native Windows order flow trading platform: stream CME Globex futures, Binance &amp; Bybit perpetuals, Deribit options, and MetaTrader 5 Gold side by side at 60 FPS — so you trade real market execution instead of lagging candles.</span>
           </p>
           <div class="actions">
-            <a class="btn btn-primary" data-mag href="#demo" id="heroWatchIntroBtn">
-              <span class="t-vi">▶ Xem Video Intro (0:30)</span>
-              <span class="t-en">▶ Watch Launch Intro (0:30)</span>
-            </a>
-            <a class="btn" data-mag href="#gallery">
-              <span class="t-vi">Khám phá 11 màn hình</span>
-              <span class="t-en">Explore 11 Workspaces</span>
+            <a class="btn btn-primary" data-mag href="#gallery">
+              <span class="t-vi">Khám phá 11 màn hình sản phẩm</span>
+              <span class="t-en">Explore 11 product screens</span>
               <i>↓</i>
+            </a>
+            <a class="btn" data-mag href="#editions">
+              <span class="t-vi">Phiên bản &amp; Tải về</span>
+              <span class="t-en">Editions &amp; Download</span>
+              <i>→</i>
             </a>
           </div>
         </div>
@@ -1075,19 +1064,19 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
   <div class="wrap">
     <!-- ======================================================================
-         SCENE 3: PRODUCT LAUNCH INTRO VIDEO + LIVE APP CAPTURE + SPLIT CURTAIN (#demo)
+         SCENE 3: 60 FPS LIVE VIDEO + 3-PAIR DRAG SPLIT CURTAIN (#demo)
          ====================================================================== -->
     <section class="video-section" id="demo">
       <div class="video-header">
         <div>
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Video Intro Ra Mắt 1080p60 · Quay Thực Tế &amp; So Sánh Trực Quan</span>
-            <span class="t-en">1080p60 Product Launch Intro · Live App Capture &amp; Interactive Split</span>
+            <span class="t-vi">Quay trực tiếp trên ứng dụng thật · Vận hành mượt 60 FPS</span>
+            <span class="t-en">Captured Live from the Desktop App · Locked 60 FPS</span>
           </div>
           <h2 class="sec-title" style="margin:0">
-            <span class="t-vi">Video Ra Mắt &amp; Trải Nghiệm Thực Tế.</span>
-            <span class="t-en">Product Launch Film &amp; Live Walkthrough.</span>
+            <span class="t-vi">Xem Thực Tế &amp; Kéo Rèm So Sánh.</span>
+            <span class="t-en">Watch Live Action &amp; Compare Views.</span>
           </h2>
         </div>
 
@@ -1105,11 +1094,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
           </div>
 
           <div class="demo-mode-tabs" role="tablist" aria-label="Demo display mode">
-            <button type="button" class="demo-mode-btn on" data-mode="intro" role="tab" aria-selected="true">
-              <span class="t-vi">▶ Video Intro (0:30)</span><span class="t-en">▶ Launch Intro (0:30)</span>
-            </button>
-            <button type="button" class="demo-mode-btn" data-mode="video" role="tab" aria-selected="false">
-              <span class="t-vi">▶ Quay thực tế 60 FPS</span><span class="t-en">▶ Live App Capture</span>
+            <button type="button" class="demo-mode-btn on" data-mode="video" role="tab" aria-selected="true">
+              <span class="t-vi">▶ Video thực tế 60 FPS</span><span class="t-en">▶ 60 FPS Walkthrough</span>
             </button>
             <button type="button" class="demo-mode-btn" data-mode="split" role="tab" aria-selected="false">
               <span class="t-vi">⇔ Kéo Rèm So Sánh</span><span class="t-en">⇔ Drag Split Curtain</span>
@@ -1119,13 +1105,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
       </div>
 
       <div class="video-frame" id="videoFrame">
-        <button type="button" class="vid-sound-pill" id="vidSoundPill" aria-label="Toggle studio audio">
-          <span id="vidSoundIcon">🔇</span>
-          <span class="t-vi" id="vidSoundVi">Bật âm thanh Studio</span>
-          <span class="t-en" id="vidSoundEn">Enable Studio Audio</span>
-        </button>
-        <video id="vDemo" autoplay muted loop controls playsinline preload="auto" poster="assets/projects/vlux_w9_footprint.png">
-          <source id="vDemoSrc" src="assets/projects/vluxchart_intro.mp4" type="video/mp4">
+        <video id="vDemo" controls playsinline preload="metadata" poster="assets/projects/vlux_w9_footprint.png">
+          <source src="assets/projects/vluxchartvideodemo.mp4" type="video/mp4">
         </video>
       </div>
 
@@ -2170,7 +2151,7 @@ updateScrollTargets();
 })();
 
 /* ==========================================================================
-   6. DEMO MODE SWITCHER (LAUNCH INTRO · LIVE APP · 3-PAIR DRAG SPLIT CURTAIN)
+   6. DEMO MODE SWITCHER + 3-PAIR DRAGGABLE SPLIT CURTAIN (#splitWiper)
    ========================================================================== */
 (function initDemoAndSplitPairs() {
   var modeBtns = [].slice.call(document.querySelectorAll('.demo-mode-btn')),
@@ -2178,113 +2159,12 @@ updateScrollTargets();
       pairBtns = [].slice.call(document.querySelectorAll('.pair-btn')),
       videoFrame = document.getElementById('videoFrame'),
       vDemo = document.getElementById('vDemo'),
-      vDemoSrc = document.getElementById('vDemoSrc'),
-      soundPill = document.getElementById('vidSoundPill'),
-      soundIcon = document.getElementById('vidSoundIcon'),
-      soundVi = document.getElementById('vidSoundVi'),
-      soundEn = document.getElementById('vidSoundEn'),
-      heroWatchBtn = document.getElementById('heroWatchIntroBtn'),
       splitWiper = document.getElementById('splitWiper'),
       leftImg = document.getElementById('splitLeftImg'),
       rightImg = document.getElementById('splitRightImg'),
       leftTag = document.getElementById('splitLeftTag'),
       rightTag = document.getElementById('splitRightTag');
   if (!splitWiper || !modeBtns.length) return;
-
-  var VIDEO_SRCS = {
-    intro: 'assets/projects/vluxchart_intro.mp4',
-    video: 'assets/projects/vluxchartvideodemo.mp4'
-  };
-  var activeMode = 'intro';
-  var userUnmutedIntro = false;
-
-  function syncSoundPillUI() {
-    if (!soundPill || !vDemo) return;
-    if (activeMode !== 'intro') {
-      soundPill.classList.add('hide');
-      return;
-    }
-    soundPill.classList.remove('hide');
-    var live = !vDemo.muted && vDemo.volume > 0.01;
-    soundPill.classList.toggle('is-live', live);
-    if (soundIcon) soundIcon.textContent = live ? '🔊' : '🔇';
-    if (soundVi) soundVi.textContent = live ? 'Âm thanh Studio: BẬT' : 'Bật âm thanh Studio';
-    if (soundEn) soundEn.textContent = live ? 'Studio Audio: ON' : 'Enable Studio Audio';
-  }
-
-  if (vDemo) {
-    vDemo.addEventListener('volumechange', syncSoundPillUI);
-    syncSoundPillUI();
-  }
-
-  if (soundPill && vDemo) {
-    soundPill.addEventListener('click', function(e) {
-      e.preventDefault();
-      if (vDemo.muted) {
-        userUnmutedIntro = true;
-        vDemo.muted = false;
-        vDemo.volume = 1;
-        if (vDemo.currentTime > 1.2) vDemo.currentTime = 0;
-        var p = vDemo.play();
-        if (p && typeof p.catch === 'function') p.catch(function() {});
-      } else {
-        userUnmutedIntro = false;
-        vDemo.muted = true;
-      }
-      syncSoundPillUI();
-    });
-  }
-
-  function activateDemoMode(mode, withSoundRestart) {
-    activeMode = mode;
-    modeBtns.forEach(function(b) {
-      var on = b.getAttribute('data-mode') === mode;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    if (mode === 'split') {
-      if (vDemo) vDemo.pause();
-      videoFrame.classList.add('hide');
-      splitWiper.classList.add('on');
-      if (pairTabs) pairTabs.classList.add('show');
-    } else {
-      splitWiper.classList.remove('on');
-      videoFrame.classList.remove('hide');
-      if (pairTabs) pairTabs.classList.remove('show');
-      var targetSrc = VIDEO_SRCS[mode] || VIDEO_SRCS.intro;
-      if (vDemo) {
-        var curAttr = vDemoSrc ? vDemoSrc.getAttribute('src') : vDemo.getAttribute('src');
-        if (curAttr !== targetSrc) {
-          if (vDemoSrc) vDemoSrc.setAttribute('src', targetSrc);
-          vDemo.src = targetSrc;
-          vDemo.load();
-        }
-        if (withSoundRestart) {
-          userUnmutedIntro = true;
-          vDemo.muted = false;
-          vDemo.volume = 1;
-          vDemo.currentTime = 0;
-        } else if (mode === 'video') {
-          vDemo.muted = true;
-        } else if (mode === 'intro' && userUnmutedIntro) {
-          vDemo.muted = false;
-          vDemo.volume = 1;
-        }
-        var pr = vDemo.play();
-        if (pr && typeof pr.catch === 'function') pr.catch(function() {});
-      }
-    }
-    syncSoundPillUI();
-  }
-
-  if (heroWatchBtn) {
-    heroWatchBtn.addEventListener('click', function(e) {
-      e.preventDefault();
-      var demoSec = document.getElementById('demo');
-      if (demoSec) demoSec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      activateDemoMode('intro', true);
-    });
-  }
 
   var PAIRS = [
     {
@@ -2327,7 +2207,22 @@ updateScrollTargets();
 
   modeBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
-      activateDemoMode(btn.getAttribute('data-mode') || 'intro', false);
+      var mode = btn.getAttribute('data-mode');
+      modeBtns.forEach(function(b) {
+        var on = b === btn;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (mode === 'split') {
+        if (vDemo) vDemo.pause();
+        videoFrame.classList.add('hide');
+        splitWiper.classList.add('on');
+        if (pairTabs) pairTabs.classList.add('show');
+      } else {
+        splitWiper.classList.remove('on');
+        videoFrame.classList.remove('hide');
+        if (pairTabs) pairTabs.classList.remove('show');
+      }
     });
   });
 
