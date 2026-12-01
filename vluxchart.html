@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VluxChart Terminal — Projects — VLUX</title>
-<meta name="description" content="VluxChart Terminal — High-performance order flow, 3D quantitative manifolds & causal microstructure desktop terminal by Nguyễn Phát Tài (VLUX).">
+<title>VluxChart Terminal — Order Flow &amp; 3D Liquidity Trading Platform — VLUX</title>
+<meta name="description" content="VluxChart Terminal — High-speed Windows order flow, 3D liquidity & multi-market trading platform connecting CME Globex, Binance, Bybit, Deribit, and MetaTrader 5.">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -512,85 +512,95 @@ h1{
 }
 
 /* ==========================================================================
-   SCENE 4: COMPACT VERIFICATION MATRIX (G0-G9) + EXPANDABLE DOSSIER
+   SCENE 4: PRODUCT EDITIONS (PILOT · PRO · QUANT) + CONNECTIONS & LAUNCH CTA
    ========================================================================== */
-.research-section{
-  margin-top:1rem;margin-bottom:4.5rem;padding:clamp(1.8rem,3.6vw,2.8rem);border-radius:24px;
-  background:linear-gradient(150deg,rgba(18,22,30,.85),rgba(11,13,18,.92));
-  border:1px solid rgba(201,208,221,.18);
-  box-shadow:0 24px 60px -15px rgba(0,0,0,.75),0 0 35px rgba(130,155,203,.08)
+.editions-section{
+  padding:clamp(3.2rem,6vw,4.8rem) 0 4.5rem;border-top:1px solid var(--line)
 }
-.rs-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;margin-bottom:1.6rem}
-.bench-bento{
-  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;margin-bottom:1.3rem
+.ed-head{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.2rem;margin-bottom:2rem
 }
-@media(max-width:1080px){.bench-bento{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.bench-bento{grid-template-columns:repeat(2,1fr)}}
-.bb-card{
-  padding:1rem 1.05rem;border-radius:14px;background:rgba(201,208,221,.04);
-  border:1px solid rgba(201,208,221,.1);display:grid;gap:.22rem;position:relative;z-index:2
+.ed-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem;margin-bottom:1.8rem;align-items:stretch
 }
-.bb-k{font-size:.72rem;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;font-weight:500}
-.bb-v{font-size:1.18rem;font-weight:500;color:var(--ice)}
-.bb-s{font-size:.76rem;color:var(--mute);line-height:1.35}
+@media(max-width:980px){.ed-grid{grid-template-columns:1fr}}
 
-.gate-strip{
-  display:flex;flex-wrap:wrap;gap:.45rem;padding:.9rem 1.05rem;border-radius:14px;
-  background:rgba(8,9,13,.5);border:1px solid rgba(201,208,221,.1);margin-bottom:1.4rem;
-  position:relative;z-index:2
+.ed-card{
+  padding:1.75rem 1.65rem;border-radius:22px;
+  background:linear-gradient(155deg,rgba(22,26,36,.86),rgba(13,16,23,.92));
+  border:1px solid var(--line);
+  box-shadow:0 22px 54px -18px rgba(0,0,0,.82);
+  display:flex;flex-direction:column;gap:1.15rem;position:relative;
+  transition:transform .35s var(--ease-expo),border-color .3s,box-shadow .4s
 }
-.gt-badge{
-  display:inline-flex;align-items:center;gap:.42rem;padding:.28rem .7rem;border-radius:99px;
-  background:rgba(201,208,221,.06);border:1px solid rgba(201,208,221,.14);
-  font-size:.75rem;font-weight:400;color:var(--ice)
+.ed-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(130,155,203,.5);
+  box-shadow:0 26px 60px -16px rgba(0,0,0,.9),0 0 30px rgba(130,155,203,.12)
 }
-.gt-badge i{width:5px;height:5px;border-radius:50%;background:#4ADE80;display:inline-block}
+.ed-card.featured{
+  background:linear-gradient(155deg,rgba(28,35,50,.92),rgba(14,18,27,.96));
+  border-color:rgba(251,185,75,.45);
+  box-shadow:0 28px 64px -16px rgba(0,0,0,.92),0 0 36px rgba(251,185,75,.1)
+}
+.ed-card.featured:hover{border-color:rgba(251,185,75,.72)}
 
-details.spec-drawer{
-  border-radius:16px;border:1px solid rgba(130,155,203,.26);
-  background:rgba(14,17,24,.7);overflow:hidden;position:relative;z-index:2
+.ed-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;position:relative;z-index:2}
+.ed-tier{
+  font:600 .76rem/1 var(--mono);letter-spacing:.1em;color:var(--blue);text-transform:uppercase
 }
-details.spec-drawer summary{
-  list-style:none;cursor:pointer;padding:1rem 1.25rem;
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  font-weight:500;font-size:.92rem;color:var(--ice);user-select:none;
-  transition:background .25s
+.ed-card.featured .ed-tier{color:var(--amber)}
+.ed-pill{
+  font-size:.7rem;font-weight:600;padding:.24rem .64rem;border-radius:99px;
+  background:rgba(201,208,221,.08);border:1px solid rgba(201,208,221,.16);color:var(--silver)
 }
-details.spec-drawer summary::-webkit-details-marker{display:none}
-details.spec-drawer summary:hover{background:rgba(130,155,203,.08)}
-.sd-toggle-pill{
-  font-size:.76rem;font-weight:500;padding:.34rem .82rem;border-radius:99px;
-  background:rgba(130,155,203,.15);border:1px solid rgba(130,155,203,.35);color:var(--ice);white-space:nowrap
+.ed-card.featured .ed-pill{
+  background:rgba(251,185,75,.14);border-color:rgba(251,185,75,.42);color:#FFE7BD
 }
-details.spec-drawer[open] .sd-toggle-pill{background:var(--silver);color:var(--obs);border-color:var(--silver);font-weight:600}
-.sd-body{padding:1.4rem 1.4rem 1.6rem;border-top:1px solid var(--line)}
 
-.rpt-nav{display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.85rem;margin-bottom:1.4rem}
-.rpt-tab{
-  all:unset;cursor:pointer;padding:.48rem .95rem;border-radius:10px;font-size:.82rem;font-weight:500;
-  color:var(--mute);border:1px solid transparent;display:inline-flex;align-items:center;gap:.45rem;transition:all .2s
+.ed-title{margin:0;font-size:1.32rem;font-weight:600;color:var(--ice);letter-spacing:-.02em;position:relative;z-index:2}
+.ed-desc{margin:-.45rem 0 0;font-size:.88rem;color:var(--mute);line-height:1.55;position:relative;z-index:2}
+
+.ed-list{
+  list-style:none;padding:0;margin:0;display:grid;gap:.68rem;flex:1;
+  border-top:1px solid rgba(201,208,221,.12);padding-top:1.1rem;position:relative;z-index:2
 }
-.rpt-tab:hover{color:var(--ice);background:rgba(201,208,221,.05)}
-.rpt-tab.on{color:var(--ice);background:rgba(130,155,203,.15);border-color:rgba(130,155,203,.35)}
-.rpt-panel{display:none}
-.rpt-panel.on{display:grid;gap:1.2rem}
-.rpt-block{padding:1.35rem;border-radius:14px;background:rgba(20,24,34,.55);border:1px solid rgba(201,208,221,.1)}
-.rpt-block h4{margin:0 0 .7rem;font-size:1.06rem;font-weight:500;color:var(--ice)}
-.rpt-block p{margin:0 0 .7rem;font-size:.88rem;color:var(--silver);line-height:1.7}
-.rpt-block p:last-child{margin-bottom:0}
-.math-box{
-  padding:.75rem 1rem;border-radius:10px;background:rgba(130,155,203,.08);
-  border:1px solid rgba(130,155,203,.24);border-left:3px solid var(--blue);
-  font-size:.88rem;font-weight:500;color:var(--ice);margin:.75rem 0;text-align:center
+.ed-list li{
+  font-size:.86rem;color:var(--silver);line-height:1.55;padding-left:1.35rem;position:relative
 }
-.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(201,208,221,.14)}
-.rpt-table{width:100%;border-collapse:collapse;font-size:.84rem;text-align:left}
-.rpt-table th{background:rgba(201,208,221,.06);color:var(--ice);font-weight:500;padding:.75rem .95rem;border-bottom:1px solid var(--line)}
-.rpt-table td{padding:.75rem .95rem;border-bottom:1px solid rgba(201,208,221,.08);color:var(--silver)}
-.rpt-table tr:last-child td{border-bottom:none}
-.rpt-table .stack-col{color:var(--ice);font-weight:500}
-.ref-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
-.ref-list li{padding:.65rem .9rem;border-radius:10px;background:rgba(201,208,221,.03);border:1px solid rgba(201,208,221,.08);font-size:.82rem;color:var(--silver)}
+.ed-list li::before{
+  content:"✓";position:absolute;left:0;top:.02rem;font-weight:700;color:var(--emerald);font-size:.82rem
+}
+.ed-card.featured .ed-list li::before{color:var(--amber)}
+.ed-list strong{color:var(--ice);font-weight:600}
+
+/* Supported Market Feeds & OS Requirements Strip */
+.sys-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
+  padding:1.05rem 1.25rem;border-radius:16px;
+  background:rgba(13,16,23,.72);border:1px solid rgba(201,208,221,.14);margin-bottom:1.8rem
+}
+.sys-label{
+  font-size:.76rem;font-weight:600;color:var(--ice);margin-right:.4rem;letter-spacing:.02em
+}
+.sys-chip{
+  display:inline-flex;align-items:center;gap:.42rem;padding:.28rem .72rem;border-radius:99px;
+  background:rgba(201,208,221,.05);border:1px solid rgba(201,208,221,.13);
+  font-size:.76rem;color:var(--silver)
+}
+.sys-chip i{width:5px;height:5px;border-radius:50%;background:var(--emerald);display:inline-block}
+
+/* Product Launch Banner */
+.cta-banner{
+  padding:clamp(1.6rem,3.2vw,2.3rem);border-radius:22px;
+  background:linear-gradient(135deg,rgba(130,155,203,.14),rgba(15,19,28,.92) 58%,rgba(251,185,75,.08));
+  border:1px solid rgba(130,155,203,.32);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem
+}
+.cta-copy{max-width:58ch;position:relative;z-index:2}
+.cta-copy h3{margin:0 0 .4rem;font-size:clamp(1.3rem,2.3vw,1.72rem);font-weight:600;color:var(--ice);letter-spacing:-.02em}
+.cta-copy p{margin:0;font-size:.92rem;color:var(--silver);line-height:1.6}
+.cta-actions{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;position:relative;z-index:2}
 
 .btm-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-top:2.5rem;border-top:1px solid var(--line)}
 footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--mute)}
@@ -699,10 +709,10 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 <header><div class="wrap"><nav aria-label="Primary">
   <a class="logo" href="index.html" aria-label="VLUX, home">VLUX<sup>®</sup></a>
   <ul class="nav-links" id="navLinks">
-    <li><a class="on" href="#top"><span class="t-vi">Tổng quan</span><span class="t-en">Overview</span></a></li>
-    <li><a href="#gallery"><span class="t-vi">Hệ sinh thái giao diện</span><span class="t-en">UI Ecosystem</span></a></li>
-    <li><a href="#demo"><span class="t-vi">Trình diễn &amp; Đối chiếu</span><span class="t-en">Live Demo</span></a></li>
-    <li><a href="#research"><span class="t-vi">Kiểm định G0–G9</span><span class="t-en">G0–G9 Audit</span></a></li>
+    <li><a class="on" href="#top"><span class="t-vi">Sản phẩm</span><span class="t-en">Product</span></a></li>
+    <li><a href="#gallery"><span class="t-vi">Bộ công cụ</span><span class="t-en">Workspaces</span></a></li>
+    <li><a href="#demo"><span class="t-vi">Xem thực tế</span><span class="t-en">Live Demo</span></a></li>
+    <li><a href="#editions"><span class="t-vi">Phiên bản</span><span class="t-en">Editions</span></a></li>
   </ul>
   <div class="nav-right">
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Ngôn ngữ / Language">
@@ -730,30 +740,30 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <div class="hero-copy" id="heroCopy">
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Wave-9 Terminal · 10 Gates G0–G9 · 158 Tests &amp; 88/88 Bất biến</span>
-            <span class="t-en">Wave-9 Terminal · 10 Gates G0–G9 · 158 Tests &amp; 88/88 Invariants</span>
+            <span class="t-vi">Desktop Trading Terminal · Windows x64 · CME · Crypto · Vàng MT5</span>
+            <span class="t-en">Desktop Trading Terminal · Windows x64 · CME · Crypto · Gold MT5</span>
           </div>
           <div class="stage">
             <h1 class="rise" id="h1">VluxChart Terminal.</h1>
             <span class="hero-subline">
-              <span class="t-vi">Dòng lệnh, đa tạp 3D &amp; kiểm định nhân quả.</span>
-              <span class="t-en">Order flow, 3D manifolds &amp; causal audit.</span>
+              <span class="t-vi">Dòng lệnh trực tiếp, thanh khoản 3D &amp; khóa rủi ro tự động.</span>
+              <span class="t-en">Live order flow, 3D liquidity &amp; automatic risk guard.</span>
             </span>
           </div>
           <p class="lead">
-            <span class="t-vi">Terminal vi cấu trúc thị trường xây dựng trên Rust, Tauri 2 và React 19: hội tụ CME Globex L3 MBO, Bybit/Binance WSS, cầu nối MT5 C-API, 31 chỉ báo kinh tế lượng (FFD-Z, BNS-JV), 5 đa tạp 3D và kiểm định nhân quả không ảo tưởng.</span>
-            <span class="t-en">Market microstructure desktop terminal built on Rust, Tauri 2, and React 19: CME Globex L3 MBO, Bybit/Binance WSS, MT5 C-API bridge, 31 order-flow &amp; econometric indicators (FFD-Z, BNS-JV), 5 interactive 3D quant manifolds, and zero-illusion causal backtesting.</span>
+            <span class="t-vi">Phần mềm phân tích dòng lệnh chuyên nghiệp trên Windows: kết nối trực tiếp CME Globex, Binance, Bybit, Deribit và MetaTrader 5 trên cùng một màn hình 60 FPS siêu mượt, giúp bạn nhìn xuyên từng cụm lệnh mua bán thật thay vì đoán nến trễ.</span>
+            <span class="t-en">Native Windows order flow trading platform: stream CME Globex futures, Binance &amp; Bybit perpetuals, Deribit options, and MetaTrader 5 Gold side by side at 60 FPS — so you trade real market execution instead of lagging candles.</span>
           </p>
           <div class="actions">
             <a class="btn btn-primary" data-mag href="#gallery">
-              <span class="t-vi">Khám phá 11 Giao diện Wave-9</span>
-              <span class="t-en">Explore Wave-9 Architecture</span>
+              <span class="t-vi">Khám phá 11 màn hình sản phẩm</span>
+              <span class="t-en">Explore 11 product screens</span>
               <i>↓</i>
             </a>
-            <a class="btn" data-mag href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
-              <span class="t-vi">Mã nguồn GitHub</span>
-              <span class="t-en">View on GitHub</span>
-              <i>↗</i>
+            <a class="btn" data-mag href="#editions">
+              <span class="t-vi">Phiên bản &amp; Tải về</span>
+              <span class="t-en">Editions &amp; Download</span>
+              <i>→</i>
             </a>
           </div>
         </div>
@@ -763,9 +773,9 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
           <div class="deck-toolbar">
             <div class="deck-tabs" role="tablist" aria-label="Workspace channels">
               <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">W1 · FOOTPRINT</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">W2 · 3D SURFACE</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">W3 · SVI VOL 3D</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">W4 · 2×2 GRID</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">W2 · 3D LIQUIDITY</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">W3 · OPTIONS 3D</button>
+              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">W4 · 2×2 MULTI-CHART</button>
             </div>
             <div class="deck-actions-bar">
               <span class="deck-hint">
@@ -781,38 +791,38 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
           <div class="deck-viewport">
             <div class="deck-3d" id="deck3d">
-              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="W1 Footprint Clusters & Stoikov DOM">
+              <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="W1 Footprint Order Flow & L2 DOM">
                 <div class="dc-bar">
                   <span class="dc-live"><i class="dc-dot"></i> W1 · BTCUSDT-PERP (BYBIT)</span>
-                  <span class="dc-tag">FOOTPRINT · STOIKOV DOM</span>
+                  <span class="dc-tag">FOOTPRINT · SỔ LỆNH L2</span>
                 </div>
-                <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint Bid×Ask clusters, Dual Session Volume Profile, VWAP, Tick CVD, and Stoikov Microprice L2 DOM" draggable="false">
+                <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint Bid×Ask order flow clusters, Dual Volume Profile, VWAP bands, Real-Time CVD, and L2 DOM" draggable="false">
                 <div class="dc-foot">
-                  <span>Bid×Ask Clusters · Dual VPOC · Tick CVD</span>
-                  <span class="dc-pill-ok">ZERO FLOAT</span>
+                  <span>Bid×Ask · Dual VPOC · Real-Time CVD</span>
+                  <span class="dc-pill-ok">EXACT VOLUME</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="W2 Split-Dock 3D Liquidity Manifold">
+              <div class="deck-card" data-card="1" data-pos="1" tabindex="0" role="button" aria-label="W2 Split-Dock 3D Liquidity Map">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W2 · XAUUSDT 3D MANIFOLD</span>
-                  <span class="dc-tag">32×36 SURFACE · SPLIT DOCK</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W2 · XAUUSDT 3D LIQUIDITY</span>
+                  <span class="dc-tag">CHIA ĐÔI MÀN HÌNH · VÀNG</span>
                 </div>
-                <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-dock 3D Quantitative Liquidity Manifold alongside live XAUUSDT Gold chart" draggable="false">
+                <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-screen 3D Liquidity Depth alongside live XAUUSDT Gold chart" draggable="false">
                 <div class="dc-foot">
-                  <span>Liquidity Valley · 9-Filter Consensus</span>
-                  <span class="dc-pill-gold">98.3% CULLING</span>
+                  <span>3D Liquidity Depth · 9-Filter Score</span>
+                  <span class="dc-pill-gold">60 FPS SMOOTH</span>
                 </div>
               </div>
 
-              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="W3 3D SVI Volatility Surface & IV Smile">
+              <div class="deck-card" data-card="2" data-pos="2" tabindex="0" role="button" aria-label="W3 3D Options Volatility & IV Walls">
                 <div class="dc-bar">
-                  <span class="dc-live"><i class="dc-dot"></i> W3 · SVI VOL SURFACE 3D</span>
-                  <span class="dc-tag">2,562 OPTIONS LIVE</span>
+                  <span class="dc-live"><i class="dc-dot"></i> W3 · OPTIONS IV SURFACE 3D</span>
+                  <span class="dc-tag">2,562 CONTRACTS LIVE</span>
                 </div>
-                <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Implied Volatility Surface, IV Walls, IV Smile, and Skew across 2,562 contracts" draggable="false">
+                <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D Options Implied Volatility Surface, Call/Put Walls, IV Smile, and Skew" draggable="false">
                 <div class="dc-foot">
-                  <span>SVI Smile · Vanna/Charm · IV Walls</span>
+                  <span>IV Surface · Call/Put Walls · Skew</span>
                   <span class="dc-pill-ok">DERIBIT + OKX</span>
                 </div>
               </div>
@@ -824,8 +834,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
                 </div>
                 <img src="assets/projects/vlux_w9_multichart_2x2.png" alt="Synchronized 2x2 four-pane order flow workspace across 5m, 15m, 1h, and 1m" draggable="false">
                 <div class="dc-foot">
-                  <span>O(1) Causal MTF · 3.5 µs Governor</span>
-                  <span class="dc-pill-gold">60 FPS LOCK</span>
+                  <span>4 Synced Timeframes · Order Safety Lock</span>
+                  <span class="dc-pill-gold">MT5 + CRYPTO</span>
                 </div>
               </div>
             </div>
@@ -835,56 +845,55 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
     </div>
   </section>
 
-  <!-- Compact VLUX Spec Strip -->
+  <!-- Product Value Highlights Strip -->
   <div class="wrap">
     <div class="spec-strip">
       <div class="spec-item">
-        <span class="spec-label"><span class="t-vi">Nền tảng Lõi</span><span class="t-en">Core Stack</span></span>
-        <span class="spec-val">Rust 2021 · Tauri 2 · React 19</span>
-        <span class="spec-note"><span class="t-vi">Số nguyên cố định 64/128-bit</span><span class="t-en">64/128-bit fixed-point math</span></span>
+        <span class="spec-label"><span class="t-vi">Đa Thị Trường Trực Tiếp</span><span class="t-en">All Markets in One App</span></span>
+        <span class="spec-val">CME · Crypto · Vàng MT5</span>
+        <span class="spec-note"><span class="t-vi">ES, NQ, GC, BTC, ETH &amp; XAUUSD</span><span class="t-en">ES, NQ, GC, BTC, ETH &amp; XAUUSD</span></span>
       </div>
       <div class="spec-item">
-        <span class="spec-label"><span class="t-vi">Nguồn Dữ liệu Sống</span><span class="t-en">Live Market Feeds</span></span>
-        <span class="spec-val">CME Globex L3 · Crypto · MT5</span>
-        <span class="spec-note">GLBX.MDP3 · Bybit/Binance · DPAPI</span>
+        <span class="spec-label"><span class="t-vi">31 Công Cụ Chuyên Sâu</span><span class="t-en">31 Built-In Desk Tools</span></span>
+        <span class="spec-val">Footprint · TPO · VWAP · GEX</span>
+        <span class="spec-note"><span class="t-vi">Đọc lực mua bán &amp; vùng hấp thụ lệnh</span><span class="t-en">Track aggressive flow &amp; limit walls</span></span>
       </div>
       <div class="spec-item">
-        <span class="spec-label"><span class="t-vi">Hiệu năng Kết xuất</span><span class="t-en">Render Telemetry</span></span>
-        <span class="spec-val">98.28% Culling · 0.0087 ms</span>
-        <span class="spec-note"><span class="t-vi">40.000 ô Footprint @ DPR 2</span><span class="t-en">40,000 Footprint cells @ DPR 2</span></span>
+        <span class="spec-label"><span class="t-vi">Tốc Độ Bản Địa Rust</span><span class="t-en">Native Rust Speed</span></span>
+        <span class="spec-val">18.450 lệnh/s · 60 FPS</span>
+        <span class="spec-note"><span class="t-vi">Mở app &lt;0.3 giây, không đơ khi ra tin</span><span class="t-en">&lt;0.3s startup, zero lag on news spikes</span></span>
       </div>
       <div class="spec-item">
-        <span class="spec-label"><span class="t-vi">Kiểm định Định lượng</span><span class="t-en">Verification Suite</span></span>
-        <span class="spec-val">158 Pytest · 88/88 Invariants</span>
-        <span class="spec-note"><span class="t-vi">10 cổng chất lượng G0 – G9</span><span class="t-en">10 passed quality gates G0 – G9</span></span>
+        <span class="spec-label"><span class="t-vi">Bảo Vệ Vốn Tự Động</span><span class="t-en">Built-In Capital Guard</span></span>
+        <span class="spec-val">5-Trigger Kill-Switch</span>
+        <span class="spec-note"><span class="t-vi">Tự khóa đặt lệnh khi chạm trần lỗ ngày</span><span class="t-en">Auto-locks orders when daily loss hits</span></span>
       </div>
     </div>
   </div>
 
   <!-- ========================================================================
-       SCENE 2: HỆ SINH THÁI GIAO DIỆN VLUXCHART (#gallery)
-       3D Curved Perspective + Kinetic Drag + Inner Parallax + Spotlight + Bento
+       SCENE 2: BỘ CÔNG CỤ & 11 MÀN HÌNH SẢN PHẨM (#gallery)
        ======================================================================== -->
   <section class="atlas-section" id="gallery">
     <div class="wrap atlas-head">
       <div>
         <div class="meta-tag">
           <span class="dot"></span>
-          <span class="t-vi">11 Giao diện Thực tế Wave-9 · Nắm kéo 3D quán tính &amp; Chiều sâu quang học</span>
-          <span class="t-en">11 Real Wave-9 Workspaces · 3D Curved Inertia Stream &amp; Optical Parallax</span>
+          <span class="t-vi">11 Không gian Giao dịch Thực tế · Kéo trượt 3D hoặc xem lưới toàn cảnh</span>
+          <span class="t-en">11 Live Trading Workspaces · Drag the 3D Stream or Switch to Grid View</span>
         </div>
         <h2 class="sec-title">
-          <span class="t-vi">Hệ Sinh Thái Giao Diện VluxChart.</span>
-          <span class="t-en">VluxChart Interface Ecosystem.</span>
+          <span class="t-vi">Trọn Bộ Công Cụ Trên Một Terminal.</span>
+          <span class="t-en">Every Desk Tool in One Terminal.</span>
         </h2>
       </div>
 
       <div class="atlas-controls">
         <div class="flt-tabs" id="atlasFilters" role="tablist" aria-label="Filter screens">
           <button type="button" class="flt-btn on" data-cat="all"><span class="t-vi">Tất cả (11)</span><span class="t-en">All (11)</span></button>
-          <button type="button" class="flt-btn" data-cat="flow"><span class="t-vi">Dòng lệnh &amp; MTF (5)</span><span class="t-en">Order Flow &amp; MTF (5)</span></button>
-          <button type="button" class="flt-btn" data-cat="3d"><span class="t-vi">Đa tạp 3D &amp; Quyền chọn (3)</span><span class="t-en">3D &amp; Options (3)</span></button>
-          <button type="button" class="flt-btn" data-cat="quant"><span class="t-vi">Kiểm định &amp; Rủi ro (3)</span><span class="t-en">Audit &amp; Risk (3)</span></button>
+          <button type="button" class="flt-btn" data-cat="flow"><span class="t-vi">Dòng lệnh &amp; Đa khung (5)</span><span class="t-en">Order Flow &amp; MTF (5)</span></button>
+          <button type="button" class="flt-btn" data-cat="3d"><span class="t-vi">Thanh khoản 3D &amp; Quyền chọn (3)</span><span class="t-en">3D &amp; Options (3)</span></button>
+          <button type="button" class="flt-btn" data-cat="quant"><span class="t-vi">Backtest &amp; Quản lý vốn (3)</span><span class="t-en">Backtest &amp; Risk (3)</span></button>
         </div>
 
         <div class="view-tabs" role="group" aria-label="Layout mode">
@@ -909,13 +918,13 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <article class="atlas-card gx-spot is-center" data-cat="flow" style="--i:0">
           <div class="ac-shot">
             <span class="ac-badge"><span class="t-vi">Dòng lệnh L2</span><span class="t-en">Order Flow</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_footprint.png" data-zoom-caption="01 · Footprint Clusters, Dual VPOC & Stoikov Microprice DOM">⤢</button>
-            <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint clusters, Dual VPOC, VWAP, Tick CVD, and Stoikov DOM" loading="lazy">
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_footprint.png" data-zoom-caption="01 · Biểu đồ Footprint, Hồ sơ Khối lượng Kép & Sổ lệnh L2 DOM">⤢</button>
+            <img src="assets/projects/vlux_w9_footprint.png" alt="Footprint clusters, Dual VPOC, VWAP, CVD, and L2 DOM" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Cụm Footprint, VPOC Kép &amp; Stoikov DOM</span><span class="t-en">Footprint Clusters, Dual VPOC &amp; Stoikov DOM</span></h3>
-              <p><span class="t-vi">Mất cân bằng chéo 300%, VWAP 5 dải lệch chuẩn, CVD tick thật &amp; định giá vi mô Stoikov.</span><span class="t-en">300% diagonal imbalance, 5-band VWAP, tick-exact CVD &amp; Stoikov microprice DOM.</span></p>
+              <h3><span class="t-vi">Biểu Đồ Footprint, VPOC Kép &amp; Sổ Lệnh L2</span><span class="t-en">Footprint Clusters, Dual VPOC &amp; Live L2 DOM</span></h3>
+              <p><span class="t-vi">Soi trực tiếp khối lượng mua/bán chủ động từng mức giá, vùng mất cân bằng 300% và tường lệnh chờ.</span><span class="t-en">Read exact aggressive buy/sell volume at every price level, 300% imbalances, and live order book depth.</span></p>
             </div>
             <span class="ac-num">01</span>
           </div>
@@ -924,14 +933,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 02 -->
         <article class="atlas-card gx-spot" data-cat="3d" style="--i:1">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Đa tạp 3D</span><span class="t-en">3D Manifold</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_3d_manifold.png" data-zoom-caption="02 · Split-Dock 3D Liquidity Manifold (32×36) & XAUUSDT Signals">⤢</button>
-            <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-Dock 3D Liquidity Valley Manifold alongside XAUUSDT" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Thanh khoản 3D</span><span class="t-en">3D Liquidity</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_3d_manifold.png" data-zoom-caption="02 · Bản đồ Thanh khoản 3D Chia đôi Cạnh Biểu đồ Vàng XAUUSDT">⤢</button>
+            <img src="assets/projects/vlux_w9_3d_manifold.png" alt="Split-Screen 3D Liquidity Map alongside XAUUSDT" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Thung Lũng Thanh Khoản 3D Chia Đôi</span><span class="t-en">Split-Dock 3D Liquidity Valley Manifold</span></h3>
-              <p><span class="t-vi">Lưới 32×36 thời gian × mức giá hiển thị song song cùng biểu đồ Vàng XAUUSDT &amp; 9 bộ lọc.</span><span class="t-en">32×36 time-by-price mesh docked live beside XAUUSDT with 9-filter consensus.</span></p>
+              <h3><span class="t-vi">Bản Đồ Thanh Khoản 3D Chia Đôi Màn Hình</span><span class="t-en">Split-Screen 3D Liquidity Depth Map</span></h3>
+              <p><span class="t-vi">Đặt mô hình độ sâu thanh khoản 3D ngay cạnh biểu đồ Vàng để nhận diện nhanh vùng gom lệnh lớn.</span><span class="t-en">Dock interactive 3D liquidity depth right beside XAUUSDT to spot institutional absorption zones fast.</span></p>
             </div>
             <span class="ac-num">02</span>
           </div>
@@ -940,14 +949,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 03 -->
         <article class="atlas-card gx-spot" data-cat="flow" style="--i:2">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Đa khung MTF</span><span class="t-en">Multi-Chart</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_multichart_2x2.png" data-zoom-caption="03 · 2×2 Synchronized Multi-Timeframe Footprint Workspace">⤢</button>
+            <span class="ac-badge"><span class="t-vi">Đa khung 2×2</span><span class="t-en">Multi-Chart</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_multichart_2x2.png" data-zoom-caption="03 · Bàn Giao dịch Đa Khung 2×2 Đồng Bộ (5m · 15m · 1h · 1m)">⤢</button>
             <img src="assets/projects/vlux_w9_multichart_2x2.png" alt="2x2 Synchronized 4-pane Order Flow Grid" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Không Gian Đa Biểu Đồ 2×2 Đồng Bộ</span><span class="t-en">2×2 Synchronized Multi-Timeframe Grid</span></h3>
-              <p><span class="t-vi">Đồng bộ nhân quả 5m · 15m · 1h · 1m không rò rỉ tương lai kèm khóa an toàn thực thi.</span><span class="t-en">Zero-leakage causal rollup across 5m · 15m · 1h · 1m with fail-closed order lock.</span></p>
+              <h3><span class="t-vi">Bàn Giao Dịch Đa Khung 2×2 Đồng Bộ</span><span class="t-en">Synchronized 2×2 Multi-Timeframe Desk</span></h3>
+              <p><span class="t-vi">Quan sát cùng lúc 4 khung 5m · 15m · 1h · 1m với con trỏ đồng bộ và nút đặt lệnh có chốt khóa an toàn.</span><span class="t-en">Monitor 5m · 15m · 1h · 1m side by side with synced crosshairs and a safety-locked order ticket.</span></p>
             </div>
             <span class="ac-num">03</span>
           </div>
@@ -957,13 +966,13 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <article class="atlas-card gx-spot" data-cat="3d" style="--i:3">
           <div class="ac-shot">
             <span class="ac-badge"><span class="t-vi">Quyền chọn 3D</span><span class="t-en">Options 3D</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_vol_surface_svi.png" data-zoom-caption="04 · 3D SVI Volatility Surface, IV Smile & Skew (2,562 Live Contracts)">⤢</button>
-            <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D SVI Volatility Surface, IV Walls, IV Smile, and Skew" loading="lazy">
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_vol_surface_svi.png" data-zoom-caption="04 · Không gian Biến động Quyền chọn 3D & Cản IV (2.562 Hợp đồng)">⤢</button>
+            <img src="assets/projects/vlux_w9_vol_surface_svi.png" alt="3D Options Volatility Surface, IV Walls, IV Smile, and Skew" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Bề Mặt Biến Động SVI 3D &amp; Độ Lệch IV</span><span class="t-en">3D SVI Implied Volatility Surface &amp; Skew</span></h3>
-              <p><span class="t-vi">Nội suy đường cong SVI Smile, Vanna/Charm &amp; tường biến động trên 2.562 hợp đồng sống.</span><span class="t-en">Live SVI smile curve, Vanna/Charm flows &amp; IV walls across 2,562 active contracts.</span></p>
+              <h3><span class="t-vi">Không Gian Biến Động Quyền Chọn 3D</span><span class="t-en">3D Options Volatility &amp; Skew Scanner</span></h3>
+              <p><span class="t-vi">Theo dõi trực tiếp 2.562 hợp đồng quyền chọn đang mở để thấy ngay kỳ hạn nào đang bị định giá cao bất thường.</span><span class="t-en">Scan 2,562 live options contracts in 3D to see implied volatility walls, smile curves, and put/call skew.</span></p>
             </div>
             <span class="ac-num">04</span>
           </div>
@@ -972,14 +981,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 05 -->
         <article class="atlas-card gx-spot" data-cat="flow" style="--i:4">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Kinh tế lượng</span><span class="t-en">Econometrics</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_ffd_bns_tpo.png" data-zoom-caption="05 · FFD-Z Stationary Series, BNS Jump Volatility & Steidlmayer TPO">⤢</button>
-            <img src="assets/projects/vlux_w9_ffd_bns_tpo.png" alt="Fractional Differentiation FFD-Z, BNS Jump Volatility, and TPO Profile" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Market Profile</span><span class="t-en">TPO &amp; Spikes</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_ffd_bns_tpo.png" data-zoom-caption="05 · Hồ sơ Thị trường TPO, Xung lượng Dòng tiền & Bộ lọc Nhảy giá">⤢</button>
+            <img src="assets/projects/vlux_w9_ffd_bns_tpo.png" alt="TPO Market Profile, Momentum Z-Score, and Price Jump Detector" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Vi Phân Phân Số FFD-Z, BNS-JV &amp; Hồ Sơ TPO</span><span class="t-en">Fractional Diff FFD-Z, BNS Jump Vol &amp; TPO</span></h3>
-              <p><span class="t-vi">Chuỗi dừng López de Prado (d=0.35/0.45), tách nhảy giá BNS &amp; cấu trúc chữ cái TPO.</span><span class="t-en">López de Prado stationary FFD-Z, BNS jump-diffusion split &amp; Steidlmayer TPO letters.</span></p>
+              <h3><span class="t-vi">Hồ Sơ Thị Trường TPO &amp; Cảnh Báo Giật Giá</span><span class="t-en">TPO Market Profile &amp; Jump Alert Panes</span></h3>
+              <p><span class="t-vi">Kết hợp biểu đồ chữ cái TPO (vùng giá trị 70%, Single Prints) với bộ đo cú giật giá đột ngột khi tin ra.</span><span class="t-en">Combine classic TPO letter profiles and Single Prints with real-time price-jump and momentum gauges.</span></p>
             </div>
             <span class="ac-num">05</span>
           </div>
@@ -988,14 +997,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 06 -->
         <article class="atlas-card gx-spot" data-cat="quant" style="--i:5">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Xác suất</span><span class="t-en">Stochastic</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_monte_carlo_1000.png" data-zoom-caption="06 · 1,000-Scenario Causal Monte Carlo & Deep MTF Studio">⤢</button>
-            <img src="assets/projects/vlux_w9_monte_carlo_1000.png" alt="1,000-Scenario Causal Stochastic Studio & P25-P75 Forecast Fan" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Biên độ dự phóng</span><span class="t-en">Range Studio</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_monte_carlo_1000.png" data-zoom-caption="06 · Studio Phóng chiếu 1.000 Kịch bản Biên độ Giá">⤢</button>
+            <img src="assets/projects/vlux_w9_monte_carlo_1000.png" alt="1,000-Scenario Price Range Fan Studio" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Studio Tái Lấy Mẫu 1.000 Kịch Bản Nhân Quả</span><span class="t-en">1,000-Scenario Causal Monte Carlo Studio</span></h3>
-              <p><span class="t-vi">Quạt phân vị xác suất [P25–P75] tái lấy mẫu từ lịch sử thật và neo trực tiếp về VPOC.</span><span class="t-en">Historical bootstrap quantile fan [P25–P75] anchored to live session VPOC.</span></p>
+              <h3><span class="t-vi">Studio Phóng Chiếu 1.000 Kịch Bản Biên Độ</span><span class="t-en">1,000-Scenario Price Range Fan</span></h3>
+              <p><span class="t-vi">Vẽ vùng biên độ dao động khả dĩ [P25–P75] dựa trên dữ liệu lịch sử thật, hỗ trợ đặt chốt lời và cắt lỗ hợp lý.</span><span class="t-en">Project realistic [P25–P75] session price envelopes from historical market moves to size targets and stops.</span></p>
             </div>
             <span class="ac-num">06</span>
           </div>
@@ -1005,13 +1014,13 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <article class="atlas-card gx-spot" data-cat="3d" style="--i:6">
           <div class="ac-shot">
             <span class="ac-badge"><span class="t-vi">Tường Gamma</span><span class="t-en">Dealer GEX</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_options_gex.png" data-zoom-caption="07 · Multi-Exchange Dealer Gamma Exposure (2,558 Active Contracts)">⤢</button>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_options_gex.png" data-zoom-caption="07 · Bản đồ Tường Gamma Đa Sàn (Deribit · Bybit · OKX · Binance)">⤢</button>
             <img src="assets/projects/vlux_w9_options_gex.png" alt="Multi-Exchange Options Gamma Exposure across Deribit, Bybit, OKX, Binance" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Phân Bổ Gamma Nhà Cái Đa Sàn (GEX)</span><span class="t-en">Multi-Exchange Dealer Gamma Exposure (GEX)</span></h3>
-              <p><span class="t-vi">Tổng hợp Deribit, Bybit, OKX &amp; Binance định vị Call/Put Wall, Gamma Flip và Max Pain.</span><span class="t-en">Aggregating Deribit, Bybit, OKX &amp; Binance for Call/Put Walls, Gamma Flip &amp; Max Pain.</span></p>
+              <h3><span class="t-vi">Bản Đồ Tường Gamma Đa Sàn (GEX)</span><span class="t-en">Multi-Exchange Gamma Walls (GEX)</span></h3>
+              <p><span class="t-vi">Gộp dữ liệu từ Deribit, Bybit, OKX &amp; Binance để chỉ rõ cản trên Call Wall, đệm dưới Put Wall và vùng Max Pain.</span><span class="t-en">Merge Deribit, Bybit, OKX &amp; Binance options books to pinpoint Call Walls, Put Walls, Gamma Flip, and Max Pain.</span></p>
             </div>
             <span class="ac-num">07</span>
           </div>
@@ -1020,14 +1029,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 08 -->
         <article class="atlas-card gx-spot" data-cat="quant" style="--i:7">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Cổng G9</span><span class="t-en">Gate G9 Audit</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_honest_backtest.png" data-zoom-caption="08 · Gate G9 Zero-Illusion Causal Backtester & DSR Sweep (8,001 Real Bars)">⤢</button>
-            <img src="assets/projects/vlux_w9_honest_backtest.png" alt="Zero-Illusion Causal Order Flow Backtester & DSR Sweep" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Backtest thực tế</span><span class="t-en">Backtester</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_honest_backtest.png" data-zoom-caption="08 · Trình Backtest Chiến lược Khấu trừ Đủ Phí Sàn & Trượt Giá">⤢</button>
+            <img src="assets/projects/vlux_w9_honest_backtest.png" alt="Realistic Order Flow Strategy Backtester with Fee & Slippage Deduction" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Kiểm Định Nhân Quả G9 &amp; Thác Phí TCA</span><span class="t-en">Gate G9 Zero-Illusion Causal Backtester</span></h3>
-              <p><span class="t-vi">Khớp lệnh Open[t+1], quy tắc SL-First, khấu trừ TCA thực tế, PSR/DSR &amp; Purged K-Fold.</span><span class="t-en">Open[t+1] execution, SL-First tie-break, post-TCA PnL, PSR/DSR &amp; Purged K-Fold OOS.</span></p>
+              <h3><span class="t-vi">Trình Backtest Tính Đủ Phí Sàn &amp; Trượt Giá</span><span class="t-en">Fee-Adjusted Strategy Backtester</span></h3>
+              <p><span class="t-vi">Kiểm tra lại ý tưởng giao dịch trên 8.000+ nến thật với đầy đủ phí hoa hồng, spread và trượt giá thực tế.</span><span class="t-en">Test order flow setups across 8,000+ historical bars with real exchange fees, spread, and slippage deducted.</span></p>
             </div>
             <span class="ac-num">08</span>
           </div>
@@ -1036,14 +1045,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 09 -->
         <article class="atlas-card gx-spot" data-cat="flow" style="--i:8">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Nến phi thời gian</span><span class="t-en">AST Studio</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_instrument_studio.png" data-zoom-caption="09 · Instrument Studio: Safe AST SYNTH:* Spreads & Non-Time Bars">⤢</button>
-            <img src="assets/projects/vlux_w9_instrument_studio.png" alt="Instrument Studio Range/Volume/Tick Bars and Safe AST Synthetic Spreads" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Tạo cặp riêng</span><span class="t-en">Custom Pairs</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_instrument_studio.png" data-zoom-caption="09 · Instrument Studio: Tự tạo Cặp Chênh lệch & Nến Range / Volume / Tick">⤢</button>
+            <img src="assets/projects/vlux_w9_instrument_studio.png" alt="Instrument Studio Range/Volume/Tick Bars and Custom Spread Builder" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Instrument Studio &amp; Công Thức AST SYNTH:*</span><span class="t-en">Instrument Studio &amp; Safe AST SYNTH:*</span></h3>
-              <p><span class="t-vi">Biên dịch cặp chênh lệch đa chân không dùng eval() và nến Range / Volume / Tick.</span><span class="t-en">Zero-eval recursive-descent synthetic spread builder &amp; Range / Volume / Tick bars.</span></p>
+              <h3><span class="t-vi">Tự Tạo Cặp Tỷ Giá &amp; Nến Range / Volume / Tick</span><span class="t-en">Custom Spread Builder &amp; Non-Time Bars</span></h3>
+              <p><span class="t-vi">Ghép nhanh biểu đồ chênh lệch liên sàn (như Vàng MT5 trừ Vàng Crypto) và lọc nhiễu sideway bằng nến theo khối lượng.</span><span class="t-en">Build custom cross-market spreads (e.g. XAUUSD − XAUUSDT) and filter sideways chop with Range, Volume, or Tick bars.</span></p>
             </div>
             <span class="ac-num">09</span>
           </div>
@@ -1052,14 +1061,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 10 -->
         <article class="atlas-card gx-spot" data-cat="quant" style="--i:9">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Quản trị rủi ro</span><span class="t-en">Risk Guard</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_risk_governance.png" data-zoom-caption="10 · Risk Manager & Persisted 5-Trigger Fail-Closed Kill-Switch">⤢</button>
-            <img src="assets/projects/vlux_w9_risk_governance.png" alt="Persisted 5-Trigger Kill-Switch and Grossman-Zhou Kelly Risk Governance" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Khóa bảo vệ vốn</span><span class="t-en">Risk Guard</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_risk_governance.png" data-zoom-caption="10 · Quản lý Vốn Tự động & Công tắc Ngắt Lệnh 5 Tầng (Kill-Switch)">⤢</button>
+            <img src="assets/projects/vlux_w9_risk_governance.png" alt="5-Trigger Kill-Switch and Daily Loss Risk Manager" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">Đệm Rủi Ro Kelly &amp; Khóa Cứng 5 Tầng</span><span class="t-en">Grossman-Zhou Kelly &amp; 5-Trigger Kill-Switch</span></h3>
-              <p><span class="t-vi">Kiểm soát sụt giảm HWM, giới hạn lỗ ngày &amp; chốt khóa Fail-Closed bền vững trên đĩa.</span><span class="t-en">HWM trailing drawdown cap, daily loss limit &amp; disk-persisted Fail-Closed latch.</span></p>
+              <h3><span class="t-vi">Quản Lý Vốn &amp; Công Tắc Khóa Lệnh 5 Tầng</span><span class="t-en">Daily Loss Cap &amp; 5-Trigger Kill-Switch</span></h3>
+              <p><span class="t-vi">Chống gồng lỗ và vào lệnh quá tay: tự động đóng vị thế khẩn cấp và khóa nút Buy/Sell ngay khi chạm hạn mức lỗ ngày.</span><span class="t-en">Stop revenge trading automatically: enforce daily loss limits, trailing drawdown caps, and one-click emergency flatten.</span></p>
             </div>
             <span class="ac-num">10</span>
           </div>
@@ -1068,14 +1077,14 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <!-- 11 -->
         <article class="atlas-card gx-spot" data-cat="flow" style="--i:10">
           <div class="ac-shot">
-            <span class="ac-badge"><span class="t-vi">Dòng lệnh Vàng</span><span class="t-en">Gold Flow</span></span>
-            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_gold_signals.png" data-zoom-caption="11 · XAUUSDT-GOLD Multi-Band VWAP & 9-Filter Non-Advisory Consensus">⤢</button>
-            <img src="assets/projects/vlux_w9_gold_signals.png" alt="XAUUSDT Gold Multi-Band VWAP and Non-Advisory Stand-Aside Consensus" loading="lazy">
+            <span class="ac-badge"><span class="t-vi">Chuyên biệt Vàng</span><span class="t-en">Gold Desk</span></span>
+            <button type="button" class="ac-zoom-corner" data-zoom-src="assets/projects/vlux_w9_gold_signals.png" data-zoom-caption="11 · Không gian Giao dịch Vàng XAUUSDT & Bộ Chấm Điểm 9 Tiêu Chí">⤢</button>
+            <img src="assets/projects/vlux_w9_gold_signals.png" alt="XAUUSDT Gold Multi-Band VWAP and 9-Filter Checklist" loading="lazy">
           </div>
           <div class="ac-body">
             <div class="ac-txt">
-              <h3><span class="t-vi">XAUUSDT-GOLD Đa Dải VWAP &amp; Kỷ Luật Đứng Ngoài</span><span class="t-en">XAUUSDT-GOLD Multi-Band VWAP &amp; Discipline</span></h3>
-              <p><span class="t-vi">Dải lệch chuẩn ±1σ/±2σ trực tiếp và cơ chế tự động đứng ngoài khi thiếu lợi thế ròng.</span><span class="t-en">Live ±1σ/±2σ session bands and disciplined stand-aside consensus when edge is absent.</span></p>
+              <h3><span class="t-vi">Bàn Giao Dịch Vàng (XAU) &amp; Bộ Lọc 9 Tiêu Chí</span><span class="t-en">Gold (XAU) VWAP Bands &amp; 9-Point Checklist</span></h3>
+              <p><span class="t-vi">Hệ thống dải VWAP phiên kết hợp bảng kiểm tra 9 điều kiện dòng tiền — chủ động nhắc đứng ngoài khi sóng nhiễu.</span><span class="t-en">Multi-band session VWAP paired with a live 9-condition checklist that tells you when to stay flat in choppy sessions.</span></p>
             </div>
             <span class="ac-num">11</span>
           </div>
@@ -1113,34 +1122,34 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
         <div>
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Video Thực Thi 60 FPS &amp; Rèm Kéo Đối Chiếu Trực Tiếp</span>
-            <span class="t-en">60 FPS Execution Capture &amp; Interactive Split Curtain</span>
+            <span class="t-vi">Quay trực tiếp trên ứng dụng thật · Vận hành mượt 60 FPS</span>
+            <span class="t-en">Captured Live from the Desktop App · Locked 60 FPS</span>
           </div>
           <h2 class="sec-title" style="margin:0">
-            <span class="t-vi">Trình Diễn &amp; Đối Chiếu Không Gian.</span>
-            <span class="t-en">Live Execution &amp; Split Comparator.</span>
+            <span class="t-vi">Xem Thực Tế &amp; Kéo Rèm So Sánh.</span>
+            <span class="t-en">Watch Live Action &amp; Compare Views.</span>
           </h2>
         </div>
 
         <div class="demo-toolbar">
           <div class="pair-tabs" id="pairTabs" role="tablist" aria-label="Comparison pairs">
             <button type="button" class="pair-btn on" data-pair="0">
-              <span class="t-vi">1 · Nến ↔ Footprint</span><span class="t-en">1 · Candles ↔ Footprint</span>
+              <span class="t-vi">1 · Nến thường ↔ Cụm Footprint</span><span class="t-en">1 · Standard Chart ↔ Footprint</span>
             </button>
             <button type="button" class="pair-btn" data-pair="1">
-              <span class="t-vi">2 · FFD/TPO ↔ Đa tạp 3D</span><span class="t-en">2 · FFD/TPO ↔ 3D Manifold</span>
+              <span class="t-vi">2 · Hồ sơ TPO 2D ↔ Thanh khoản 3D</span><span class="t-en">2 · 2D TPO ↔ 3D Liquidity</span>
             </button>
             <button type="button" class="pair-btn" data-pair="2">
-              <span class="t-vi">3 · SVI Vol 3D ↔ Backtest G9</span><span class="t-en">3 · SVI Vol 3D ↔ G9 Audit</span>
+              <span class="t-vi">3 · Quyền chọn 3D ↔ Bảng Backtest</span><span class="t-en">3 · 3D Options ↔ Backtester</span>
             </button>
           </div>
 
           <div class="demo-mode-tabs" role="tablist" aria-label="Demo display mode">
             <button type="button" class="demo-mode-btn on" data-mode="video" role="tab" aria-selected="true">
-              <span class="t-vi">▶ Video 60 FPS</span><span class="t-en">▶ 60 FPS Video</span>
+              <span class="t-vi">▶ Video thực tế 60 FPS</span><span class="t-en">▶ 60 FPS Walkthrough</span>
             </button>
             <button type="button" class="demo-mode-btn" data-mode="split" role="tab" aria-selected="false">
-              <span class="t-vi">⇔ Rèm Kéo So Sánh</span><span class="t-en">⇔ Drag Split Curtain</span>
+              <span class="t-vi">⇔ Kéo Rèm So Sánh</span><span class="t-en">⇔ Drag Split Curtain</span>
             </button>
           </div>
         </div>
@@ -1155,8 +1164,8 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
       <div class="split-wiper" id="splitWiper" aria-label="Drag left or right to compare VluxChart workspaces">
         <img class="split-img" id="splitRightImg" src="assets/projects/vlux_w9_footprint.png" alt="Right comparison workspace" draggable="false">
         <img class="split-img split-before" id="splitLeftImg" src="assets/projects/vlux_w9_gold_signals.png" alt="Left comparison workspace" draggable="false">
-        <span class="split-tag left" id="splitLeftTag">Trái · Nến Chuẩn &amp; Dải VWAP</span>
-        <span class="split-tag right" id="splitRightTag">Phải · Cụm Footprint &amp; Stoikov DOM</span>
+        <span class="split-tag left" id="splitLeftTag">Trái · Biểu Đồ Nến &amp; Dải VWAP</span>
+        <span class="split-tag right" id="splitRightTag">Phải · Cụm Lệnh Footprint &amp; Sổ Lệnh L2</span>
         <div class="split-handle" aria-hidden="true">
           <div class="split-knob">⇄</div>
         </div>
@@ -1164,156 +1173,116 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
     </section>
 
     <!-- ======================================================================
-         SCENE 4: COMPACT BENCHMARK MATRIX + COLLAPSIBLE DOSSIER DRAWER
+         SCENE 4: 3 PRODUCT EDITIONS (PILOT · PRO · QUANT) & LAUNCH CTA
          ====================================================================== -->
-    <section class="research-section gx-spot" id="research">
-      <div class="rs-top">
+    <section class="editions-section" id="editions">
+      <div class="ed-head">
         <div>
           <div class="meta-tag">
             <span class="dot"></span>
-            <span class="t-vi">Đo Đạc Thực Nghiệm Từ Mã Nguồn · 0% Bịa Đặt</span>
-            <span class="t-en">Codebase-Verified Telemetry · Zero Fabrication</span>
+            <span class="t-vi">3 Cấp Độ Không Gian Làm Việc · Chọn Đúng Nhu Cầu Giao Dịch</span>
+            <span class="t-en">3 Built-In Workspace Tiers · Tailored to Your Trading Style</span>
           </div>
           <h2 class="sec-title" style="margin:0">
-            <span class="t-vi">Chuẩn Kiểm Định Cổng G0 – G9.</span>
-            <span class="t-en">Gates G0 – G9 Verification Matrix.</span>
+            <span class="t-vi">Phiên Bản Sản Phẩm VluxChart.</span>
+            <span class="t-en">VluxChart Product Editions.</span>
           </h2>
         </div>
-        <a class="btn" data-mag href="assets/projects/VLUXCHART_RESEARCH_REPORT.md" target="_blank" download="VLUXCHART_RESEARCH_REPORT.md">
-          <span class="t-vi">Tải Báo Cáo Kỹ Thuật (.MD)</span><span class="t-en">Download Technical Report (.MD)</span>
-          <i>↓</i>
-        </a>
       </div>
 
-      <div class="bench-bento">
-        <div class="bb-card">
-          <span class="bb-k">Gate G3 Binance</span>
-          <span class="bb-v">0.0000%</span>
-          <span class="bb-s"><span class="t-vi">Sai lệch khối lượng</span><span class="t-en">Volume variance</span></span>
-        </div>
-        <div class="bb-card">
-          <span class="bb-k">VIS-011 Culling</span>
-          <span class="bb-v">98.28%</span>
-          <span class="bb-s"><span class="t-vi">40.000 ô @ DPR 2</span><span class="t-en">40,000 cells @ DPR 2</span></span>
-        </div>
-        <div class="bb-card">
-          <span class="bb-k">Canvas Render p50</span>
-          <span class="bb-v">0.0087 ms</span>
-          <span class="bb-s">p95 = 0.2411 ms · −0.73 MB</span>
-        </div>
-        <div class="bb-card">
-          <span class="bb-k">Rust Core Burst</span>
-          <span class="bb-v">18,450 tx/s</span>
-          <span class="bb-s">p50 = 0.18 ms · 0 byte loss</span>
-        </div>
-        <div class="bb-card">
-          <span class="bb-k">Bar Governor</span>
-          <span class="bb-v">3.5 µs</span>
-          <span class="bb-s"><span class="t-vi">Cập nhật nội nến O(1)</span><span class="t-en">O(1) intra-bar commit</span></span>
-        </div>
-        <div class="bb-card">
-          <span class="bb-k">Automated Audit</span>
-          <span class="bb-v">158 · 88/88</span>
-          <span class="bb-s"><span class="t-vi">Pytest &amp; Bất biến toán</span><span class="t-en">Pytest &amp; Math invariants</span></span>
-        </div>
+      <div class="ed-grid">
+        <!-- PILOT -->
+        <article class="ed-card gx-spot">
+          <div class="ed-top">
+            <span class="ed-tier">PILOT EDITION</span>
+            <span class="ed-pill"><span class="t-vi">Nền tảng cốt lõi</span><span class="t-en">Core Order Flow</span></span>
+          </div>
+          <h3 class="ed-title"><span class="t-vi">Giao Dịch Dòng Lệnh Cơ Bản</span><span class="t-en">Essential Order Flow Desk</span></h3>
+          <p class="ed-desc">
+            <span class="t-vi">Đầy đủ công cụ đọc cụm nến khớp lệnh, vùng giá trị phiên và luồng dữ liệu thời gian thực gọn nhẹ.</span>
+            <span class="t-en">Clean, fast real-time footprint charting and volume profiling for everyday futures and crypto traders.</span>
+          </p>
+          <ul class="ed-list">
+            <li><span class="t-vi"><strong>Biểu đồ Footprint Bid × Ask</strong> kèm phát hiện mất cân bằng 300% &amp; nPOC</span><span class="t-en"><strong>Bid × Ask Footprint charts</strong> with 300% diagonal imbalance &amp; nPOC tracking</span></li>
+            <li><span class="t-vi"><strong>Volume Profile phiên</strong> (VAH / VAL / POC), VWAP 5 dải &amp; CVD trực tiếp</span><span class="t-en"><strong>Session Volume Profile</strong> (VAH / VAL / POC), 5-band VWAP &amp; live CVD</span></li>
+            <li><span class="t-vi">Kết nối sẵn <strong>Binance Futures, Bybit Linear</strong> &amp; giá CME trực tiếp (ES, NQ, GC, CL)</span><span class="t-en">Built-in <strong>Binance Futures, Bybit Linear</strong> &amp; live CME futures feeds (ES, NQ, GC, CL)</span></li>
+            <li><span class="t-vi">Kiểm tra phần cứng GPU tự động, khởi động nhanh dưới <strong>0.3 giây</strong></span><span class="t-en">Automatic GPU check with native Windows startup under <strong>0.3 seconds</strong></span></li>
+          </ul>
+        </article>
+
+        <!-- PRO -->
+        <article class="ed-card featured gx-spot">
+          <div class="ed-top">
+            <span class="ed-tier">PRO EDITION</span>
+            <span class="ed-pill"><span class="t-vi">Dành cho Day Trader</span><span class="t-en">Most Popular</span></span>
+          </div>
+          <h3 class="ed-title"><span class="t-vi">Đa Biểu Đồ, Vàng MT5 &amp; Quyền Chọn</span><span class="t-en">Multi-Chart, Gold MT5 &amp; Options</span></h3>
+          <p class="ed-desc">
+            <span class="t-vi">Mở khóa trọn bộ không gian 2×2, cầu nối MetaTrader 5, tường Gamma quyền chọn và khóa bảo vệ vốn.</span>
+            <span class="t-en">Full multi-timeframe workspace, live MetaTrader 5 Gold bridge, options gamma walls, and automated risk lock.</span>
+          </p>
+          <ul class="ed-list">
+            <li><span class="t-vi">Bao gồm toàn bộ bản <strong>PILOT</strong> + <strong>Bàn giao dịch đa khung 2×2</strong> đồng bộ</span><span class="t-en">Everything in <strong>PILOT</strong> plus the synchronized <strong>2×2 Multi-Chart Desk</strong></span></li>
+            <li><span class="t-vi"><strong>Cầu nối trực tiếp MetaTrader 5</strong> trên Windows cho Vàng (XAUUSD) &amp; Forex</span><span class="t-en"><strong>Direct MetaTrader 5 Windows bridge</strong> for live XAUUSD Gold &amp; FX ticks</span></li>
+            <li><span class="t-vi"><strong>Bản đồ Tường Gamma (GEX)</strong> đa sàn, bề mặt quyền chọn 3D, FRVP &amp; Hồ sơ TPO</span><span class="t-en"><strong>Multi-exchange Gamma Walls (GEX)</strong>, 3D options volatility surface, FRVP &amp; TPO</span></li>
+            <li><span class="t-vi"><strong>Công tắc 5-Trigger Kill-Switch</strong> tự khóa đặt lệnh khi chạm trần lỗ ngày</span><span class="t-en"><strong>5-Trigger Kill-Switch</strong> auto-locking orders when daily drawdown limits hit</span></li>
+          </ul>
+        </article>
+
+        <!-- QUANT -->
+        <article class="ed-card gx-spot">
+          <div class="ed-top">
+            <span class="ed-tier">QUANT DESK</span>
+            <span class="ed-pill"><span class="t-vi">Chuyên sâu &amp; Prop</span><span class="t-en">Prop &amp; Custom</span></span>
+          </div>
+          <h3 class="ed-title"><span class="t-vi">Sổ Lệnh CME L3 &amp; Thiết Kế Chiến Lược</span><span class="t-en">CME L3 Depth &amp; Strategy Studio</span></h3>
+          <p class="ed-desc">
+            <span class="t-vi">Dành cho bàn giao dịch cần dữ liệu từng lệnh chờ CME Globex, tự tạo cặp chênh lệch và backtest sát phí thật.</span>
+            <span class="t-en">Built for prop traders needing full CME Level-3 order queues, custom synthetic spreads, and fee-adjusted backtesting.</span>
+          </p>
+          <ul class="ed-list">
+            <li><span class="t-vi">Bao gồm toàn bộ bản <strong>PRO</strong> + kết nối khóa riêng <strong>CME Globex L3</strong> (Databento, dxFeed, Rithmic)</span><span class="t-en">Everything in <strong>PRO</strong> plus BYOK <strong>CME Globex L3</strong> (Databento, dxFeed, Rithmic)</span></li>
+            <li><span class="t-vi"><strong>Instrument Studio</strong> tự ghép cặp tỷ giá lai (SYNTH:*) &amp; nến Range / Volume / Tick</span><span class="t-en"><strong>Instrument Studio</strong> custom spread builder (SYNTH:*) &amp; Range / Volume / Tick bars</span></li>
+            <li><span class="t-vi"><strong>5 bản đồ thanh khoản 3D</strong> &amp; Studio phóng chiếu 1.000 kịch bản biên độ giá</span><span class="t-en"><strong>5 interactive 3D liquidity maps</strong> &amp; 1,000-scenario price range studio</span></li>
+            <li><span class="t-vi"><strong>Trình Backtest thực chiến</strong> khấu trừ đầy đủ phí hoa hồng, spread &amp; trượt giá</span><span class="t-en"><strong>Realistic Strategy Backtester</strong> with full exchange fee, spread &amp; slippage deduction</span></li>
+          </ul>
+        </article>
       </div>
 
-      <div class="gate-strip" aria-label="Passed Quality Gates">
-        <span class="gt-badge"><i></i> G0 Source Schema</span>
-        <span class="gt-badge"><i></i> G1 Rust Workspace</span>
-        <span class="gt-badge"><i></i> G2 WAL CRC32</span>
-        <span class="gt-badge"><i></i> G3 0.0000% Reconciliation</span>
-        <span class="gt-badge"><i></i> G4 Tauri 2 DTO</span>
-        <span class="gt-badge"><i></i> G5 98.6% Culling</span>
-        <span class="gt-badge"><i></i> G6 Zero-Secret Scan</span>
-        <span class="gt-badge"><i></i> G7 Pilot Signoff</span>
-        <span class="gt-badge"><i></i> G8 HWID SHA-256 + CME L3 + DPAPI</span>
-        <span class="gt-badge"><i></i> G9 20 Red-Team Guardrails</span>
-        <span class="gt-badge"><i></i> Wave-9 Epoch-3 SHA-256 Lock</span>
-        <span class="gt-badge"><i></i> 21 PDF Monographs (~520p)</span>
+      <div class="sys-strip" aria-label="Supported Connections and System Specs">
+        <span class="sys-label"><span class="t-vi">Tương thích &amp; Bảo mật:</span><span class="t-en">Platform &amp; Security:</span></span>
+        <span class="sys-chip"><i></i> Windows 10 / 11 (64-bit)</span>
+        <span class="sys-chip"><i></i> Binance Futures &amp; Bybit</span>
+        <span class="sys-chip"><i></i> Deribit &amp; OKX Options</span>
+        <span class="sys-chip"><i></i> MetaTrader 5 Bridge</span>
+        <span class="sys-chip"><i></i> CME Globex (Databento · dxFeed · Rithmic)</span>
+        <span class="sys-chip"><i></i> <span class="t-vi">Khóa API mã hóa cục bộ Windows DPAPI</span><span class="t-en">Local Windows DPAPI Key Encryption</span></span>
       </div>
 
-      <details class="spec-drawer" id="specDrawer">
-        <summary>
-          <span>
-            <span class="t-vi">Hồ Sơ Kiến Trúc, Công Thức Bất Biến &amp; Tài Liệu Tham Khảo Đầy Đủ (Wave-9)</span>
-            <span class="t-en">Full Architecture, Mathematical Invariants &amp; References Dossier (Wave-9)</span>
-          </span>
-          <span class="sd-toggle-pill">
-            <span class="t-vi">+ Mở chi tiết</span><span class="t-en">+ Expand Specs</span>
-          </span>
-        </summary>
-
-        <div class="sd-body">
-          <div class="rpt-nav" role="tablist">
-            <button class="rpt-tab on" role="tab" aria-selected="true" data-tab="tab-contrib">
-              <span>01</span><span class="t-vi">8 Đóng góp Kỹ thuật</span><span class="t-en">8 Core Contributions</span>
-            </button>
-            <button class="rpt-tab" role="tab" aria-selected="false" data-tab="tab-stack">
-              <span>02</span><span class="t-vi">Công nghệ &amp; Đường ống</span><span class="t-en">Tech Stack &amp; Pipeline</span>
-            </button>
-            <button class="rpt-tab" role="tab" aria-selected="false" data-tab="tab-refs">
-              <span>03</span><span class="t-vi">Tuyên ngôn &amp; Tài liệu</span><span class="t-en">Integrity &amp; References</span>
-            </button>
-          </div>
-
-          <div class="rpt-panel on" id="tab-contrib">
-            <div class="rpt-block">
-              <h4><span class="t-vi">8 Đóng Góp Kỹ Thuật Đã Kiểm Chứng Trong Mã Nguồn</span><span class="t-en">8 Codebase-Verified Engineering Contributions</span></h4>
-              <div class="math-box">TotalVolume ≡ BuyVolume + SellVolume + UnknownVolume &nbsp;·&nbsp; G3 Variance = 0.0000%</div>
-              <p><span class="t-vi">1. <strong>Số học cố định 64/128-bit (PriceTicks / ScaledQuantity):</strong> Loại bỏ hoàn toàn trôi số IEEE-754 trên cả nến thời gian và nến phi thời gian.<br>
-              2. <strong>31 chỉ báo vi cấu trúc &amp; kinh tế lượng:</strong> Footprint Imbalance 300%, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, FFD-Z (d=0.35/0.45) và BNS-JV.<br>
-              3. <strong>CME Globex L3 MBO 2 tầng:</strong> OHLCV trực tiếp miễn phí (ES, NQ, GC, CL, 6E) + BYOK Databento GLBX.MDP3 (CRAM-SHA256, khóa mã hóa bằng Windows DPAPI), dxFeed &amp; Rithmic.<br>
-              4. <strong>Nến Range/Volume/Tick &amp; SYNTH:* AST:</strong> Trình biên dịch đệ quy an toàn, tuyệt đối không dùng eval().<br>
-              5. <strong>Quyền chọn đa sàn &amp; OPRA/CBOE Gold Options Rust thuần:</strong> Định vị Call/Put Walls, Gamma Flip, Vanna/Charm và đường cong SVI.<br>
-              6. <strong>5 bề mặt đa tạp 3D &amp; Studio 1.000 kịch bản:</strong> Điều tiết worker 4Hz cùng khoảng dự báo hiệu chuẩn VS-CQR + ACI.<br>
-              7. <strong>Gate G9 Red-Team &amp; Epoch-3 Guardian:</strong> Khớp Open[t+1], SL-First, TCA 1 vòng, PSR/DSR, Purged K-Fold và khóa chuỗi băm SHA-256.<br>
-              8. <strong>Desktop Login-Only gắn HWID SHA-256:</strong> Khóa 30s sau 5 lần sai, phân quyền 3 cấp (PILOT / PRO / QUANT) &amp; Bootstrapper &lt;300 ms.</span>
-              <span class="t-en">1. <strong>64/128-bit Fixed-Point Math (PriceTicks / ScaledQuantity):</strong> Zero IEEE-754 drift across time and non-time bars.<br>
-              2. <strong>31 Microstructure &amp; Econometric Indicators:</strong> Footprint 300% Imbalance, 24-bin VP, FRVP, TPO, 5-band VWAP, AVWAP, Stoikov DOM, FFD-Z (d=0.35/0.45), and BNS-JV.<br>
-              3. <strong>2-Tier CME Globex L3 MBO:</strong> Free live OHLCV (ES, NQ, GC, CL, 6E) + BYOK Databento GLBX.MDP3 (CRAM-SHA256, Windows DPAPI encrypted secrets), dxFeed &amp; Rithmic.<br>
-              4. <strong>Range/Volume/Tick Bars &amp; Safe AST SYNTH:*:</strong> Recursive-descent formula engine with zero eval().<br>
-              5. <strong>Multi-Venue Crypto &amp; Rust-Native OPRA/CBOE Gold Options:</strong> Live Call/Put Walls, Gamma Flip, Vanna/Charm, and SVI smile.<br>
-              6. <strong>5× 3D Manifolds &amp; 1,000-Scenario Studio:</strong> 4Hz worker-throttled meshes plus VS-CQR + ACI reference intervals.<br>
-              7. <strong>Gate G9 Red-Team &amp; Epoch-3 Guardian:</strong> Open[t+1] fills, SL-First tie-breaks, single-roundtrip TCA, PSR/DSR, Purged K-Fold, and SHA-256 ledger chain.<br>
-              8. <strong>HWID-Bound SHA-256 Login-Only Desktop Auth:</strong> 5-attempt / 30s lockout, 3 tiers (PILOT / PRO / QUANT), and &lt;300 ms Runtime Bootstrapper.</span></p>
-            </div>
-          </div>
-
-          <div class="rpt-panel" id="tab-stack">
-            <div class="tbl-wrap">
-              <table class="rpt-table">
-                <thead>
-                  <tr>
-                    <th>Subsystem</th>
-                    <th>Verified Stack</th>
-                    <th>Measured Role</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>Core Engine</strong></td><td class="stack-col">Rust 2021 + Tokio + WAL CRC32</td><td>18,450 tx/s burst, p50 = 0.18 ms, 100% crash recovery (0 byte loss).</td></tr>
-                  <tr><td><strong>Desktop &amp; Auth</strong></td><td class="stack-col">Tauri 2 + HWID SHA-256 + DPAPI</td><td>Native WebView2, signed hardware-bound sessions &amp; encrypted API keys.</td></tr>
-                  <tr><td><strong>UI &amp; Graphics</strong></td><td class="stack-col">React 19 + TypeScript 5 + Canvas2D</td><td>&lt;300 kB initial split bundle, 98.28% culling, p50 = 0.0087 ms render.</td></tr>
-                  <tr><td><strong>Feeds &amp; Bridges</strong></td><td class="stack-col">GLBX.MDP3 · Bybit/Binance WSS · MT5</td><td>Simultaneous US Futures L3, Crypto Perps &amp; local Windows MT5 C-API.</td></tr>
-                  <tr><td><strong>Audit Suite</strong></td><td class="stack-col">Pytest (158) · Cargo · Node 22 (88)</td><td>Gates G0–G9, 20-seed Martingale Null Suite &amp; 88/88 math invariants.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="rpt-panel" id="tab-refs">
-            <div class="rpt-block">
-              <p><span class="t-vi"><strong>Tuyên ngôn Liêm chính Khoa học &amp; 21 Chuyên khảo PDF (~520 trang):</strong> Mọi công cụ trong VluxChart phân định rạch ròi giữa dữ liệu khớp lệnh thực tế trên sàn (0% Math.sin / [SIM], kiểm chứng bởi TC-G8-08) và mô hình định lượng tham khảo. Các mẫu kiểm thử không vượt qua chi phí giao dịch TCA đều được công bố nguyên trạng âm và tự động chuyển về trạng thái kỷ luật ĐỨNG NGOÀI · 0.00 Lot.</span>
-              <span class="t-en"><strong>Scientific Integrity &amp; 21 PDF Monographs (~520 pages):</strong> VluxChart strictly separates observed exchange trades (0% Math.sin / [SIM], enforced by TC-G8-08) from causal analytical models. Strategies failing post-TCA significance are transparently reported negative and default to STAND ASIDE · 0.00 Lot.</span></p>
-              <ul class="ref-list">
-                <li>[1] Kyle (1985) <em>Continuous auctions and insider trading</em> · [2] Steidlmayer &amp; Koy (1986) <em>Markets and Market Logic</em></li>
-                <li>[3] Avellaneda &amp; Stoikov (2008) <em>HFT in a limit order book</em> · [4] Almgren &amp; Chriss (2001) <em>Optimal execution</em></li>
-                <li>[5] Barndorff-Nielsen &amp; Shephard (2004) <em>Bipower variation &amp; jumps</em> · [6] López de Prado (2018) <em>Advances in Financial ML</em></li>
-              </ul>
-            </div>
-          </div>
+      <div class="cta-banner gx-spot">
+        <div class="cta-copy">
+          <h3>
+            <span class="t-vi">Đưa VluxChart lên màn hình giao dịch của bạn.</span>
+            <span class="t-en">Put VluxChart on your trading desk.</span>
+          </h3>
+          <p>
+            <span class="t-vi">Cài đặt trực tiếp trên Windows, kết nối tài khoản dữ liệu của riêng bạn và bắt đầu đọc dòng lệnh thời gian thực mà không qua máy chủ trung gian.</span>
+            <span class="t-en">Run natively on Windows, connect your own exchange feeds and MT5 terminal directly, and trade with full order flow clarity.</span>
+          </p>
         </div>
-      </details>
+        <div class="cta-actions">
+          <a class="btn btn-primary" data-mag href="https://github.com/ngtaiphat1501/VluxChart" target="_blank" rel="noopener">
+            <span class="t-vi">Tải về &amp; Hướng dẫn trên GitHub</span>
+            <span class="t-en">Download &amp; Setup on GitHub</span>
+            <i>↗</i>
+          </a>
+          <a class="btn" data-mag href="index.html#contact">
+            <span class="t-vi">Liên hệ trao đổi trực tiếp</span>
+            <span class="t-en">Contact for Inquiries</span>
+            <i>→</i>
+          </a>
+        </div>
+      </div>
     </section>
 
     <div class="btm-nav">
@@ -1506,10 +1475,10 @@ var deck3d = document.getElementById('deck3d'),
     deckZoomBtn = document.getElementById('deckZoomBtn');
 var deckOrder = [0, 1, 2, 3];
 var deckCaptions = [
-  '01 · BTCUSDT-PERP Footprint Clusters, Dual VPOC, Tick CVD & Stoikov Microprice DOM',
-  '02 · Split-Dock 3D Quantitative Liquidity Manifold (32×36) & XAUUSDT 9-Filter Consensus',
-  '03 · 3D SVI Implied Volatility Surface, IV Smile & Skew (2,562 Live Options Contracts)',
-  '04 · 2×2 Synchronized Multi-Timeframe Footprint Grid (5m · 15m · 1h · 1m)'
+  '01 · BTCUSDT-PERP Footprint Order Flow, Dual VPOC, Live CVD & L2 Order Book',
+  '02 · Split-Screen 3D Liquidity Depth Map & XAUUSDT 9-Point Checklist',
+  '03 · 3D Options Implied Volatility Surface, Call/Put Walls & Skew (2,562 Live Contracts)',
+  '04 · Synchronized 2×2 Multi-Timeframe Desk (5m · 15m · 1h · 1m)'
 ];
 var deckImages = [
   'assets/projects/vlux_w9_footprint.png',
@@ -2267,26 +2236,26 @@ updateScrollTargets();
     {
       left: 'assets/projects/vlux_w9_gold_signals.png',
       right: 'assets/projects/vlux_w9_footprint.png',
-      viL: 'Trái · Nến Chuẩn & Dải VWAP (±1σ/±2σ)',
-      viR: 'Phải · Cụm Footprint Bid×Ask & Stoikov DOM',
+      viL: 'Trái · Biểu Đồ Nến Thường & Dải VWAP',
+      viR: 'Phải · Cụm Lệnh Footprint & Sổ Lệnh L2',
       enL: 'Left · Standard Candles & VWAP Bands',
-      enR: 'Right · Footprint Bid×Ask & Stoikov DOM'
+      enR: 'Right · Footprint Order Flow & Live L2 DOM'
     },
     {
       left: 'assets/projects/vlux_w9_ffd_bns_tpo.png',
       right: 'assets/projects/vlux_w9_3d_manifold.png',
-      viL: 'Trái · Kinh Tế Lượng FFD-Z, BNS-JV & TPO',
-      viR: 'Phải · Đa Tạp Thanh Khoản 3D Chia Đôi',
-      enL: 'Left · FFD-Z, BNS Jump Vol & TPO Profile',
-      enR: 'Right · Split-Dock 3D Liquidity Manifold'
+      viL: 'Trái · Hồ Sơ Thị Trường TPO 2D & Cảnh Báo Giật Giá',
+      viR: 'Phải · Bản Đồ Thanh Khoản 3D Chia Đôi Màn Hình',
+      enL: 'Left · 2D TPO Market Profile & Jump Alerts',
+      enR: 'Right · Split-Screen 3D Liquidity Depth Map'
     },
     {
       left: 'assets/projects/vlux_w9_vol_surface_svi.png',
       right: 'assets/projects/vlux_w9_honest_backtest.png',
-      viL: 'Trái · Bề Mặt Biến Động 3D SVI (2.562 HĐ)',
-      viR: 'Phải · Kiểm Định Nhân Quả G9 (Open[t+1] · TCA)',
-      enL: 'Left · 3D SVI Volatility Surface (2,562 Contracts)',
-      enR: 'Right · Gate G9 Causal Backtester (Open[t+1] · TCA)'
+      viL: 'Trái · Không Gian Quyền Chọn 3D (2.562 Hợp Đồng)',
+      viR: 'Phải · Trình Backtest Tính Đủ Phí Sàn & Trượt Giá',
+      enL: 'Left · 3D Options Scanner (2,562 Live Contracts)',
+      enR: 'Right · Fee-Adjusted Strategy Backtester'
     }
   ];
   var activePair = 0;
@@ -2346,7 +2315,7 @@ updateScrollTargets();
 })();
 
 /* Header Nav Section Spy */
-var spyIds = ['top', 'gallery', 'demo', 'research'];
+var spyIds = ['top', 'gallery', 'demo', 'editions'];
 if (navLinks.length) {
   var spyObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(en) {
@@ -2363,21 +2332,6 @@ if (navLinks.length) {
     if (el) spyObs.observe(el);
   });
 }
-
-/* Research Drawer Tab Switcher */
-var rptTabs = [].slice.call(document.querySelectorAll('.rpt-tab')),
-    rptPanels = [].slice.call(document.querySelectorAll('.rpt-panel'));
-rptTabs.forEach(function(tab) {
-  tab.addEventListener('click', function() {
-    var targetId = tab.getAttribute('data-tab');
-    rptTabs.forEach(function(t) {
-      var on = t === tab;
-      t.classList.toggle('on', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    rptPanels.forEach(function(p) { p.classList.toggle('on', p.id === targetId); });
-  });
-});
 
 /* Pointer Ripple */
 addEventListener('pointerdown', function(e) {
