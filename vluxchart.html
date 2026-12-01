@@ -183,39 +183,7 @@ h1{
   position:relative;width:100%;max-width:690px;margin-inline:auto;
   will-change:transform,opacity;user-select:none
 }
-.deck-toolbar{
-  display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;
-  margin-bottom:.75rem;position:relative;z-index:6
-}
-.deck-tabs{
-  display:inline-flex;align-items:center;gap:.2rem;padding:.22rem;border-radius:99px;
-  background:rgba(13,16,23,.84);border:1px solid rgba(201,208,221,.16);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-width:100%;flex-wrap:wrap
-}
-.deck-tab{
-  all:unset;cursor:pointer;padding:.28rem .66rem;border-radius:99px;white-space:nowrap;
-  font:600 .7rem/1 var(--mono);color:var(--mute);transition:all .25s var(--ease-expo)
-}
-.deck-tab:hover{color:var(--ice)}
-.deck-tab[aria-selected="true"]{color:var(--obs);background:var(--ice);box-shadow:0 2px 12px rgba(243,245,250,.26)}
-@media(max-width:560px){
-  .deck-tabs{border-radius:14px}
-  .deck-tab{padding:.24rem .48rem;font-size:.62rem}
-}
-.deck-actions-bar{display:inline-flex;align-items:center;gap:.42rem}
-.deck-hint{
-  font:500 .7rem/1 var(--mono);color:var(--amber);letter-spacing:.01em;
-  padding:.26rem .64rem;border-radius:99px;background:rgba(251,185,75,.1);
-  border:1px solid rgba(251,185,75,.3)
-}
-.deck-zoom-btn{
-  all:unset;cursor:pointer;padding:.26rem .68rem;border-radius:99px;
-  font:500 .73rem/1 var(--sans);color:var(--silver);background:rgba(18,22,31,.82);
-  border:1px solid var(--line);transition:all .22s ease
-}
-.deck-zoom-btn:hover{color:var(--obs);background:var(--ice);border-color:var(--ice)}
-
-.deck-viewport{position:relative;width:100%;aspect-ratio:1.26/1;perspective:1450px}
+.deck-viewport{position:relative;width:100%;aspect-ratio:1.24/1;perspective:1450px}
 @media(max-width:640px){.deck-viewport{aspect-ratio:1.14/1}}
 .deck-3d{
   position:absolute;inset:0;transform-style:preserve-3d;
@@ -770,25 +738,6 @@ footer{margin-top:3.5rem;display:flex;justify-content:space-between;flex-wrap:wr
 
         <!-- Right-Column 3D Diagonal Cascading & Draggable 4-Screen Stack -->
         <div class="deck-stage" id="heroDeckWrap">
-          <div class="deck-toolbar">
-            <div class="deck-tabs" role="tablist" aria-label="Workspace channels">
-              <button type="button" class="deck-tab" role="tab" data-idx="0" aria-selected="true">W1 · FOOTPRINT</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="1" aria-selected="false">W2 · 3D LIQUIDITY</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="2" aria-selected="false">W3 · OPTIONS 3D</button>
-              <button type="button" class="deck-tab" role="tab" data-idx="3" aria-selected="false">W4 · 2×2 MULTI-CHART</button>
-            </div>
-            <div class="deck-actions-bar">
-              <span class="deck-hint">
-                <span class="t-vi">⇄ Kéo thẻ để lật</span>
-                <span class="t-en">⇄ Drag card to cycle</span>
-              </span>
-              <button type="button" class="deck-zoom-btn" id="deckZoomBtn">
-                <span class="t-vi">⤢ Phóng to</span>
-                <span class="t-en">⤢ Inspect</span>
-              </button>
-            </div>
-          </div>
-
           <div class="deck-viewport">
             <div class="deck-3d" id="deck3d">
               <div class="deck-card" data-card="0" data-pos="0" tabindex="0" role="button" aria-label="W1 Footprint Order Flow & L2 DOM">
@@ -1470,9 +1419,7 @@ if (zoomModal && zmStage) {
    3. INTERACTIVE 3D DRAGGABLE SCREEN DECK (#deck3d)
    ========================================================================== */
 var deck3d = document.getElementById('deck3d'),
-    deckCards = [].slice.call(document.querySelectorAll('.deck-card')),
-    deckTabs = [].slice.call(document.querySelectorAll('.deck-tab')),
-    deckZoomBtn = document.getElementById('deckZoomBtn');
+    deckCards = [].slice.call(document.querySelectorAll('.deck-card'));
 var deckOrder = [0, 1, 2, 3];
 var deckCaptions = [
   '01 · BTCUSDT-PERP Footprint Order Flow, Dual VPOC, Live CVD & L2 Order Book',
@@ -1495,10 +1442,6 @@ function syncDeckPositions() {
     card.style.setProperty('--drag-y', '0px');
     card.style.setProperty('--drag-rot', '0deg');
   });
-  var frontId = deckOrder[0];
-  deckTabs.forEach(function(tab) {
-    tab.setAttribute('aria-selected', parseInt(tab.getAttribute('data-idx'), 10) === frontId ? 'true' : 'false');
-  });
 }
 function bringCardToFront(cardId) {
   var idx = deckOrder.indexOf(cardId);
@@ -1512,15 +1455,6 @@ function cycleDeck(dir) {
   syncDeckPositions();
 }
 if (deckCards.length) {
-  deckTabs.forEach(function(tab) {
-    tab.addEventListener('click', function() { bringCardToFront(parseInt(tab.getAttribute('data-idx'), 10)); });
-  });
-  if (deckZoomBtn) {
-    deckZoomBtn.addEventListener('click', function() {
-      var f = deckOrder[0];
-      openZoomModal(deckImages[f], deckCaptions[f]);
-    });
-  }
   var dDrag = { active: false, card: null, id: -1, pos: 0, sx: 0, sy: 0, dx: 0, dy: 0 };
   deckCards.forEach(function(card) {
     card.addEventListener('pointerdown', function(e) {
