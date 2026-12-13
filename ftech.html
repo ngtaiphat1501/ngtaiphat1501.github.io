@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ftech LMS | Dự án thực tế của Nguyễn Phát Tài (VLUX)</title>
+<meta name="description" content="Ftech LMS tại vluxdc.online. Nền tảng học lập trình và luyện đề trắc nghiệm trực tuyến xây dựng bằng Java 21, Spring Boot và PostgreSQL 16.">
+<meta property="og:title" content="Ftech LMS | Dự án thực tế (VLUX)">
+<meta property="og:description" content="Web học lập trình và luyện đề trắc nghiệm đang chạy thực tế tại vluxdc.online.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ngtaiphat1501.github.io/assets/projects/ftech/ftech_home_hero.png">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --obs:#08090D;--graph:#10141E;--char:#171A22;
+  --silver:#C9D0DD;--ice:#F3F5FA;--blue:#829BCB;--mute:#a6aebd;
+  --emerald:#34D399;--amber:#FBB94B;
+  --line:rgba(201,208,221,.18);
+  --card:rgba(23,26,34,.75);--card-border:rgba(201,208,221,.14);
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+  --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box;color-scheme:dark
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+html,body{max-width:100%;overflow-x:clip}
+body{
+  margin:0;min-height:100svh;
+  background:radial-gradient(70vw 60vh at 80% 0,#1b2234,transparent 70%),var(--obs);
+  color:var(--silver);font:400 1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:2px}
+.wrap{width:min(1240px,100% - 3rem);margin-inline:auto}
+@media(max-width:480px){.wrap{width:min(1240px,100% - 1.75rem)}}
+
+/* Bilingual toggle */
+html[lang="vi"] .t-en{display:none!important}
+html[lang="en"] .t-vi{display:none!important}
+
+/* Subtle VLUX Spotlight Surface */
+.gx-spot{--mx:50%;--my:50%;--spot:0;position:relative}
+.gx-spot::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(130,155,203,.14),transparent 62%);
+  opacity:var(--spot);transition:opacity .35s ease;z-index:1
+}
+.gx-spot::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:radial-gradient(360px circle at var(--mx) var(--my),rgba(243,245,250,.65),rgba(130,155,203,.36) 38%,transparent 68%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  opacity:var(--spot);transition:opacity .35s ease;z-index:2
+}
+
+/* Header & Navigation */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:35;padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(8,9,13,.88) 0%,rgba(8,9,13,.54) 72%,rgba(8,9,13,0) 100%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)
+}
+header nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:.8rem}
+.logo{font-size:1.15rem;font-weight:500;color:var(--ice);letter-spacing:.05em}
+.logo sup{font-size:.5em;color:var(--mute)}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{
+  font-size:.82rem;color:var(--mute);padding:.35rem 0;
+  border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap
+}
+.nav-links a:hover,.nav-links a.on{color:var(--ice);border-color:var(--silver)}
+@media(max-width:920px){.nav-links{display:none}}
+
+.nav-right{display:flex;align-items:center;gap:1.1rem}
+.lang-switch{
+  display:inline-flex;align-items:center;gap:.2rem;padding:.2rem;
+  border-radius:99px;border:1px solid var(--line);background:rgba(20,24,34,.65);
+  font-size:.75rem;font-weight:600;letter-spacing:.04em
+}
+.lang-btn{
+  all:unset;cursor:pointer;color:var(--mute);padding:.2rem .52rem;border-radius:99px;
+  transition:all .2s ease
+}
+.lang-btn:hover{color:var(--ice)}
+.lang-btn[aria-pressed="true"]{color:var(--obs);background:var(--silver);font-weight:600}
+header nav a.back{font-size:.85rem;color:var(--mute);padding:.4rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s;white-space:nowrap}
+header nav a.back:hover{color:var(--ice);border-color:var(--silver)}
+
+main{min-height:100svh;padding:clamp(6.2rem,10vw,8rem) 0 5rem}
+
+/* Typography & Buttons */
+.meta-tag{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.83rem;font-weight:400;color:var(--blue);margin-bottom:.9rem;letter-spacing:.01em
+}
+.meta-tag .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 10px var(--emerald);flex-shrink:0
+}
+.sec-title{
+  font-size:clamp(1.8rem,3.6vw,2.45rem);font-weight:500;color:var(--ice);
+  letter-spacing:-.02em;line-height:1.18;margin:0 0 .55rem
+}
+.sec-sub{font-size:.95rem;color:var(--mute);margin:0;max-width:60ch;line-height:1.7}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.48rem;
+  border:1px solid rgba(201,208,221,.38);border-radius:99px;color:var(--ice);font-size:.85rem;font-weight:500;
+  background:rgba(18,22,31,.68);transition:background .3s var(--ease-expo),color .3s,border-color .3s,transform .3s var(--ease-expo),box-shadow .3s;cursor:pointer
+}
+.btn:hover{background:var(--ice);color:var(--obs);border-color:var(--ice);transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(243,245,250,.32)}
+.btn-primary{
+  background:linear-gradient(180deg,rgba(130,155,203,.34),rgba(130,155,203,.14));
+  border-color:rgba(130,155,203,.72);
+  box-shadow:0 0 0 1px rgba(130,155,203,.24),0 10px 32px -8px rgba(130,155,203,.36)
+}
+.btn-primary:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
+.btn-live-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 8px var(--emerald);transition:background .3s
+}
+.btn-primary:hover .btn-live-dot{background:#059669;box-shadow:none}
+.link{border-bottom:1px solid var(--line);padding-bottom:2px;font-size:.88rem;color:var(--silver);transition:color .3s,border-color .3s}
+.link:hover{color:var(--ice);border-color:var(--silver)}
+
+/* ==========================================================================
+   SCENE 1: SPLIT HERO + LIVE PREVIEW + SPEC STRIP
+   ========================================================================== */
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);
+  gap:clamp(1.8rem,3.8vw,3.4rem);align-items:center;margin-bottom:2.8rem
+}
+@media(max-width:1023px){.hero-grid{grid-template-columns:1fr;gap:2.2rem}}
+
+.stage{perspective:1100px}
+h1{
+  margin:0 0 .55rem -.03em;font-weight:600;color:var(--ice);letter-spacing:-.04em;line-height:.95;
+  font-size:clamp(2.5rem,5.4vw,4.5rem);
+  background:linear-gradient(105deg,#9aa5bc 0%,#F3F5FA var(--gx,45%),#9aa5bc 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-origin:left center;transition:transform .3s ease-out;
+  will-change:transform,translate
+}
+.hero-subline{
+  display:block;font-size:clamp(1.2rem,2.15vw,1.8rem);font-weight:600;letter-spacing:-.02em;line-height:1.24;
+  margin:0 0 1.05rem;
+  background:linear-gradient(180deg,#FFE7BD 5%,var(--amber) 55%,#DF8A2B 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent
+}
+.lead{
+  font-size:clamp(.96rem,1.2vw,1.05rem);line-height:1.7;color:var(--silver);
+  max-width:48ch;margin:0 0 1.65rem
+}
+.actions{display:flex;gap:.88rem;align-items:center;flex-wrap:wrap}
+.live-url-row{
+  margin-top:1.2rem;display:inline-flex;align-items:center;gap:.55rem;
+  padding:.4rem .9rem;border-radius:99px;background:rgba(16,20,30,.75);
+  border:1px solid rgba(52,211,153,.28);font:500 .79rem/1 var(--mono);color:var(--ice);
+  transition:border-color .3s,background .3s
+}
+.live-url-row:hover{border-color:var(--emerald);background:rgba(16,20,30,.95)}
+.live-url-row .live-dot{width:6px;height:6px;border-radius:50%;background:var(--emerald);box-shadow:0 0 7px var(--emerald)}
+.live-url-row em{font-style:normal;color:var(--emerald)}
+
+/* Live App Window Frame */
+.app-window{
+  border-radius:18px;overflow:hidden;
+  background:#090B10;border:1px solid rgba(201,208,221,.24);
+  box-shadow:0 28px 68px -16px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.04) inset;
+  position:relative
+}
+.aw-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.58rem .95rem;background:rgba(12,15,22,.96);border-bottom:1px solid rgba(201,208,221,.12);
+  font:500 .73rem/1 var(--mono);color:var(--silver)
+}
+.aw-status{display:inline-flex;align-items:center;gap:.45rem;color:var(--ice);font-weight:600;white-space:nowrap;flex-shrink:0}
+.aw-dot{width:7px;height:7px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);flex-shrink:0}
+.aw-url{
+  color:var(--mute);white-space:nowrap;transition:color .25s
+}
+.aw-url:hover{color:var(--ice)}
+.aw-actions{display:inline-flex;align-items:center;gap:.5rem;flex-shrink:0}
+.aw-open{
+  padding:.28rem .68rem;border-radius:99px;border:1px solid rgba(201,208,221,.22);
+  color:var(--ice);font:500 .69rem/1 var(--sans);background:rgba(23,26,34,.8);
+  white-space:nowrap;transition:background .25s,color .25s,border-color .25s
+}
+.aw-open:hover{background:var(--ice);color:var(--obs);border-color:var(--ice)}
+@media(max-width:520px){
+  .aw-bar{padding:.5rem .75rem;gap:.45rem}
+  .aw-url{display:none}
+}
+.aw-zoom{
+  all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;
+  display:grid;place-items:center;border:1px solid rgba(201,208,221,.2);
+  color:var(--silver);font-size:.82rem;background:rgba(23,26,34,.8);transition:all .25s
+}
+.aw-zoom:hover{color:var(--obs);background:var(--ice);border-color:var(--ice)}
+.aw-screen{position:relative;aspect-ratio:16/10;overflow:hidden;background:#090B10}
+.aw-screen img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .5s var(--ease-expo),opacity .28s ease
+}
+.app-window:hover .aw-screen img{transform:scale(1.015)}
+
+/* Spec Strip */
+.spec-strip{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;
+  padding:1.85rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:4.5rem
+}
+@media(max-width:760px){.spec-strip{grid-template-columns:repeat(2,1fr);gap:1.15rem}}
+@media(max-width:440px){.spec-strip{grid-template-columns:1fr}}
+.spec-item{display:grid;gap:.24rem}
+.spec-label{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);font-weight:500}
+.spec-val{font-size:1.16rem;font-weight:500;color:var(--ice)}
+.spec-note{font-size:.83rem;color:var(--mute)}
+
+.try-note{
+  margin-top:1.05rem;font-size:.85rem;color:var(--mute);max-width:50ch;line-height:1.6
+}
+.try-note strong{color:var(--ice);font-weight:500}
+
+/* ==========================================================================
+   SCENE 1B: RECRUITER BRIEF (ORIGIN, PERSONAL OWNERSHIP & 3 USER ROLES)
+   ========================================================================== */
+.brief-section{margin-bottom:5.2rem}
+.brief-grid{
+  margin-top:1.8rem;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(1.4rem,2.8vw,2.2rem);align-items:stretch
+}
+@media(max-width:940px){.brief-grid{grid-template-columns:1fr}}
+
+.brief-card{
+  padding:clamp(1.6rem,2.8vw,2.25rem);border-radius:20px;
+  background:var(--card);border:1px solid var(--card-border);
+  box-shadow:0 20px 45px -12px rgba(0,0,0,.65);
+  display:flex;flex-direction:column;gap:1.2rem
+}
+.bc-tag{
+  font-size:.75rem;text-transform:uppercase;letter-spacing:.07em;
+  color:var(--blue);font-weight:600
+}
+.brief-card h3{
+  font-size:clamp(1.25rem,2vw,1.52rem);font-weight:500;color:var(--ice);
+  margin:0;letter-spacing:-.015em;line-height:1.3
+}
+.brief-card p{
+  margin:0;font-size:.92rem;color:var(--silver);line-height:1.72
+}
+
+.evo-compare{
+  display:grid;gap:.85rem;margin-top:.2rem
+}
+.evo-box{
+  padding:1.05rem 1.15rem;border-radius:14px;
+  background:rgba(16,20,30,.68);border:1px solid rgba(201,208,221,.12);
+  display:grid;gap:.32rem
+}
+.evo-box.now{
+  background:linear-gradient(135deg,rgba(130,155,203,.13),rgba(16,20,30,.82));
+  border-color:rgba(130,155,203,.34)
+}
+.evo-head{
+  font-size:.77rem;font-weight:600;letter-spacing:.04em;color:var(--mute);text-transform:uppercase
+}
+.evo-box.now .evo-head{color:var(--emerald)}
+.evo-box p{font-size:.87rem;color:var(--silver);line-height:1.62;margin:0}
+
+.role-list{
+  display:grid;gap:.85rem;margin-top:.1rem
+}
+.role-item{
+  padding:1rem 1.15rem;border-radius:14px;
+  background:rgba(16,20,30,.68);border:1px solid rgba(201,208,221,.12);
+  display:grid;gap:.28rem
+}
+.role-name{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.94rem;font-weight:500;color:var(--ice)
+}
+.role-badge{
+  font:500 .71rem/1 var(--mono);color:var(--blue);
+  padding:.22rem .55rem;border-radius:6px;background:rgba(130,155,203,.12)
+}
+.role-item p{font-size:.86rem;color:var(--mute);line-height:1.6;margin:0}
+
+/* ==========================================================================
+   SCENE 2: LIVE SCREENS EXPLORER (#screens)
+   ========================================================================== */
+.screens-section{margin-bottom:5.2rem}
+.screens-head{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:1.2rem;margin-bottom:1.6rem
+}
+.screen-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.sc-tab{
+  all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;
+  padding:.56rem 1.05rem;border-radius:99px;border:1px solid var(--line);
+  background:rgba(17,20,28,.7);color:var(--mute);font-size:.83rem;font-weight:500;
+  transition:color .25s,border-color .25s,background .25s
+}
+.sc-tab:hover{color:var(--ice);border-color:rgba(201,208,221,.38)}
+.sc-tab.on{color:var(--obs);background:var(--ice);border-color:var(--ice);font-weight:600}
+.sc-tab .idx{font-family:var(--mono);font-size:.74rem;opacity:.75}
+
+.explorer-grid{
+  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);
+  gap:clamp(1.4rem,2.8vw,2.2rem);align-items:stretch
+}
+@media(max-width:980px){.explorer-grid{grid-template-columns:1fr}}
+
+.explorer-info{
+  padding:clamp(1.5rem,2.6vw,2.1rem);border-radius:18px;
+  background:var(--card);border:1px solid var(--card-border);
+  display:flex;flex-direction:column;justify-content:space-between;gap:1.4rem
+}
+.ei-top{display:grid;gap:.85rem}
+.ei-route{
+  display:inline-flex;align-items:center;gap:.45rem;width:fit-content;
+  padding:.28rem .68rem;border-radius:6px;background:rgba(130,155,203,.12);
+  border:1px solid rgba(130,155,203,.24);font:500 .74rem/1.2 var(--mono);color:var(--blue)
+}
+.ei-title{font-size:clamp(1.24rem,1.95vw,1.48rem);font-weight:500;color:var(--ice);margin:0;letter-spacing:-.015em;line-height:1.28}
+.ei-desc{font-size:.92rem;color:var(--silver);line-height:1.7;margin:0}
+.ei-points{list-style:none;padding:0;margin:.2rem 0 0;display:grid;gap:.58rem}
+.ei-points li{position:relative;padding-left:1.05rem;font-size:.87rem;color:var(--mute);line-height:1.6}
+.ei-points li::before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--blue)
+}
+.ei-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;
+  padding-top:1.15rem;border-top:1px solid var(--line)
+}
+
+/* ==========================================================================
+   SCENE 3: STICKY 2-COLUMN BACKEND NOTES (#architecture)
+   ========================================================================== */
+.pillars-section{margin-bottom:5.2rem;padding-top:3rem;border-top:1px solid var(--line)}
+.pv-wrap{
+  display:grid;grid-template-columns:minmax(290px,4.5fr) 7.5fr;
+  gap:clamp(2rem,4.5vw,4.5rem);align-items:stretch;position:relative
+}
+.pv-aside{position:relative}
+@media(max-width:880px){
+  .pv-wrap{grid-template-columns:1fr;gap:2rem}
+  .pv-sticky{position:static!important}
+}
+.pv-sticky{position:sticky;top:5.2rem;display:flex;flex-direction:column;gap:.95rem}
+.pv-lead{font-size:.93rem;color:var(--mute);line-height:1.68;margin:0}
+
+.pv-nav{display:flex;flex-direction:column;gap:.38rem;margin-top:.15rem}
+.pv-step{
+  display:flex;align-items:center;gap:.85rem;padding:.64rem 1rem;border-radius:12px;
+  border:1px solid transparent;color:var(--mute);font-size:.86rem;
+  transition:all .3s cubic-bezier(.2,.7,.2,1);cursor:pointer;background:none;text-decoration:none
+}
+.pv-step:hover{color:var(--ice);background:rgba(201,208,221,.05)}
+.pv-step.on{
+  color:var(--ice);border-color:rgba(130,155,203,.35);
+  background:linear-gradient(90deg,rgba(130,155,203,.14),transparent);
+  box-shadow:inset 3px 0 0 var(--blue)
+}
+.pv-idx{font-size:.8rem;font-weight:600;letter-spacing:.05em;color:var(--blue);font-family:var(--mono)}
+.pv-step.on .pv-idx{color:var(--ice)}
+
+.pv-active-box{
+  padding:1rem 1.2rem;border-radius:14px;
+  background:linear-gradient(135deg,rgba(130,155,203,.1),rgba(20,24,34,.6));
+  border:1px solid rgba(130,155,203,.28);display:grid;gap:.28rem
+}
+.pv-ab-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);font-weight:600}
+.pv-ab-title{font-size:.92rem;font-weight:500;color:var(--ice);line-height:1.4}
+.pv-ab-metric{font-size:.8rem;color:var(--silver)}
+
+.pv-quick-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem;margin-top:.2rem}
+.pv-stat{
+  padding:.78rem .95rem;border-radius:12px;background:rgba(20,24,34,.55);
+  border:1px solid rgba(201,208,221,.12);display:grid;gap:.15rem
+}
+.pv-stat-n{font-size:1.06rem;font-weight:600;color:var(--ice);font-family:var(--mono)}
+.pv-stat-l{font-size:.74rem;color:var(--mute);line-height:1.38}
+
+.pv-cards{display:grid;gap:1.8rem}
+.pv-card{
+  padding:clamp(1.6rem,2.8vw,2.3rem);border-radius:20px;
+  background:var(--card);border:1px solid var(--card-border);
+  box-shadow:0 20px 45px -12px rgba(0,0,0,.65);
+  display:grid;gap:1.02rem;transition:border-color .3s,box-shadow .3s;
+  scroll-margin-top:6rem;position:relative
+}
+.pv-card:hover{border-color:rgba(130,155,203,.35);box-shadow:0 24px 55px -10px rgba(0,0,0,.85)}
+.pv-card-top{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;color:var(--blue);letter-spacing:.07em;font-weight:600;text-transform:uppercase}
+.pv-card-num{font-size:1.45rem;font-weight:600;color:rgba(201,208,221,.22);font-family:var(--mono)}
+.pv-card h3{font-size:clamp(1.26rem,2.05vw,1.56rem);color:var(--ice);font-weight:500;margin:0;letter-spacing:-.01em;line-height:1.3}
+.pv-card p{color:var(--silver);font-size:.93rem;line-height:1.72;margin:0}
+.pv-bullets{list-style:none;padding:0;margin:.2rem 0 0;display:grid;gap:.62rem}
+.pv-bullets li{position:relative;padding-left:1.15rem;font-size:.89rem;color:var(--mute);line-height:1.65}
+.pv-bullets li::before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:var(--blue)
+}
+.pv-footer{display:flex;flex-wrap:wrap;gap:.48rem;border-top:1px solid var(--line);padding-top:1.2rem;margin-top:.3rem}
+.pv-pill{font-size:.74rem;padding:.26rem .68rem;border-radius:6px;background:rgba(201,208,221,.07);color:var(--ice);font-family:var(--mono)}
+
+/* ==========================================================================
+   SCENE 4: SERVER DEPLOYMENT & LIVE CTA BANNER (#ops)
+   ========================================================================== */
+.ops-section{margin-bottom:4.5rem;padding-top:3rem;border-top:1px solid var(--line)}
+.ops-flow{
+  margin-top:1.8rem;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:.9rem;margin-bottom:2.6rem
+}
+@media(max-width:1024px){.ops-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ops-flow{grid-template-columns:1fr}}
+.ops-node{
+  padding:1.25rem 1.2rem;border-radius:16px;background:rgba(18,22,31,.76);
+  border:1px solid var(--card-border);display:grid;gap:.48rem;position:relative
+}
+.ops-step{
+  display:flex;align-items:center;justify-content:space-between;
+  font:600 .72rem/1 var(--mono);color:var(--blue);letter-spacing:.05em
+}
+.ops-step i{font-style:normal;color:var(--emerald)}
+.ops-node h3{font-size:.98rem;font-weight:500;color:var(--ice);margin:0;line-height:1.35}
+.ops-node p{font-size:.82rem;color:var(--mute);margin:0;line-height:1.58}
+
+.sys-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;
+  padding:1.1rem 1.3rem;border-radius:14px;background:rgba(16,20,30,.65);
+  border:1px solid var(--card-border);margin-bottom:2.5rem
+}
+.sys-label{font-size:.82rem;color:var(--mute);margin-right:.3rem;font-weight:500}
+.sys-chip{
+  display:inline-flex;align-items:center;gap:.42rem;padding:.3rem .74rem;
+  border-radius:99px;background:rgba(201,208,221,.06);border:1px solid rgba(201,208,221,.12);
+  font-size:.78rem;color:var(--ice)
+}
+.sys-chip i{width:6px;height:6px;border-radius:50%;background:var(--emerald);display:inline-block}
+
+.cta-banner{
+  padding:clamp(1.8rem,3.6vw,2.6rem);border-radius:22px;
+  background:linear-gradient(145deg,rgba(23,28,40,.92),rgba(13,16,24,.92));
+  border:1px solid rgba(130,155,203,.32);
+  box-shadow:0 26px 64px -18px rgba(0,0,0,.88);
+  display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap
+}
+.cta-copy{max-width:56ch;display:grid;gap:.55rem}
+.cta-copy h3{font-size:clamp(1.38rem,2.35vw,1.85rem);font-weight:500;color:var(--ice);margin:0;letter-spacing:-.02em}
+.cta-copy p{font-size:.93rem;color:var(--silver);margin:0;line-height:1.68}
+.cta-actions{display:flex;gap:.85rem;flex-wrap:wrap;align-items:center}
+
+/* Fullscreen Pan & Zoom Lightbox */
+.zoom-modal{
+  position:fixed;inset:0;z-index:90;background:rgba(6,8,12,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:grid;grid-template-rows:auto 1fr;opacity:0;pointer-events:none;
+  transition:opacity .28s ease
+}
+.zoom-modal.open{opacity:1;pointer-events:auto}
+.zm-top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.9rem 1.4rem;border-bottom:1px solid var(--line);background:rgba(10,13,19,.85)
+}
+.zm-title{font:500 .84rem/1.3 var(--sans);color:var(--ice)}
+.zm-controls{display:flex;align-items:center;gap:.45rem}
+.zm-btn{
+  all:unset;cursor:pointer;padding:.35rem .72rem;border-radius:8px;
+  border:1px solid var(--line);background:rgba(23,26,34,.85);color:var(--ice);
+  font:500 .78rem/1 var(--mono);transition:background .2s,color .2s
+}
+.zm-btn:hover{background:var(--ice);color:var(--obs)}
+.zm-stage{
+  overflow:hidden;display:grid;place-items:center;cursor:grab;padding:1.5rem;touch-action:none
+}
+.zm-stage.panning{cursor:grabbing}
+.zm-stage img{
+  max-width:min(1360px,94vw);max-height:82vh;border-radius:12px;
+  border:1px solid rgba(201,208,221,.22);box-shadow:0 30px 80px rgba(0,0,0,.9);
+  transform:translate3d(var(--zx,0px),var(--zy,0px),0) scale(var(--zs,1));
+  transition:transform .08s ease-out;user-select:none;-webkit-user-drag:none
+}
+
+/* Bottom nav & footer */
+.btm-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem;padding-top:3rem;border-top:1px solid var(--line)}
+footer{margin-top:3.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.82rem;color:var(--mute)}
+
+/* Transitions, progress, ripple & sound widget */
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,var(--blue),var(--ice));transform:scaleX(0);transform-origin:left;z-index:40}
+#veil{position:fixed;inset:0;z-index:70;background:#0b0d13;pointer-events:none;display:grid;place-items:center;clip-path:inset(0 0 100% 0)}
+#veil:not(.in):not(.out){transition:none}
+#veil.in,#veil.out{transition:clip-path .5s cubic-bezier(.7,0,.2,1)}
+#veil.in{clip-path:inset(0)}#veil.out{clip-path:inset(100% 0 0 0)}
+#veil span{font-size:1.1rem;color:var(--silver);letter-spacing:.04em}
+
+.rip{position:fixed;z-index:60;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;border:1px solid var(--ice);pointer-events:none;animation:rip .7s ease-out forwards}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+[data-mag]{transition-property:translate,background-color,color,border-color;transition-duration:.4s,.3s,.3s,.3s;transition-timing-function:cubic-bezier(.2,.7,.2,1),ease,ease,ease}
+
+.snd{display:flex;gap:.65rem;align-items:center;padding:.65rem 1.15rem;border:1px solid var(--line);border-radius:99px;background:rgba(8,9,13,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ice);font:500 .82rem var(--sans);cursor:pointer;transition:border-color .3s}
+.snd:hover{border-color:var(--silver)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{display:block;width:3px;height:30%;background:var(--silver);border-radius:2px;transition:height .2s ease}
+@keyframes eqBounce{0%,100%{height:20%}50%{height:95%}}
+.snd.on .eq i:nth-child(1){animation:eqBounce .75s ease-in-out infinite .1s}
+.snd.on .eq i:nth-child(2){animation:eqBounce .6s ease-in-out infinite .3s}
+.snd.on .eq i:nth-child(3){animation:eqBounce .9s ease-in-out infinite .15s}
+.snd.on .eq i:nth-child(4){animation:eqBounce .7s ease-in-out infinite .4s}
+.snd.on .eq i:nth-child(5){animation:eqBounce .8s ease-in-out infinite .25s}
+.sndbox{position:fixed;right:max(1rem,env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem}
+.sndpanel{display:flex;align-items:center;gap:.5rem;padding:.4rem .65rem;border:1px solid var(--line);border-radius:99px;background:rgba(8,9,13,.75);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;pointer-events:none;transform:translateY(8px) scale(0.96);transition:opacity .35s cubic-bezier(.2,.7,.2,1),transform .35s cubic-bezier(.2,.7,.2,1)}
+.sndpanel.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.snd.on{border-color:var(--silver);background:rgba(20,24,34,.8)}
+.sndpanel button{all:unset;cursor:pointer;font:500 .75rem var(--sans);color:var(--mute);padding:.32rem .7rem;border-radius:99px;border:1px solid transparent}
+.sndpanel button[aria-pressed=true]{color:var(--ice);border-color:var(--line);background:rgba(201,208,221,.08)}
+.sndpanel button:focus-visible{outline:2px solid var(--blue)}
+#sVol{width:80px;accent-color:var(--silver);cursor:pointer}
+@media(max-width:640px){
+  .sndbox{right:max(.75rem,env(safe-area-inset-right,0px));bottom:calc(.75rem + env(safe-area-inset-bottom,0px))}
+  .sndpanel{max-width:calc(100vw - 1.5rem)}
+}
+
+.rise{animation:rise 1.05s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="prog" aria-hidden="true"></div>
+
+<div class="sndbox" id="sndbox">
+  <div class="sndpanel" id="sndpanel" role="group" aria-label="Sound settings">
+    <button type="button" id="sMus" aria-pressed="true">Music</button>
+    <input id="sVol" type="range" min="0" max="1" step=".05" value=".7" aria-label="Volume">
+  </div>
+  <button id="snd" class="snd" type="button" aria-pressed="false" aria-label="Toggle sound">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="lb">Sound off</span>
+  </button>
+</div>
+
+<div id="veil" aria-hidden="true"><span>VLUX</span></div>
+
+<header>
+  <div class="wrap">
+    <nav aria-label="Primary">
+      <a class="logo" href="index.html" aria-label="VLUX, home">VLUX<sup>®</sup></a>
+      <ul class="nav-links">
+        <li><a href="#overview"><span class="t-vi">Giới thiệu</span><span class="t-en">Overview</span></a></li>
+        <li><a href="#scope"><span class="t-vi">Vai trò và phạm vi</span><span class="t-en">Role and scope</span></a></li>
+        <li><a href="#screens"><span class="t-vi">Màn hình thực tế</span><span class="t-en">Screens</span></a></li>
+        <li><a href="#architecture"><span class="t-vi">Cách xây dựng</span><span class="t-en">Backend</span></a></li>
+        <li><a href="#ops"><span class="t-vi">Vận hành máy chủ</span><span class="t-en">Hosting</span></a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="back" href="projects.html">
+          <span class="t-vi">← Danh mục dự án</span>
+          <span class="t-en">← All projects</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <!-- ======================================================================
+         SCENE 1: HERO & DIRECT LIVE PLATFORM ACCESS
+         ====================================================================== -->
+    <section id="overview" class="rise">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="meta-tag">
+            <span class="dot"></span>
+            <span class="t-vi">Dự án cá nhân phát triển độc lập, đang chạy tại vluxdc.online</span>
+            <span class="t-en">Independent personal rebuild, running live at vluxdc.online</span>
+          </div>
+          <div class="stage">
+            <h1 id="h1">Ftech LMS</h1>
+          </div>
+          <span class="hero-subline">
+            <span class="t-vi">Web học lập trình và luyện đề trắc nghiệm theo môn</span>
+            <span class="t-en">Coding courses and subject exam practice on the web</span>
+          </span>
+          <p class="lead">
+            <span class="t-vi">Xuất phát từ ý tưởng bài tập nhóm ở trường, mình tách ra phát triển riêng thành một hệ thống hoàn chỉnh bằng Java 21, Spring Boot và PostgreSQL 16. Trang web hỗ trợ học video, lật thẻ Flashcard 3D, làm Quiz chấm điểm ngay, thi thử bấm giờ và tự động mở khóa học khi quét mã VietQR.</span>
+            <span class="t-en">Evolved independently from an earlier university team assignment, I rebuilt the entire platform on Java 21, Spring Boot, and PostgreSQL 16. It combines video courses, 3D flashcards, instant quiz grading, timed mock tests, and automatic VietQR course activation.</span>
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" data-mag href="https://vluxdc.online/home" target="_blank" rel="noopener">
+              <i class="btn-live-dot" aria-hidden="true"></i>
+              <span class="t-vi">Mở trang web thực tế</span>
+              <span class="t-en">Visit live website</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn" data-mag href="#scope">
+              <span class="t-vi">Tóm tắt cho nhà tuyển dụng</span>
+              <span class="t-en">Project overview</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p class="try-note">
+            <span class="t-vi"><strong>Dành cho nhà tuyển dụng:</strong> Trên web đã mở sẵn khóa Java Spring Boot và bộ đề mẫu miễn phí để anh chị xem bài giảng video và làm thử trắc nghiệm ngay mà không cần thanh toán.</span>
+            <span class="t-en"><strong>Quick note for reviewers:</strong> A free Java Spring Boot course and sample exam deck are open on the live site so you can test video lessons and quiz modes without payment.</span>
+          </p>
+        </div>
+
+        <div class="app-window gx-spot">
+          <div class="aw-bar">
+            <span class="aw-status"><i class="aw-dot"></i> FTECH LMS</span>
+            <a class="aw-url" href="https://vluxdc.online/home" target="_blank" rel="noopener">vluxdc.online</a>
+            <div class="aw-actions">
+              <a class="aw-open" href="https://vluxdc.online/home" target="_blank" rel="noopener">
+                <span class="t-vi">Mở web ↗</span><span class="t-en">Visit ↗</span>
+              </a>
+              <button type="button" class="aw-zoom" data-zoom-src="assets/projects/ftech/ftech_home_hero.png" data-zoom-title="Trang chủ Ftech LMS trên vluxdc.online" aria-label="Zoom preview">⤢</button>
+            </div>
+          </div>
+          <div class="aw-screen">
+            <img src="assets/projects/ftech/ftech_home_hero.png" alt="Giao diện trang chủ Ftech LMS đang chạy thực tế trên vluxdc.online">
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Plain Facts from Codebase -->
+      <div class="spec-strip">
+        <div class="spec-item">
+          <span class="spec-label"><span class="t-vi">Vai trò thực hiện</span><span class="t-en">My role</span></span>
+          <span class="spec-val"><span class="t-vi">Phát triển độc lập 100%</span><span class="t-en">Solo rebuild and ops</span></span>
+          <span class="spec-note"><span class="t-vi">Từ thiết kế Backend đến cấu hình máy chủ</span><span class="t-en">Backend rewrite, database, and Linux VPS</span></span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label"><span class="t-vi">Quy mô mã nguồn</span><span class="t-en">Backend scope</span></span>
+          <span class="spec-val">17 REST Controllers</span>
+          <span class="spec-note"><span class="t-vi">Java 21, Spring Boot và 12 bộ JUnit Test</span><span class="t-en">Java 21, Spring Boot, 12 JUnit test suites</span></span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label"><span class="t-vi">Cơ sở dữ liệu</span><span class="t-en">Database schema</span></span>
+          <span class="spec-val"><span class="t-vi">20 bảng PostgreSQL 16</span><span class="t-en">20 PostgreSQL 16 tables</span></span>
+          <span class="spec-note"><span class="t-vi">Quản lý phiên bản bằng Flyway và HikariCP</span><span class="t-en">Managed with Flyway and HikariCP pool</span></span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label"><span class="t-vi">Môi trường chạy</span><span class="t-en">Live environment</span></span>
+          <span class="spec-val">Ubuntu VPS, Docker</span>
+          <span class="spec-note"><span class="t-vi">Caddy HTTPS, GitHub Actions, Cloudflare R2</span><span class="t-en">Caddy HTTPS, GitHub Actions, Cloudflare R2</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 1B: RECRUITER OVERVIEW (OWNERSHIP & 3 SYSTEM ROLES) (#scope)
+         ====================================================================== -->
+    <section id="scope" class="brief-section">
+      <div class="meta-tag">
+        <span class="dot"></span>
+        <span class="t-vi">Tổng quan dự án dành cho nhà tuyển dụng</span>
+        <span class="t-en">Project context for technical reviewers</span>
+      </div>
+      <h2 class="sec-title">
+        <span class="t-vi">Bối cảnh phát triển và phạm vi toàn hệ thống</span>
+        <span class="t-en">Project evolution and full system scope</span>
+      </h2>
+      <p class="sec-sub">
+        <span class="t-vi">Phần tóm tắt ngắn dưới đây giúp anh chị nắm nhanh phần việc mình tự thực hiện cũng như các phân hệ quản trị nằm phía sau màn hình đăng nhập.</span>
+        <span class="t-en">A clear breakdown of what I built independently after the university course ended, including the instructor and admin tools behind the login wall.</span>
+      </p>
+
+      <div class="brief-grid">
+        <article class="brief-card gx-spot">
+          <span class="bc-tag"><span class="t-vi">Nguồn gốc và vai trò cá nhân</span><span class="t-en">Origin and personal ownership</span></span>
+          <h3>
+            <span class="t-vi">Dự án riêng mình tự viết lại và phát triển lên từ đồ án nhóm</span>
+            <span class="t-en">Independently rebuilt and deployed from a class team project</span>
+          </h3>
+          <p>
+            <span class="t-vi">Ở học kỳ môn Lập trình Web Java tại Đại học FPT Cần Thơ, nhóm 5 thành viên của mình có làm một bản web học trực tuyến cơ bản để bảo vệ cuối môn. Sau khi môn học kết thúc, mình quyết định tách ra làm một dự án cá nhân hoàn toàn mới để rèn kỹ năng xây dựng và vận hành sản phẩm thực tế từ đầu đến cuối.</span>
+            <span class="t-en">During my Java Web course at FPT University Cần Thơ, my five-student team built a basic classroom prototype. After the semester ended, I started a separate solo codebase to learn how to architect, secure, and run a real public web application end to end.</span>
+          </p>
+
+          <div class="evo-compare">
+            <div class="evo-box">
+              <span class="evo-head"><span class="t-vi">Bản đồ án nhóm ở trường trước đây</span><span class="t-en">Earlier university group prototype</span></span>
+              <p>
+                <span class="t-vi">Viết bằng Jakarta Servlet và trang JSP truyền thống trên Tomcat, kết nối SQL Server chạy cục bộ trên máy cá nhân với luồng thanh toán giả lập để thuyết trình môn học.</span>
+                <span class="t-en">Built with classic Jakarta Servlets, server-rendered JSP pages on Tomcat, local SQL Server, and a simulated sandbox payment flow for academic grading.</span>
+              </p>
+            </div>
+            <div class="evo-box now">
+              <span class="evo-head"><span class="t-vi">Bản dự án riêng mình phát triển tại vluxdc.online</span><span class="t-en">My independent production build at vluxdc.online</span></span>
+              <p>
+                <span class="t-vi">Tự thiết kế lại toàn bộ 17 REST Controllers trên Spring Boot và 20 bảng PostgreSQL 16 có Flyway kiểm soát. Xây mới Kho đề Suộc 3 chế độ, công cụ nhập 1 tệp tự cắt đề 50 câu, thanh toán VietQR và PayOS thật, viết 12 bộ JUnit kiểm thử xử lý đồng thời và tự triển khai Docker lên máy chủ Linux riêng.</span>
+                <span class="t-en">Re-architected from scratch with 17 Spring Boot REST controllers and 20 Flyway-managed PostgreSQL 16 tables. Added the 3-mode Suộc exam engine, single-file deck splitter, live VietQR and PayOS webhooks, 12 JUnit concurrency and security test suites, and automated Docker CI/CD to my own Ubuntu VPS.</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="brief-card gx-spot">
+          <span class="bc-tag"><span class="t-vi">Ba nhóm người dùng trong hệ thống</span><span class="t-en">Three role-based workspaces</span></span>
+          <h3>
+            <span class="t-vi">Không chỉ có trang học viên hiển thị bên ngoài</span>
+            <span class="t-en">Complete workflows across Students, Instructors, and Admins</span>
+          </h3>
+          <p>
+            <span class="t-vi">Khi truy cập không đăng nhập, trang web chỉ hiển thị danh mục công khai dành cho người học. Phía sau hệ thống phân quyền RBAC là đầy đủ ba không gian làm việc tách biệt:</span>
+            <span class="t-en">Visitors browsing without an account see the public student catalog. Behind role-based access control, the backend powers three distinct workspaces:</span>
+          </p>
+
+          <div class="role-list">
+            <div class="role-item">
+              <div class="role-name">
+                <span><span class="t-vi">Phân hệ Học viên</span><span class="t-en">Student workspace</span></span>
+                <span class="role-badge">ROLE_STUDENT</span>
+              </div>
+              <p>
+                <span class="t-vi">Xem video học thử, thêm khóa học vào giỏ và áp mã giảm giá, quét mã VietQR mở khóa tự động, ôn bài bằng Flashcard 3D hoặc làm đề tính giờ, lưu lại câu làm sai và nhận chứng chỉ có mã tra cứu.</span>
+                <span class="t-en">Watch preview lectures, apply cart coupons, buy courses via VietQR, study with 3D flashcards or timed exams, review missed questions, and earn verifiable certificates.</span>
+              </p>
+            </div>
+
+            <div class="role-item">
+              <div class="role-name">
+                <span><span class="t-vi">Phân hệ Quản lý giảng dạy</span><span class="t-en">Instructor studio</span></span>
+                <span class="role-badge">ROLE_INSTRUCTOR</span>
+              </div>
+              <p>
+                <span class="t-vi">Tạo khóa học và sắp xếp chương mục bài giảng, tải lên một tệp ngân hàng câu hỏi để hệ thống tự động tách thành các đề 50 câu, theo dõi số lượt ghi danh và gửi yêu cầu rút doanh thu.</span>
+                <span class="t-en">Create courses and chapter outlines, upload a single question file to auto-split into 50-question decks, monitor student enrollments, and submit payout requests.</span>
+              </p>
+            </div>
+
+            <div class="role-item">
+              <div class="role-name">
+                <span><span class="t-vi">Phân hệ Quản trị hệ thống</span><span class="t-en">Admin control panel</span></span>
+                <span class="role-badge">ROLE_ADMIN</span>
+              </div>
+              <p>
+                <span class="t-vi">Kiểm duyệt khóa học trước khi cho hiển thị công khai, kiểm tra bảng đối soát các giao dịch chuyển khoản sai nội dung, duyệt lệnh rút tiền của giảng viên và quản lý tài khoản toàn trang.</span>
+                <span class="t-en">Review and approve courses before publication, reconcile mismatched bank transfers from the payment audit table, approve instructor withdrawals, and manage users.</span>
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 2: INTERACTIVE LIVE SCREENS EXPLORER (#screens)
+         ====================================================================== -->
+    <section id="screens" class="screens-section">
+      <div class="screens-head">
+        <div>
+          <div class="meta-tag">
+            <span class="dot"></span>
+            <span class="t-vi">Ảnh chụp trực tiếp từ trang web đang mở</span>
+            <span class="t-en">Screenshots taken from the live site</span>
+          </div>
+          <h2 class="sec-title">
+            <span class="t-vi">Các màn hình chính trên Ftech</span>
+            <span class="t-en">Main screens on Ftech</span>
+          </h2>
+        </div>
+        <a class="link" href="https://vluxdc.online/home" target="_blank" rel="noopener">
+          <span class="t-vi">Mở vluxdc.online ở tab mới ↗</span>
+          <span class="t-en">Open vluxdc.online in new tab ↗</span>
+        </a>
+      </div>
+
+      <div class="screen-tabs" id="screenTabs" role="tablist" aria-label="Ftech live screens">
+        <button type="button" class="sc-tab on" role="tab" aria-selected="true" data-idx="0">
+          <span class="t-vi">Trang chủ</span><span class="t-en">Home page</span>
+        </button>
+        <button type="button" class="sc-tab" role="tab" aria-selected="false" data-idx="1">
+          <span class="t-vi">Danh sách khóa học</span><span class="t-en">Course list</span>
+        </button>
+        <button type="button" class="sc-tab" role="tab" aria-selected="false" data-idx="2">
+          <span class="t-vi">Nội dung bài giảng</span><span class="t-en">Course detail</span>
+        </button>
+        <button type="button" class="sc-tab" role="tab" aria-selected="false" data-idx="3">
+          <span class="t-vi">Kho đề Suộc</span><span class="t-en">Exam bank</span>
+        </button>
+        <button type="button" class="sc-tab" role="tab" aria-selected="false" data-idx="4">
+          <span class="t-vi">Phòng luyện đề</span><span class="t-en">Practice desk</span>
+        </button>
+      </div>
+
+      <div class="explorer-grid">
+        <div class="app-window gx-spot">
+          <div class="aw-bar">
+            <span class="aw-status"><i class="aw-dot"></i> <span id="exBadge">TRANG CHỦ</span></span>
+            <a class="aw-url" id="exUrlText" href="https://vluxdc.online/home" target="_blank" rel="noopener">vluxdc.online</a>
+            <div class="aw-actions">
+              <a class="aw-open" id="exOpenTop" href="https://vluxdc.online/home" target="_blank" rel="noopener">
+                <span class="t-vi">Mở trang này ↗</span><span class="t-en">Open page ↗</span>
+              </a>
+              <button type="button" class="aw-zoom" id="exZoomBtn" data-zoom-src="assets/projects/ftech/ftech_home_hero.png" data-zoom-title="Trang chủ Ftech LMS" aria-label="Expand screenshot">⤢</button>
+            </div>
+          </div>
+          <div class="aw-screen">
+            <img id="exImg" src="assets/projects/ftech/ftech_home_hero.png" alt="Giao diện Ftech LMS thực tế">
+          </div>
+        </div>
+
+        <aside class="explorer-info gx-spot" aria-live="polite">
+          <div class="ei-top">
+            <span class="ei-route" id="eiRoute">Giao diện người học</span>
+            <h3 class="ei-title" id="eiTitle">Trang chủ và thanh tìm kiếm nhanh</h3>
+            <p class="ei-desc" id="eiDesc">Khi mới vào trang, người học chọn ngay giữa việc học theo khóa dài hạn hoặc vào kho đề Suộc để ôn thi nhanh cho từng môn.</p>
+            <ul class="ei-points" id="eiPoints">
+              <li>Ô tìm kiếm nhanh bằng phím tắt Ctrl + K kèm nút đổi nền sáng tối ngay trên thanh menu.</li>
+              <li>Giỏ hàng mở trượt bên cạnh màn hình để nhập mã giảm giá mà không phải chuyển trang.</li>
+              <li>Hiển thị riêng danh sách khóa học mới và các bộ đề ôn thi đang mở trên hệ thống.</li>
+            </ul>
+          </div>
+          <div class="ei-cta">
+            <a class="btn btn-primary" id="eiLiveBtn" data-mag href="https://vluxdc.online/home" target="_blank" rel="noopener">
+              <i class="btn-live-dot" aria-hidden="true"></i>
+              <span class="t-vi">Xem trực tiếp trang này ↗</span>
+              <span class="t-en">Open this page live ↗</span>
+            </a>
+            <button type="button" class="link" id="eiZoomLink" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:inherit">
+              <span class="t-vi">Phóng to ảnh ⤢</span>
+              <span class="t-en">View full size ⤢</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 3: STICKY 2-COLUMN ENGINEERING NOTES (#architecture)
+         ====================================================================== -->
+    <section id="architecture" class="pillars-section">
+      <div class="pv-wrap">
+        <aside class="pv-aside">
+          <div class="pv-sticky">
+            <div>
+              <div class="meta-tag">
+                <span class="dot"></span>
+                <span class="t-vi">Cấu trúc kỹ thuật phía sau</span>
+                <span class="t-en">How the backend works</span>
+              </div>
+              <h2 class="sec-title">
+                <span class="t-vi">Cách mình xây dựng hệ thống</span>
+                <span class="t-en">How I built the system</span>
+              </h2>
+              <p class="pv-lead">
+                <span class="t-vi">Từ bản bài tập môn học ban đầu, mình viết lại phần lõi bằng Spring Boot và PostgreSQL để đưa lên chạy thực tế, tập trung vào tốc độ tải trang, bảo vệ kho đề và tự động hóa khâu thanh toán.</span>
+                <span class="t-en">Starting from an earlier class project, I rebuilt the backend with Spring Boot and PostgreSQL for real web traffic, focusing on fast routing, exam protection, and automatic QR payments.</span>
+              </p>
+            </div>
+
+            <nav class="pv-nav" aria-label="Backend modules">
+              <a class="pv-step on" href="#pillar-1">
+                <span class="t-vi">Tổ chức khóa học và bộ đề</span>
+                <span class="t-en">Courses and exam decks</span>
+              </a>
+              <a class="pv-step" href="#pillar-2">
+                <span class="t-vi">Thanh toán mã QR tự động</span>
+                <span class="t-en">Automatic QR payments</span>
+              </a>
+              <a class="pv-step" href="#pillar-3">
+                <span class="t-vi">Phân quyền và giữ an toàn kho đề</span>
+                <span class="t-en">Account and quiz protection</span>
+              </a>
+              <a class="pv-step" href="#pillar-4">
+                <span class="t-vi">Cơ sở dữ liệu và tối ưu bộ nhớ</span>
+                <span class="t-en">Database and memory tuning</span>
+              </a>
+            </nav>
+
+            <div class="pv-active-box">
+              <span class="pv-ab-label"><span class="t-vi">Phần đang xem</span><span class="t-en">Current section</span></span>
+              <span class="pv-ab-title" id="pvAbTitle">Tổ chức khóa học và bộ đề</span>
+              <span class="pv-ab-metric" id="pvAbMetric">Tách riêng bài giảng dài hạn và đề ôn tập nhanh</span>
+            </div>
+
+            <div class="pv-quick-stats">
+              <div class="pv-stat">
+                <span class="pv-stat-n">3 chế độ</span>
+                <span class="pv-stat-l"><span class="t-vi">Flashcard 3D, Quiz, Thi thử</span><span class="t-en">Flashcards, Quiz, Mock exam</span></span>
+              </div>
+              <div class="pv-stat">
+                <span class="pv-stat-n">60 lượt</span>
+                <span class="pv-stat-l"><span class="t-vi">Giới hạn chấm mỗi phút</span><span class="t-en">Answer checks per minute</span></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pv-cards">
+          <!-- Pillar 01 -->
+          <article class="pv-card gx-spot" id="pillar-1">
+            <div class="pv-card-top">
+              <span><span class="t-vi">Luồng học tập</span><span class="t-en">Study workflow</span></span>
+            </div>
+            <h3>
+              <span class="t-vi">Tách riêng luồng học video và kho đề trắc nghiệm</span>
+              <span class="t-en">Separate paths for video courses and exam practice</span>
+            </h3>
+            <p>
+              <span class="t-vi">Thay vì gộp chung bài giảng video với đề trắc nghiệm làm giao diện bị rối, mình tách hẳn thành hai khu vực độc lập để người học cần gì thì vào thẳng đúng phần đó.</span>
+              <span class="t-en">Combining video lessons and large question banks in one view felt cluttered, so I split them into two clean catalogs tailored to how students study.</span>
+            </p>
+            <ul class="pv-bullets">
+              <li>
+                <span class="t-vi">Đường dẫn trang web hiển thị rõ theo tên bài học nên khi bấm tải lại trang, lùi trang hay gửi link cho bạn bè đều mở đúng vị trí đang xem.</span>
+                <span class="t-en">Readable URLs match each course and subject name, so browser refresh, back buttons, and shared links always land on the right screen.</span>
+              </li>
+              <li>
+                <span class="t-vi">Tiến độ làm câu hỏi, danh sách câu sai và câu đánh dấu được lưu trên cơ sở dữ liệu nên đổi sang điện thoại vẫn học tiếp được ngay.</span>
+                <span class="t-en">Quiz progress, missed questions, and bookmarks save to PostgreSQL so students can pick up right where they left off on their phone.</span>
+              </li>
+              <li>
+                <span class="t-vi">Trang dành cho giảng viên hỗ trợ tải lên một tệp câu hỏi duy nhất, hệ thống tự cắt nhỏ thành từng đề 50 câu thay vì phải nhập tay từng câu một.</span>
+                <span class="t-en">Instructors upload a single question file and the studio tool splits it automatically into 50-question practice decks.</span>
+              </li>
+            </ul>
+            <div class="pv-footer">
+              <span class="pv-pill">Readable URLs</span>
+              <span class="pv-pill">Saved Progress</span>
+              <span class="pv-pill">Single File Importer</span>
+              <span class="pv-pill">Course Certificates</span>
+            </div>
+          </article>
+
+          <!-- Pillar 02 -->
+          <article class="pv-card gx-spot" id="pillar-2">
+            <div class="pv-card-top">
+              <span><span class="t-vi">Thanh toán</span><span class="t-en">Payments</span></span>
+            </div>
+            <h3>
+              <span class="t-vi">Tự động mở khóa học sau khi quét mã chuyển khoản</span>
+              <span class="t-en">Instant course access after QR bank transfer</span>
+            </h3>
+            <p>
+              <span class="t-vi">Để người học không phải chụp màn hình biên lai chờ duyệt thủ công, phần thanh toán được nối trực tiếp với mã chuyển khoản VietQR và cổng nhận thông báo giao dịch từ PayOS.</span>
+              <span class="t-en">Students do not have to send transfer screenshots and wait for manual approval. Checkout generates a VietQR code and listens for verified PayOS payment callbacks.</span>
+            </p>
+            <ul class="pv-bullets">
+              <li>
+                <span class="t-vi">Tự tạo mã QR ngân hàng kèm nội dung chuyển khoản khớp với đơn hàng và kiểm tra chữ ký bảo mật ngay khi có thông báo tiền về.</span>
+                <span class="t-en">Builds a bank QR code tied to the order ID and verifies the webhook signature before activating access.</span>
+              </li>
+              <li>
+                <span class="t-vi">Các giao dịch chuyển lệch số tiền hoặc sai nội dung được ghi riêng vào bảng đối soát để quản trị viên dễ kiểm tra và hỗ trợ lại.</span>
+                <span class="t-en">Mismatched transfer amounts or notes are logged into an audit table so admins can review and resolve them safely.</span>
+              </li>
+              <li>
+                <span class="t-vi">Viết riêng bộ kiểm thử xử lý đồng thời trên ví và đơn hàng để đảm bảo khi có nhiều yêu cầu gửi lên cùng lúc cũng không xảy ra lỗi trừ tiền hai lần hoặc mở khóa nhầm.</span>
+                <span class="t-en">Covered wallet deductions and order activation with multi-threaded concurrency integration tests to prevent double charges or duplicate enrollments.</span>
+              </li>
+            </ul>
+            <div class="pv-footer">
+              <span class="pv-pill">VietQR</span>
+              <span class="pv-pill">PayOS Webhook</span>
+              <span class="pv-pill">Promo Coupons</span>
+              <span class="pv-pill">Order Reconciliation</span>
+            </div>
+          </article>
+
+          <!-- Pillar 03 -->
+          <article class="pv-card gx-spot" id="pillar-3">
+            <div class="pv-card-top">
+              <span><span class="t-vi">Bảo mật</span><span class="t-en">Security</span></span>
+            </div>
+            <h3>
+              <span class="t-vi">Giữ an toàn tài khoản và hạn chế tải trộm bộ đề</span>
+              <span class="t-en">Preventing account sharing and automated quiz scraping</span>
+            </h3>
+            <p>
+              <span class="t-vi">Với trang web có tài liệu và đề ôn thi trả phí, hai vấn đề hay gặp nhất là một tài khoản chia cho nhiều người dùng chung và dùng công cụ tự động quét sạch đáp án.</span>
+              <span class="t-en">For paid study sites, the two most common problems are one account shared across many people and scripts scraping the entire answer bank.</span>
+            </p>
+            <ul class="pv-bullets">
+              <li>
+                <span class="t-vi">Sử dụng phiên đăng nhập JWT qua HTTPS và tự động đăng xuất thiết bị cũ nếu tài khoản đăng nhập sang một máy khác.</span>
+                <span class="t-en">Uses JWT cookies over HTTPS and logs out older sessions whenever the same account signs in on a new device.</span>
+              </li>
+              <li>
+                <span class="t-vi">Kiểm tra quyền sở hữu khóa học ở từng yêu cầu lấy câu hỏi và chấm điểm, đồng thời ẩn hoàn toàn các bộ đề đang soạn thảo.</span>
+                <span class="t-en">Verifies course ownership on every quiz check and flashcard request while keeping unpublished drafts hidden from public routes.</span>
+              </li>
+              <li>
+                <span class="t-vi">Giới hạn tối đa 60 lượt kiểm tra đáp án mỗi phút trên mỗi tài khoản để chặn các đoạn mã chạy tự động cào dữ liệu.</span>
+                <span class="t-en">Caps quiz answer checks at 60 requests per minute per user to stop automated scraping scripts.</span>
+              </li>
+            </ul>
+            <div class="pv-footer">
+              <span class="pv-pill">Spring Security</span>
+              <span class="pv-pill">JWT Auth</span>
+              <span class="pv-pill">Single Active Session</span>
+              <span class="pv-pill">Rate Limiting</span>
+            </div>
+          </article>
+
+          <!-- Pillar 04 -->
+          <article class="pv-card gx-spot" id="pillar-4">
+            <div class="pv-card-top">
+              <span><span class="t-vi">Cơ sở dữ liệu</span><span class="t-en">Database</span></span>
+            </div>
+            <h3>
+              <span class="t-vi">Quản lý bảng bằng Flyway và tinh chỉnh RAM cho VPS</span>
+              <span class="t-en">Flyway schema migrations and memory tuning for lean VPS</span>
+            </h3>
+            <p>
+              <span class="t-vi">Hệ thống chạy trên máy chủ VPS cấu hình vừa phải nên mình cân chỉnh kỹ mức sử dụng RAM của Java và PostgreSQL 16 để trang phản hồi mượt mà không bị treo.</span>
+              <span class="t-en">Because the app runs on a compact Linux VPS, I tuned both the Java heap and PostgreSQL 16 buffers so responses stay fast under steady memory limits.</span>
+            </p>
+            <ul class="pv-bullets">
+              <li>
+                <span class="t-vi">Dùng Flyway để quản lý thay đổi cấu trúc bảng, giúp những lần cập nhật tính năng mới không làm sai lệch dữ liệu cũ của người học.</span>
+                <span class="t-en">Flyway manages versioned SQL migrations with schema validation enabled at startup so updates never corrupt existing student records.</span>
+              </li>
+              <li>
+                <span class="t-vi">Tự động làm mới bộ nhớ đệm đề thi ngay khi quản trị viên duyệt khóa học để trang chủ hiển thị nội dung mới ngay lập tức.</span>
+                <span class="t-en">Clears cached exam lists automatically as soon as an admin approves a course so newly published content appears right away.</span>
+              </li>
+              <li>
+                <span class="t-vi">Bật chế độ tắt ứng dụng an toàn trong 20 giây mỗi lần khởi động lại để xử lý nốt các yêu cầu đang dở dang của người dùng.</span>
+                <span class="t-en">Graceful 20-second shutdown finishes in-flight requests cleanly whenever a new container version rolls out.</span>
+              </li>
+            </ul>
+            <div class="pv-footer">
+              <span class="pv-pill">PostgreSQL 16</span>
+              <span class="pv-pill">Flyway Migrations</span>
+              <span class="pv-pill">HikariCP</span>
+              <span class="pv-pill">Graceful Shutdown</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCENE 4: SERVER DEPLOYMENT & LIVE LAUNCH BANNER (#ops)
+         ====================================================================== -->
+    <section id="ops" class="ops-section">
+      <div class="meta-tag">
+        <span class="dot"></span>
+        <span class="t-vi">Vận hành thực tế trên máy chủ Linux</span>
+        <span class="t-en">Running on an Ubuntu VPS</span>
+      </div>
+      <h2 class="sec-title">
+        <span class="t-vi">Quy trình cập nhật và sao lưu dữ liệu</span>
+        <span class="t-en">Automated updates and off-site backups</span>
+      </h2>
+      <p class="sec-sub">
+        <span class="t-vi">Mỗi khi mình đẩy mã nguồn mới lên GitHub, hệ thống tự kiểm tra lỗi, sao lưu cơ sở dữ liệu rồi mới cập nhật bản mới lên tên miền <code>vluxdc.online</code>.</span>
+        <span class="t-en">Every push to the main branch runs automated tests, backs up the database, and rolls out the updated container to <code>vluxdc.online</code>.</span>
+      </p>
+
+      <div class="ops-flow" aria-label="Deployment steps">
+        <div class="ops-node gx-spot">
+          <div class="ops-step"><span>BƯỚC 01</span><i>TEST</i></div>
+          <h3><span class="t-vi">Kiểm thử trên GitHub</span><span class="t-en">Automated CI tests</span></h3>
+          <p><span class="t-vi">GitHub Actions tự kiểm tra cú pháp JavaScript và chạy bộ test Java trên PostgreSQL 16 trước khi cho phép cập nhật.</span><span class="t-en">GitHub Actions checks JavaScript syntax and runs JUnit tests against PostgreSQL 16 on JDK 21.</span></p>
+        </div>
+        <div class="ops-node gx-spot">
+          <div class="ops-step"><span>BƯỚC 02</span><i>CONFIG</i></div>
+          <h3><span class="t-vi">Kiểm tra biến môi trường</span><span class="t-en">Config safety check</span></h3>
+          <p><span class="t-vi">Kịch bản trên máy chủ tự dừng lại nếu phát hiện mật khẩu mặc định, khóa bảo mật yếu hoặc còn bật chế độ thử nghiệm.</span><span class="t-en">The deploy script stops early if default passwords, short JWT keys, or test flags are still turned on.</span></p>
+        </div>
+        <div class="ops-node gx-spot">
+          <div class="ops-step"><span>BƯỚC 03</span><i>DOCKER</i></div>
+          <h3><span class="t-vi">Khởi chạy bằng Docker</span><span class="t-en">Docker rollout</span></h3>
+          <p><span class="t-vi">Đóng gói ứng dụng vào Docker với mức RAM cố định và chờ hệ thống báo hoạt động ổn định mới mở nhận truy cập.</span><span class="t-en">Rebuilds memory-limited containers bound to localhost and waits until the health endpoint reports ready.</span></p>
+        </div>
+        <div class="ops-node gx-spot">
+          <div class="ops-step"><span>BƯỚC 04</span><i>HTTPS</i></div>
+          <h3><span class="t-vi">Cấp chứng chỉ SSL</span><span class="t-en">Caddy HTTPS proxy</span></h3>
+          <p><span class="t-vi">Caddy đứng phía trước tự động gia hạn chứng chỉ HTTPS, nén dữ liệu tải trang và ẩn cổng nội bộ của máy chủ.</span><span class="t-en">Caddy manages Let's Encrypt TLS certificates, compresses responses, and hides internal application ports.</span></p>
+        </div>
+        <div class="ops-node gx-spot">
+          <div class="ops-step"><span>BƯỚC 05</span><i>BACKUP</i></div>
+          <h3><span class="t-vi">Sao lưu lên đám mây</span><span class="t-en">Cloudflare R2 backup</span></h3>
+          <p><span class="t-vi">Tự động xuất bản sao dữ liệu PostgreSQL trước mỗi lần cập nhật và đồng bộ lên Cloudflare R2 để phòng sự cố.</span><span class="t-en">Exports a fresh PostgreSQL snapshot before each update and syncs it off-site to Cloudflare R2 storage.</span></p>
+        </div>
+      </div>
+
+      <div class="sys-strip" aria-label="Technologies used">
+        <span class="sys-label"><span class="t-vi">Công nghệ sử dụng:</span><span class="t-en">Built and hosted with:</span></span>
+        <span class="sys-chip"><i></i> Java 21, Spring Boot</span>
+        <span class="sys-chip"><i></i> Spring Security, JWT</span>
+        <span class="sys-chip"><i></i> PostgreSQL 16, Flyway</span>
+        <span class="sys-chip"><i></i> VietQR, PayOS</span>
+        <span class="sys-chip"><i></i> Docker, Ubuntu VPS</span>
+        <span class="sys-chip"><i></i> Caddy, Cloudflare R2</span>
+      </div>
+
+      <!-- Direct Live Website Call-To-Action -->
+      <div class="cta-banner gx-spot">
+        <div class="cta-copy">
+          <h3>
+            <span class="t-vi">Ghé thăm trang web đang hoạt động</span>
+            <span class="t-en">Try the live website</span>
+          </h3>
+          <p>
+            <span class="t-vi">Ftech LMS đang mở trực tuyến tại <strong>vluxdc.online</strong>. Bạn có thể vào xem danh sách khóa học, mở bài giảng học thử miễn phí hoặc làm thử một bộ đề trắc nghiệm ngay trên trình duyệt.</span>
+            <span class="t-en">Ftech LMS is running online at <strong>vluxdc.online</strong>. Feel free to browse the courses, watch a free preview lesson, or test out the flashcard and quiz modes directly in your browser.</span>
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary" data-mag href="https://vluxdc.online/home" target="_blank" rel="noopener">
+            <i class="btn-live-dot" aria-hidden="true"></i>
+            <span class="t-vi">Truy cập vluxdc.online</span>
+            <span class="t-en">Open vluxdc.online</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn" data-mag href="https://vluxdc.online/suoc" target="_blank" rel="noopener">
+            <span class="t-vi">Xem kho đề Suộc</span>
+            <span class="t-en">Open Suộc exam bank</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn" data-mag href="https://vluxdc.online/courses" target="_blank" rel="noopener">
+            <span class="t-vi">Xem các khóa học</span>
+            <span class="t-en">Browse courses</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="btm-nav">
+      <a href="projects.html" class="btn" data-mag>
+        <span class="t-vi">← Quay lại danh mục dự án</span>
+        <span class="t-en">← Back to all projects</span>
+      </a>
+      <a href="index.html" class="link">
+        <span class="t-vi">Về trang chủ</span>
+        <span class="t-en">Back to home</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>VLUX®  Nguyễn Phát Tài, Cần Thơ</span>
+      <a class="link" href="https://vluxdc.online/home" target="_blank" rel="noopener">vluxdc.online ↗</a>
+    </footer>
+  </div>
+</main>
+
+<!-- Fullscreen Pan & Wheel-Zoom Lightbox -->
+<div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zmCaption">
+  <div class="zm-top">
+    <span class="zm-title" id="zmCaption">Ftech LMS</span>
+    <div class="zm-controls">
+      <button type="button" class="zm-btn" id="zmOut" aria-label="Zoom out">−</button>
+      <button type="button" class="zm-btn" id="zmReset" aria-label="Reset zoom">100%</button>
+      <button type="button" class="zm-btn" id="zmIn" aria-label="Zoom in">+</button>
+      <button type="button" class="zm-btn" id="zmClose" aria-label="Close preview">✕</button>
+    </div>
+  </div>
+  <div class="zm-stage" id="zmStage">
+    <img id="zmImg" src="assets/projects/ftech/ftech_home_hero.png" alt="Ảnh phóng to giao diện Ftech LMS">
+  </div>
+</div>
+
+<script>
+var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var fine = matchMedia('(hover:hover)').matches;
+
+/* Live Screens Data (Natural Human Voice, Zero Slashes or Em-Dashes) */
+var SCREENS = [
+  {
+    badgeVi: 'TRANG CHỦ',
+    badgeEn: 'HOME PAGE',
+    routeVi: 'Giao diện người học',
+    routeEn: 'Student view',
+    url: 'https://vluxdc.online/home',
+    domainLabel: 'vluxdc.online',
+    img: 'assets/projects/ftech/ftech_home_hero.png',
+    vi: {
+      title: 'Trang chủ và thanh tìm kiếm nhanh',
+      desc: 'Khi mới vào trang, người học chọn ngay giữa việc học theo khóa dài hạn hoặc vào kho đề Suộc để ôn thi nhanh cho từng môn.',
+      points: [
+        'Ô tìm kiếm nhanh bằng phím tắt Ctrl + K kèm nút đổi nền sáng tối ngay trên thanh menu.',
+        'Giỏ hàng mở trượt bên cạnh màn hình để nhập mã giảm giá mà không phải chuyển trang.',
+        'Hiển thị riêng danh sách khóa học mới và các bộ đề ôn thi đang mở trên hệ thống.'
+      ]
+    },
+    en: {
+      title: 'Home page and quick search',
+      desc: 'Right from the landing screen, visitors can pick between full programming courses or subject exam decks inside the Suộc bank.',
+      points: [
+        'Quick search bar with Ctrl + K shortcut and a theme toggle button in the top navigation.',
+        'Slide-out cart drawer for checking orders and applying promo codes without leaving the page.',
+        'Separate sections highlighting recent coding courses and subject practice packs.'
+      ]
+    }
+  },
+  {
+    badgeVi: 'KHÓA HỌC',
+    badgeEn: 'COURSES',
+    routeVi: 'Danh mục khóa học',
+    routeEn: 'Course catalog',
+    url: 'https://vluxdc.online/courses',
+    domainLabel: 'vluxdc.online',
+    img: 'assets/projects/ftech/ftech_courses_catalog.png',
+    vi: {
+      title: 'Tìm khóa học theo mảng kiến thức',
+      desc: 'Danh sách khóa học được chia sẵn theo từng mảng như Java Spring, giao diện Web, Cloud và Cơ sở dữ liệu để người học dễ chọn.',
+      points: [
+        'Lọc nhanh các khóa miễn phí để học ngay hoặc các khóa chuyên sâu có thu phí.',
+        'Gõ tên môn để lọc kết quả tức thì ngay trên trình duyệt mà không cần tải lại trang.',
+        'Mỗi thẻ khóa học ghi rõ số bài giảng, tên giảng viên và nội dung chính sẽ học.'
+      ]
+    },
+    en: {
+      title: 'Browse courses by topic',
+      desc: 'Courses are grouped into clear tracks like Java Spring, Web Frontend, Cloud, and Databases so students can filter what they need.',
+      points: [
+        'Switch between free starter courses and paid courses with a single filter dropdown.',
+        'Instant keyword search filters the course cards right in the browser without reloading.',
+        'Each card shows the instructor name, lesson count, and a short summary of what is covered.'
+      ]
+    }
+  },
+  {
+    badgeVi: 'BÀI GIẢNG',
+    badgeEn: 'CURRICULUM',
+    routeVi: 'Chi tiết môn học',
+    routeEn: 'Course outline',
+    url: 'https://vluxdc.online/courses/lap-trinh-java-spring-boot-3-microservices-2026',
+    domainLabel: 'vluxdc.online',
+    img: 'assets/projects/ftech/ftech_course_detail.png',
+    vi: {
+      title: 'Cấu trúc chương học và bài xem thử',
+      desc: 'Trang chi tiết cho xem trước danh sách từng chương, mục tiêu đạt được sau khóa học và nút đăng ký ở cột bên phải.',
+      points: [
+        'Mở xem thử các video bài giảng mẫu hoàn toàn miễn phí trước khi quyết định đăng ký.',
+        'Kết hợp cả bài giảng video, tài liệu đọc thêm và khu vực bình luận hỏi đáp dưới mỗi bài.',
+        'Lưu lại các bài đã học xong và cấp chứng chỉ có mã tra cứu sau khi hoàn thành khóa.'
+      ]
+    },
+    en: {
+      title: 'Chapter outline and free preview lessons',
+      desc: 'The course page lays out what students will learn, the full chapter breakdown, and an enrollment card pinned on the right.',
+      points: [
+        'Includes free video preview lessons so visitors can check teaching quality before signing up.',
+        'Combines video lessons, reading notes, and a comment section underneath each lecture.',
+        'Marks completed lessons automatically and generates a verifiable completion certificate.'
+      ]
+    }
+  },
+  {
+    badgeVi: 'KHO ĐỀ SUỘC',
+    badgeEn: 'SUỘC BANK',
+    routeVi: 'Ngân hàng câu hỏi',
+    routeEn: 'Question bank',
+    url: 'https://vluxdc.online/suoc',
+    domainLabel: 'vluxdc.online',
+    img: 'assets/projects/ftech/ftech_suoc_catalog.png',
+    vi: {
+      title: 'Ngân hàng câu hỏi gom theo từng môn',
+      desc: 'Kho Suộc tách riêng các bộ câu hỏi trắc nghiệm theo mã môn học để sinh viên ôn tập trước kỳ thi gọn và tập trung hơn.',
+      points: [
+        'Mỗi môn gom sẵn nhiều đề nhỏ kèm tổng số câu hỏi và lời giải chi tiết cho từng câu.',
+        'Có sẵn đề miễn phí để làm thử và gói đầy đủ mở khóa vĩnh viễn bằng mã QR ngân hàng.',
+        'Tìm kiếm nhanh theo mã môn hoặc lọc lại những bộ đề tài khoản đã mở khóa.'
+      ]
+    },
+    en: {
+      title: 'Question banks organized by subject',
+      desc: 'The Suộc catalog groups multiple-choice question packs by subject code so students can focus on exam revision.',
+      points: [
+        'Bundles hundreds of questions per subject into smaller decks with answer explanations.',
+        'Offers free practice sets alongside full subject bundles purchased permanently via VietQR.',
+        'Search by subject code or filter down to packs already owned by your account.'
+      ]
+    }
+  },
+  {
+    badgeVi: 'PHÒNG LUYỆN ĐỀ',
+    badgeEn: 'PRACTICE DESK',
+    routeVi: 'Không gian ôn bài',
+    routeEn: 'Study modes',
+    url: 'https://vluxdc.online/suoc/lap-trinh-java-spring-boot-3-microservices-2026',
+    domainLabel: 'vluxdc.online',
+    img: 'assets/projects/ftech/ftech_suoc_workspace.png',
+    vi: {
+      title: 'Ba cách ôn bài trong cùng một bộ đề',
+      desc: 'Bên trong mỗi môn, người học tự chọn cách ôn phù hợp tùy theo lúc mới học thuộc khái niệm hay lúc cần bấm giờ giải đề.',
+      points: [
+        'Lật thẻ Flashcard 3D để nhớ thuật ngữ, làm Quiz biết đúng sai ngay hoặc bấm giờ Thi thử.',
+        'Tự động gom riêng các câu làm sai và câu đã đánh dấu để ôn lại trước ngày thi.',
+        'Đồng bộ tiến độ làm bài lên máy chủ và cho phép xóa kết quả cũ khi muốn làm lại từ đầu.'
+      ]
+    },
+    en: {
+      title: 'Three ways to study inside each subject',
+      desc: 'Inside a subject pack, students switch between memorizing terms, practicing questions at their own pace, or taking a timed test.',
+      points: [
+        'Choose between 3D Flashcards, instant-feedback Quiz mode, and timed Mock Exam mode.',
+        'Collects wrong answers and bookmarked questions automatically for targeted review.',
+        'Saves progress on the server in real time with a reset button whenever you want a fresh run.'
+      ]
+    }
+  }
+];
+
+var pillarMeta = {
+  'pillar-1': {
+    vi: { title: 'Tổ chức khóa học và bộ đề', metric: 'Tách riêng bài giảng dài hạn và đề ôn tập nhanh' },
+    en: { title: 'Courses and exam decks', metric: 'Separate catalogs for video courses and exam banks' }
+  },
+  'pillar-2': {
+    vi: { title: 'Thanh toán mã QR tự động', metric: 'Quét mã VietQR, đối soát tự động qua PayOS' },
+    en: { title: 'Automatic QR payments', metric: 'VietQR bank transfer with PayOS webhook verification' }
+  },
+  'pillar-3': {
+    vi: { title: 'Phân quyền và giữ an toàn kho đề', metric: 'Đăng nhập đơn phiên và giới hạn tốc độ chấm bài' },
+    en: { title: 'Account and quiz protection', metric: 'Single active session and quiz rate limiting' }
+  },
+  'pillar-4': {
+    vi: { title: 'Cơ sở dữ liệu và tối ưu bộ nhớ', metric: 'PostgreSQL 16 quản lý bảng an toàn bằng Flyway' },
+    en: { title: 'Database and memory tuning', metric: 'PostgreSQL 16 with versioned Flyway migrations' }
+  }
+};
+
+var currentLang = localStorage.getItem('vlux_lang') || 'vi';
+var currentScreenIdx = 0;
+
+var exBadge = document.getElementById('exBadge'),
+    exUrlText = document.getElementById('exUrlText'),
+    exOpenTop = document.getElementById('exOpenTop'),
+    exZoomBtn = document.getElementById('exZoomBtn'),
+    exImg = document.getElementById('exImg'),
+    eiRoute = document.getElementById('eiRoute'),
+    eiTitle = document.getElementById('eiTitle'),
+    eiDesc = document.getElementById('eiDesc'),
+    eiPoints = document.getElementById('eiPoints'),
+    eiLiveBtn = document.getElementById('eiLiveBtn'),
+    eiZoomLink = document.getElementById('eiZoomLink'),
+    pvAbTitle = document.getElementById('pvAbTitle'),
+    pvAbMetric = document.getElementById('pvAbMetric');
+
+function renderScreenExplorer() {
+  var s = SCREENS[currentScreenIdx];
+  var isEn = currentLang === 'en';
+  var copy = isEn ? s.en : s.vi;
+  exBadge.textContent = isEn ? s.badgeEn : s.badgeVi;
+  exUrlText.textContent = s.domainLabel;
+  exUrlText.href = s.url;
+  exOpenTop.href = s.url;
+  eiLiveBtn.href = s.url;
+  eiRoute.textContent = isEn ? s.routeEn : s.routeVi;
+  eiTitle.textContent = copy.title;
+  eiDesc.textContent = copy.desc;
+  eiPoints.innerHTML = '';
+  copy.points.forEach(function(pt) {
+    var li = document.createElement('li');
+    li.textContent = pt;
+    eiPoints.appendChild(li);
+  });
+  exZoomBtn.setAttribute('data-zoom-src', s.img);
+  exZoomBtn.setAttribute('data-zoom-title', copy.title);
+  if (exImg.getAttribute('src') !== s.img) {
+    exImg.style.opacity = '0.35';
+    setTimeout(function() {
+      exImg.setAttribute('src', s.img);
+      exImg.setAttribute('alt', copy.title);
+      exImg.style.opacity = '1';
+    }, 110);
+  }
+}
+
+function setLanguage(lang) {
+  currentLang = (lang === 'en') ? 'en' : 'vi';
+  document.documentElement.setAttribute('lang', currentLang);
+  localStorage.setItem('vlux_lang', currentLang);
+  document.querySelectorAll('.lang-btn').forEach(function(btn) {
+    btn.setAttribute('aria-pressed', btn.getAttribute('data-lang') === currentLang ? 'true' : 'false');
+  });
+  renderScreenExplorer();
+  if (pvAbTitle && pvAbMetric) {
+    var activeStep = document.querySelector('.pv-step.on');
+    var activeId = activeStep ? activeStep.getAttribute('href').replace('#', '') : 'pillar-1';
+    if (pillarMeta[activeId] && pillarMeta[activeId][currentLang]) {
+      pvAbTitle.textContent = pillarMeta[activeId][currentLang].title;
+      pvAbMetric.textContent = pillarMeta[activeId][currentLang].metric;
+    }
+  }
+}
+setLanguage(currentLang);
+
+document.addEventListener('click', function(e) {
+  var btn = e.target.closest('.lang-btn');
+  if (btn) { e.preventDefault(); setLanguage(btn.getAttribute('data-lang')); }
+});
+
+document.querySelectorAll('.sc-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    currentScreenIdx = parseInt(tab.getAttribute('data-idx'), 10) || 0;
+    document.querySelectorAll('.sc-tab').forEach(function(t) {
+      var on = t === tab;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    renderScreenExplorer();
+  });
+});
+
+/* Pointer Spotlight Glare (.gx-spot) */
+var spotCards = [].slice.call(document.querySelectorAll('.gx-spot'));
+if (fine && spotCards.length) {
+  addEventListener('pointermove', function(e) {
+    for (var i = 0; i < spotCards.length; i++) {
+      var el = spotCards[i], r = el.getBoundingClientRect();
+      if (e.clientY < r.top - 180 || e.clientY > r.bottom + 180 || e.clientX < r.left - 180 || e.clientX > r.right + 180) {
+        if (el._sp) { el.style.setProperty('--spot', '0'); el._sp = 0; }
+        continue;
+      }
+      el.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      el.style.setProperty('--spot', (e.clientX >= r.left - 24 && e.clientX <= r.right + 24 && e.clientY >= r.top - 24 && e.clientY <= r.bottom + 24) ? '1' : '0');
+      el._sp = 1;
+    }
+  }, { passive: true });
+}
+
+/* Fullscreen Pan & Wheel-Zoom Lightbox */
+var zoomModal = document.getElementById('zoomModal'),
+    zmStage = document.getElementById('zmStage'),
+    zmImg = document.getElementById('zmImg'),
+    zmCaption = document.getElementById('zmCaption'),
+    zmReset = document.getElementById('zmReset');
+var zState = { open: false, s: 1, x: 0, y: 0, drag: false, sx: 0, sy: 0, ox: 0, oy: 0 };
+
+function applyZoom() {
+  if (zState.s <= 1.01) { zState.s = 1; zState.x = 0; zState.y = 0; }
+  zmImg.style.setProperty('--zs', zState.s.toFixed(2));
+  zmImg.style.setProperty('--zx', zState.x.toFixed(1) + 'px');
+  zmImg.style.setProperty('--zy', zState.y.toFixed(1) + 'px');
+  zmReset.textContent = Math.round(zState.s * 100) + '%';
+}
+function openZoom(src, title) {
+  zmImg.src = src;
+  zmCaption.textContent = title || 'Ftech LMS';
+  zState.open = true; zState.s = 1; zState.x = 0; zState.y = 0;
+  applyZoom();
+  zoomModal.classList.add('open');
+}
+function closeZoom() { zState.open = false; zoomModal.classList.remove('open'); }
+
+document.getElementById('zmClose').addEventListener('click', closeZoom);
+document.getElementById('zmIn').addEventListener('click', function() { zState.s = Math.min(3.6, zState.s + 0.4); applyZoom(); });
+document.getElementById('zmOut').addEventListener('click', function() { zState.s = Math.max(1, zState.s - 0.4); applyZoom(); });
+zmReset.addEventListener('click', function() { zState.s = 1; zState.x = 0; zState.y = 0; applyZoom(); });
+zoomModal.addEventListener('click', function(e) { if (e.target === zoomModal) closeZoom(); });
+addEventListener('keydown', function(e) { if (e.key === 'Escape' && zState.open) closeZoom(); });
+zmStage.addEventListener('wheel', function(e) {
+  if (!zState.open) return;
+  e.preventDefault();
+  zState.s = Math.max(1, Math.min(3.6, zState.s + (e.deltaY < 0 ? 0.25 : -0.25)));
+  applyZoom();
+}, { passive: false });
+zmStage.addEventListener('pointerdown', function(e) {
+  zState.drag = true; zState.sx = e.clientX; zState.sy = e.clientY; zState.ox = zState.x; zState.oy = zState.y;
+  zmStage.classList.add('panning');
+  try { zmStage.setPointerCapture(e.pointerId); } catch (_) {}
+});
+zmStage.addEventListener('pointermove', function(e) {
+  if (!zState.drag || zState.s <= 1.02) return;
+  zState.x = zState.ox + (e.clientX - zState.sx);
+  zState.y = zState.oy + (e.clientY - zState.sy);
+  applyZoom();
+});
+function endPan() { zState.drag = false; zmStage.classList.remove('panning'); }
+zmStage.addEventListener('pointerup', endPan);
+zmStage.addEventListener('pointercancel', endPan);
+
+document.addEventListener('click', function(e) {
+  var zBtn = e.target.closest('[data-zoom-src]');
+  if (zBtn) openZoom(zBtn.getAttribute('data-zoom-src'), zBtn.getAttribute('data-zoom-title'));
+});
+eiZoomLink.addEventListener('click', function() {
+  openZoom(exZoomBtn.getAttribute('data-zoom-src'), exZoomBtn.getAttribute('data-zoom-title'));
+});
+
+/* Page transition curtain (#veil) */
+var veil = document.getElementById('veil');
+requestAnimationFrame(function() {
+  veil.classList.add('out');
+  setTimeout(function() { veil.className = ''; }, 520);
+});
+document.addEventListener('click', function(e) {
+  var a = e.target.closest('a[href$=".html"], a[href^="index.html#"], a[href^="projects.html#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  var targetHref = a.getAttribute('href');
+  if (!targetHref || targetHref.startsWith('#')) return;
+  e.preventDefault();
+  veil.querySelector('span').textContent = 'VLUX';
+  veil.className = 'in';
+  setTimeout(function() { location.href = targetHref; }, 520);
+});
+addEventListener('pageshow', function(e) {
+  if (e.persisted) { veil.className = 'out'; setTimeout(function() { veil.className = ''; }, 520); }
+});
+
+/* Scroll progress & active nav section spy */
+var pg = document.getElementById('prog');
+addEventListener('scroll', function() {
+  var m = document.documentElement.scrollHeight - innerHeight;
+  pg.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')';
+}, { passive: true });
+
+var navLinks = [].slice.call(document.querySelectorAll('.nav-links a'));
+var secObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      var id = '#' + entry.target.id;
+      navLinks.forEach(function(a) { a.classList.toggle('on', a.getAttribute('href') === id); });
+    }
+  });
+}, { rootMargin: '-35% 0px -50% 0px' });
+document.querySelectorAll('main section[id]').forEach(function(s) { secObs.observe(s); });
+
+/* Pointer ripple */
+addEventListener('pointerdown', function(e) {
+  var r = document.createElement('div'); r.className = 'rip';
+  r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+  document.body.appendChild(r);
+  setTimeout(function() { r.remove(); }, 750);
+});
+
+/* Magnetic controls */
+if (fine && !reduce) {
+  document.querySelectorAll('[data-mag], nav a, .logo, .snd').forEach(function(el) {
+    el.addEventListener('pointermove', function(e) {
+      var r = el.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+      var dy = (e.clientY - (r.top + r.height / 2)) * 0.18;
+      el.style.translate = dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px';
+    });
+    el.addEventListener('pointerleave', function() { el.style.translate = ''; });
+  });
+}
+
+/* Architectural Pillars Scroll Spy */
+var pvCards = [].slice.call(document.querySelectorAll('.pv-card')),
+    pvSteps = [].slice.call(document.querySelectorAll('.pv-step'));
+if (pvCards.length && pvSteps.length) {
+  var pvObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var id = entry.target.id;
+        pvSteps.forEach(function(step) { step.classList.toggle('on', step.getAttribute('href') === '#' + id); });
+        if (pillarMeta[id] && pvAbTitle && pvAbMetric) {
+          var meta = pillarMeta[id][currentLang] || pillarMeta[id].vi;
+          pvAbTitle.textContent = meta.title;
+          pvAbMetric.textContent = meta.metric;
+        }
+      }
+    });
+  }, { rootMargin: '-25% 0px -45% 0px' });
+  pvCards.forEach(function(c) { pvObs.observe(c); });
+  document.addEventListener('click', function(e) {
+    var step = e.target.closest('.pv-step');
+    if (!step) return;
+    e.preventDefault();
+    var target = document.querySelector(step.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+
+/* Heading text decode & subtle pointer light shift */
+var G = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/{}[]+*#';
+function scr(el, ms) {
+  if (!el || el._s) return; el._s = 1;
+  var fin = el.textContent, L = fin.length, dl = [], i, t0 = performance.now();
+  for (i = 0; i < L; i++) dl[i] = i / L * .65 + Math.random() * .35;
+  (function f(n) {
+    var k = Math.min(1, (n - t0) / ms), o = '';
+    for (i = 0; i < L; i++) { var c = fin.charAt(i); o += (c === ' ' || k >= dl[i]) ? c : G.charAt(Math.random() * G.length | 0); }
+    el.textContent = o; if (k < 1) requestAnimationFrame(f); else { el.textContent = fin; el._s = 0; }
+  })(t0);
+}
+setTimeout(function() { scr(document.getElementById('h1'), 820); }, 220);
+
+var h1 = document.getElementById('h1');
+if (!reduce && h1) {
+  addEventListener('pointermove', function(e) {
+    var x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    h1.style.setProperty('--rx', (-y * 6) + 'deg');
+    h1.style.setProperty('--ry', (x * 10) + 'deg');
+    h1.style.setProperty('--gx', (50 + x * 75) + '%');
+  }, { passive: true });
+}
+
+/* Interactive VLUX particle background */
+var cv = document.getElementById('bg'), ctx = cv.getContext('2d'), ready = false, raf = 0, W = 0, H = 0, P = [], S = [], XY = [];
+var mp = { x: -1e4, y: -1e4, on: false, nx: 0, ny: 0, sx: 0, sy: 0, gx: -1e4, gy: -1e4, ga: 0 }, lt = 0, sc = 0, scs = 0;
+function kick() { if (reduce && ready) draw(0); else if (!raf && ready) loop(); }
+function mkPt() {
+  var z = .25 + .75 * Math.random(), a = Math.random() * 6.283, s = (.1 + .25 * Math.random()) * z;
+  return { x: Math.random() * W, y: Math.random() * H, z: z, bx: Math.cos(a) * s, by: Math.sin(a) * s, vx: 0, vy: 0, ph: Math.random() * 6.283 };
+}
+function size() {
+  var d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d); ctx.setTransform(d, 0, 0, d, 0, 0);
+  var n = Math.round(Math.max(48, Math.min(115, W * H / 14000))); if (W < 700) n = Math.min(n, 52);
+  while (P.length < n) P.push(mkPt()); P.length = n; if (ready) kick();
+}
+function burst(x, y) {
+  for (var i = 0; i < P.length; i++) {
+    var q = XY[i]; if (!q) continue;
+    var dx = q[0] - x, dy = q[1] - y, d = Math.hypot(dx, dy) + .01;
+    if (d < 260) { var f = (1 - d / 260) * 4.2; P[i].vx += dx / d * f; P[i].vy += dy / d * f; }
+  }
+  for (var j = 0; j < 12; j++) {
+    var a = Math.random() * 6.283, s = 2 + Math.random() * 3;
+    S.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 1 });
+  }
+}
+function draw(t) {
+  var dt = reduce ? 0 : Math.min(.05, (t - lt) / 1000 || .016), f = dt * 60; lt = t;
+  var m = reduce ? 1 : .07; mp.sx += (mp.nx - mp.sx) * m; mp.sy += (mp.ny - mp.sy) * m; scs += (sc - scs) * (reduce ? 1 : .08);
+  eqDraw();
+  ctx.fillStyle = '#08090D'; ctx.fillRect(0, 0, W, H);
+  var lx = W * .8, ly = H * .16, g = ctx.createRadialGradient(lx, ly, 0, lx, ly, Math.max(W, H) * .8);
+  g.addColorStop(0, 'rgba(130,155,203,.15)'); g.addColorStop(1, 'rgba(130,155,203,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var i, j, p, n = P.length, dx, dy, d, mo = mp.on && !reduce; XY.length = n;
+  for (i = 0; i < n; i++) {
+    p = P[i]; p.vx += (p.bx - p.vx) * .03 * f; p.vy += (p.by - p.vy) * .03 * f; p.x += p.vx * f; p.y += p.vy * f;
+    if (p.x < 0) p.x += W; else if (p.x >= W) p.x -= W;
+    if (p.y < 0) p.y += H; else if (p.y >= H) p.y -= H;
+    var sx = (((p.x - mp.sx * 65 * p.z) % W) + W) % W, sy = (((p.y - scs * H * 1.8 * p.z - mp.sy * 45 * p.z) % H) + H) % H;
+    if (mo) { dx = sx - mp.x; dy = sy - mp.y; d = Math.hypot(dx, dy) + .01; if (d < 140) { var fo = (1 - d / 140) * .055 * f; p.vx += dx / d * fo; p.vy += dy / d * fo; } }
+    XY[i] = [sx, sy, p.z, p.ph];
+  }
+  ctx.lineWidth = 1;
+  for (i = 0; i < n; i++) {
+    var a1 = XY[i];
+    for (j = i + 1; j < n; j++) {
+      var b1 = XY[j]; dx = a1[0] - b1[0]; if (dx > 140 || dx < -140) continue; dy = a1[1] - b1[1];
+      var LD = 68 + 75 * (a1[2] + b1[2]) / 2, d2 = dx * dx + dy * dy;
+      if (d2 < LD * LD) {
+        var al = (1 - Math.sqrt(d2) / LD) * .26 * Math.min(a1[2], b1[2]);
+        ctx.strokeStyle = 'rgba(201,208,221,' + al.toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke();
+      }
+    }
+  }
+  for (i = 0; i < n; i++) {
+    var e1 = XY[i], tw = .75 + .25 * Math.sin(t * .001 * (.6 + e1[2]) + e1[3]), r = (.7 + 1.6 * e1[2]) * tw, a = (.22 + .55 * e1[2]) * tw;
+    ctx.fillStyle = 'rgba(201,208,221,' + a.toFixed(3) + ')';
+    ctx.beginPath(); ctx.arc(e1[0], e1[1], r, 0, 6.283); ctx.fill();
+  }
+  for (i = S.length - 1; i >= 0; i--) {
+    var sp = S[i]; sp.life -= dt * 1.1; if (sp.life <= 0) { S.splice(i, 1); continue; }
+    sp.x += sp.vx * f; sp.y += sp.vy * f; sp.vx *= .95; sp.vy *= .95;
+    ctx.fillStyle = 'rgba(235,240,250,' + (sp.life * .8).toFixed(2) + ')';
+    ctx.beginPath(); ctx.arc(sp.x, sp.y, 1.2 + sp.life * 1.4, 0, 6.283); ctx.fill();
+  }
+}
+function loop() { raf = 0; if (document.hidden || reduce) return; draw(performance.now()); raf = requestAnimationFrame(loop); }
+if (ctx) {
+  size(); addEventListener('resize', size); ready = true; kick();
+  if (!reduce) {
+    addEventListener('pointermove', function(e) { mp.x = e.clientX; mp.y = e.clientY; mp.nx = e.clientX / innerWidth - .5; mp.ny = e.clientY / innerHeight - .5; if (e.pointerType !== 'touch') mp.on = true; }, { passive: true });
+    addEventListener('pointerdown', function(e) { mp.x = e.clientX; mp.y = e.clientY; burst(e.clientX, e.clientY); });
+    document.documentElement.addEventListener('mouseleave', function() { mp.on = false; });
+  }
+  addEventListener('scroll', function() { var mx = document.documentElement.scrollHeight - innerHeight; sc = mx > 0 ? scrollY / mx : 0; kick(); }, { passive: true });
+  document.addEventListener('visibilitychange', kick);
+}
+
+/* Shared VLUX Sound Widget (synced via localStorage 'vlux-snd') */
+var snd = document.getElementById('snd'), box = document.getElementById('sndbox'), panel = document.getElementById('sndpanel'),
+    bMus = document.getElementById('sMus'), vol = document.getElementById('sVol'), lb = snd.querySelector('.lb'),
+    bars = [].slice.call(snd.querySelectorAll('.eq i'));
+var eqOn = false, playing = false, hideTimer = null;
+var pref = { on: false, mus: true, vol: .8 };
+try { var sv = JSON.parse(localStorage.getItem('vlux-snd') || 'null'); if (sv) pref = Object.assign(pref, sv); } catch (_) {}
+pref.mus = true;
+if (typeof pref.vol !== 'number' || pref.vol <= 0.05) pref.vol = 0.8;
+function saveSnd() { try { localStorage.setItem('vlux-snd', JSON.stringify(pref)); } catch (_) {} }
+
+var tracks = [
+  { title: 'Blinding Lights', src: 'assets/audio/blinding-lights.mp3', alt: 'https://ngtaiphat1501.github.io/assets/audio/blinding-lights.mp3' },
+  { title: 'Starboy', src: 'assets/audio/starboy.mp3', alt: 'https://ngtaiphat1501.github.io/assets/audio/starboy.mp3' }
+];
+var curTrack = 0, audio = new Audio();
+audio.preload = 'auto'; audio.src = tracks[curTrack].src; audio.volume = pref.vol;
+audio.addEventListener('error', function() {
+  if (tracks[curTrack].alt && audio.src !== tracks[curTrack].alt) {
+    audio.src = tracks[curTrack].alt;
+    if (pref.on && pref.mus) audio.play().catch(function() {});
+  }
+});
+audio.addEventListener('ended', function() {
+  curTrack = (curTrack + 1) % tracks.length; audio.src = tracks[curTrack].src;
+  audio.play().catch(function() { audio.src = tracks[curTrack].alt; audio.play().catch(function() {}); });
+});
+audio.addEventListener('play', function() { playing = true; box.classList.add('on'); snd.classList.add('on'); kick(); });
+audio.addEventListener('pause', function() { if (!pref.on || !pref.mus) { playing = false; snd.classList.remove('on'); kick(); } });
+
+function eqDraw() {
+  if (!playing) { if (eqOn) { bars.forEach(function(b) { b.style.height = ''; }); eqOn = false; } return; }
+  eqOn = true; var t = performance.now() * .007;
+  for (var i = 0; i < bars.length; i++) {
+    var h = 22 + Math.sin(t * (1.3 + i * .4) + i) * 34 + Math.cos(t * .9 + i * 1.2) * 26;
+    bars[i].style.height = Math.max(16, Math.min(100, h)).toFixed(0) + '%';
+  }
+}
+function showPanel() { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } if (pref.on) panel.classList.add('show'); }
+function scheduleHidePanel() { if (hideTimer) clearTimeout(hideTimer); hideTimer = setTimeout(function() { panel.classList.remove('show'); hideTimer = null; }, 3000); }
+box.addEventListener('mouseenter', showPanel);
+box.addEventListener('mouseleave', function() { if (pref.on) scheduleHidePanel(); });
+
+function refreshAudio() {
+  var m = pref.on && pref.mus;
+  if (m) {
+    audio.volume = pref.vol;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function() { if (audio.src !== tracks[curTrack].alt) { audio.src = tracks[curTrack].alt; audio.play().catch(function() {}); } });
+  } else audio.pause();
+  playing = !!m; box.classList.toggle('on', pref.on); snd.classList.toggle('on', pref.on);
+  snd.setAttribute('aria-pressed', pref.on); lb.textContent = pref.on ? 'Sound on' : 'Sound off';
+  bMus.setAttribute('aria-pressed', pref.mus); vol.value = pref.vol; kick();
+}
+function setOn(v) {
+  pref.on = v; pref.mus = true; saveSnd();
+  if (v) { showPanel(); scheduleHidePanel(); } else { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null; } panel.classList.remove('show'); }
+  refreshAudio();
+}
+snd.addEventListener('click', function() { setOn(!pref.on); });
+bMus.addEventListener('click', function() { pref.mus = !pref.mus; saveSnd(); refreshAudio(); });
+vol.addEventListener('input', function() { pref.vol = +vol.value; saveSnd(); audio.volume = pref.vol; });
+if (pref.on) {
+  pref.on = false;
+  var auto = function(e) { if (box.contains(e.target)) return; removeEventListener('pointerdown', auto, true); removeEventListener('keydown', auto, true); setOn(true); };
+  addEventListener('pointerdown', auto, true); addEventListener('keydown', auto, true);
+}
+refreshAudio();
+</script>
+</body>
+</html>
